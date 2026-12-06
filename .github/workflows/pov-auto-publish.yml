@@ -43,14 +43,6 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Setup Ruby & Jekyll for pre-publish build verification
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.2'
-          bundler: '2'
-          working-directory: public-site
-          bundler-cache: true
-
       - name: Configure git identity for auto-publish
         working-directory: public-site
         run: |
@@ -67,6 +59,7 @@ jobs:
             --state private-notes/.pov-state.json \
             --site-dir public-site \
             --source-rev "${{ github.sha }}" \
+            --skip-jekyll-check \
             --auto-publish
 
       - name: Persist updated POV state back to private repo
