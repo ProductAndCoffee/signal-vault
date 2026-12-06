@@ -1,0 +1,78 @@
+{
+  "allowedTopics": ["ai", "engineering", "product"],
+  "topics": [
+    {
+      "slug": "ai",
+      "title": "AI",
+      "order": 1,
+      "description": "Durable positions on AI agent autonomy, harnesses, evaluation, and human-AI collaboration."
+    },
+    {
+      "slug": "engineering",
+      "title": "Engineering",
+      "order": 2,
+      "description": "Grounded stances on cybersecurity, post-quantum cryptography, self-hosting, and engineering accountability."
+    },
+    {
+      "slug": "product",
+      "title": "Product",
+      "order": 3,
+      "description": "Considered views on privacy-first software, open-source alternatives, and AI-native product workflows."
+    }
+  ],
+  "livingQuestions": [
+    {
+      "id": "ai/autonomous-agents",
+      "topic": "ai",
+      "slug": "autonomous-agents",
+      "question": "When should AI agents act autonomously, and where does the human bottleneck remain?",
+      "keywords": ["autonomy", "autonomous", "agents", "coding-agents", "human", "bottleneck", "oversight", "safety", "errors", "escalate", "automation"]
+    },
+    {
+      "id": "ai/harnesses-and-evaluation",
+      "topic": "ai",
+      "slug": "harnesses-and-evaluation",
+      "question": "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?",
+      "keywords": ["harness", "evaluation", "llm-evaluation", "benchmark", "developer-tools", "decision", "testing", "reliability", "workflow"]
+    },
+    {
+      "id": "engineering/security-and-cryptography",
+      "topic": "engineering",
+      "slug": "security-and-cryptography",
+      "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
+      "keywords": ["cybersecurity", "security", "cryptography", "post-quantum", "migration", "privacy", "vulnerability", "defense", "accountability"]
+    },
+    {
+      "id": "engineering/self-hosting-and-ownership",
+      "topic": "engineering",
+      "slug": "self-hosting-and-ownership",
+      "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
+      "keywords": ["self-hosting", "open-source", "infrastructure", "privacy", "remote", "cloud", "dedicated", "ownership", "browser", "control"]
+    },
+    {
+      "id": "product/privacy-and-open-alternatives",
+      "topic": "product",
+      "slug": "privacy-and-open-alternatives",
+      "question": "When can privacy-first and open-source products win against incumbent ecosystems?",
+      "keywords": ["privacy", "open-source", "email", "office", "suite", "platform", "self-hosting", "adoption", "alternative", "desktop"]
+    },
+    {
+      "id": "product/ai-product-workflows",
+      "topic": "product",
+      "slug": "ai-product-workflows",
+      "question": "How do AI-native workflows change product design, prioritization, and user trust?",
+      "keywords": ["prioritization", "productivity", "workflow", "product", "ai", "assistant", "ui", "trust", "platform", "automation"]
+    }
+  ],
+  "spiky": {
+    "enabled": true,
+    "maxActiveTakes": 4,
+    "minDistinctTopics": 2,
+    "maxCandidateClaims": 28
+  },
+  "synthesis": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "maxClaimsPerQuestion": 14
+  }
+}

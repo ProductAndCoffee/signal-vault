@@ -1,0 +1,78 @@
+# Drop this workflow into `.github/workflows/pov-auto-publish.yml` in your private Gistify summaries repo.
+# Required repository secrets:
+#   POV_API_KEY       - Gemini / OpenAI / Groq API key
+#   PUBLIC_SITE_TOKEN - Fine-grained PAT with Contents: Read & write on ProductAndCoffee/ProductAndCoffee.github.io
+
+name: POV Synthesize & Auto-Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'summaries/**/*.md'
+      - 'pov.config.json'
+  schedule:
+    - cron: '0 2 * * *' # Daily reconciliation run at 02:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: pov-synthesize-publish
+  cancel-in-progress: false
+
+jobs:
+  synthesize-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private Gistify notes repo
+        uses: actions/checkout@v4
+        with:
+          path: private-notes
+
+      - name: Checkout public portfolio site
+        uses: actions/checkout@v4
+        with:
+          repository: ProductAndCoffee/ProductAndCoffee.github.io
+          token: ${{ secrets.PUBLIC_SITE_TOKEN }}
+          ref: main
+          path: public-site
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Ruby & Jekyll for pre-publish build verification
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          working-directory: public-site
+          bundler-cache: true
+
+      - name: Configure git identity for auto-publish
+        working-directory: public-site
+        run: |
+          git config user.name "Gistify POV Bot"
+          git config user.email "pov-bot@productandcoffee.github.io"
+
+      - name: Run POV synthesis and auto-publish to main
+        env:
+          POV_API_KEY: ${{ secrets.POV_API_KEY }}
+        run: |
+          node private-notes/pov-synthesizer/bin/pov-synth.js \
+            --notes-dir private-notes/summaries \
+            --config private-notes/pov.config.json \
+            --state private-notes/.pov-state.json \
+            --site-dir public-site \
+            --source-rev "${{ github.sha }}" \
+            --auto-publish
+
+      - name: Persist updated POV state back to private repo
+        working-directory: private-notes
+        run: |
+          if [ -n "$(git status --porcelain .pov-state.json)" ]; then
+            git config user.name "Gistify POV Bot"
+            git config user.email "pov-bot@productandcoffee.github.io"
+            git add .pov-state.json
+            git commit -m "Update .pov-state.json for ${{ github.sha }}"
+            git push
+          fi

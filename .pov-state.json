@@ -1,0 +1,1254 @@
+{
+  "lastSourceRevision": "7b0d9a2d30f8e139759eb8a946ef4714fa434a09",
+  "lastRefreshedAt": "2026-12-06",
+  "noteHashes": {
+    "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
+      "hash": "ed007f333ff8ae1e",
+      "topic": "engineering"
+    },
+    "ai/2026-09-04-teslas-cybercab-as-a-test-of-its-robotaxi-ambitions.md": {
+      "hash": "86fea4e365994f39",
+      "topic": "ai"
+    },
+    "engineering/2026-09-04-a-batteryless-nfc-business-card-that-lights-up.md": {
+      "hash": "669989fde345bc8b",
+      "topic": "engineering"
+    },
+    "engineering/2026-09-04-where-mcp-helps-in-productionand-where-it-doesnt.md": {
+      "hash": "eb1a2a7dd8f2f5d5",
+      "topic": "engineering"
+    },
+    "product/2026-09-05-jiopc-cloud-computer-subscription.md": {
+      "hash": "1b1ad94b9984862d",
+      "topic": "product"
+    },
+    "product/2026-09-06-competitive-intelligence-mapping-and-market-monitoring.md": {
+      "hash": "3472ed74fec2aabe",
+      "topic": "product"
+    },
+    "product/2026-09-07-clucky-uses-missions-and-rooster-calls-to-defeat-snoozing.md": {
+      "hash": "02db10c94ff24b25",
+      "topic": "product"
+    },
+    "ai/2026-09-09-grok-bots-ai-teammates-for-business-workflows.md": {
+      "hash": "2000f5ea45ffa6df",
+      "topic": "ai"
+    },
+    "engineering/2026-09-09-ycs-qm-a-multi-tenant-operating-system-for-company-agents.md": {
+      "hash": "0e3319cf1dd6559d",
+      "topic": "engineering"
+    },
+    "product/2026-09-09-granola-plans-and-feature-comparison.md": {
+      "hash": "877c9726c0c946f2",
+      "topic": "product"
+    },
+    "engineering/2026-09-10-stockfish-19-stronger-play-and-major-technical-updates.md": {
+      "hash": "fac2cdf9221d36b1",
+      "topic": "engineering"
+    },
+    "engineering/2026-09-11-production-pitfalls-of-routing-open-models-through-multiple-providers.md": {
+      "hash": "767d48f421d0165c",
+      "topic": "engineering"
+    },
+    "ai/2026-09-12-running-pre-built-llamafiles.md": {
+      "hash": "3f59f9d6bcac065b",
+      "topic": "ai"
+    },
+    "product/2026-09-12-marktext-a-free-open-source-markdown-editor.md": {
+      "hash": "b9d29c79adb71c39",
+      "topic": "product"
+    },
+    "ai/2026-09-16-learning-programming-and-building-competence-in-the-age-of-llms.md": {
+      "hash": "8ad99c2e5c0fb5a3",
+      "topic": "ai"
+    },
+    "ai/2026-09-17-how-ai-could-reshape-the-us-economy-by-2030.md": {
+      "hash": "38e216c4244976b2",
+      "topic": "ai"
+    },
+    "ai/2026-09-17-jev-machine-native-ai-for-calibrated-decisions.md": {
+      "hash": "5384bec1d4549d19",
+      "topic": "ai"
+    },
+    "engineering/2026-09-17-how-salt-caverns-store-the-strategic-petroleum-reserve.md": {
+      "hash": "c9200168581fe77f",
+      "topic": "engineering"
+    },
+    "engineering/2026-09-17-openxava-java-defined-web-applications.md": {
+      "hash": "f4ab7caa8e9900cd",
+      "topic": "engineering"
+    },
+    "product/2026-09-17-syncfusion-docx-editor-sdk-secure-collaborative-document-editing.md": {
+      "hash": "938ac6bc85aa105f",
+      "topic": "product"
+    },
+    "product/2026-09-17-syncfusion-essential-studio-for-ai-assisted-development.md": {
+      "hash": "f0939aa35c332de1",
+      "topic": "product"
+    },
+    "product/2026-09-17-syncfusion-rich-text-editor-sdk-features-and-benefits.md": {
+      "hash": "32ebac355fbcbd6a",
+      "topic": "product"
+    },
+    "product/2026-09-17-syncfusion-sdk-pricing-discounts-and-roi-calculator.md": {
+      "hash": "78a369d4482a1195",
+      "topic": "product"
+    },
+    "product/2026-09-18-why-product-teams-should-build-less-and-remove-more.md": {
+      "hash": "1add3c916b599b6d",
+      "topic": "product"
+    },
+    "ai/2026-09-20-proactive-confidence-aware-routing-for-llm-reliability.md": {
+      "hash": "8bf102c8f0f6009b",
+      "topic": "ai"
+    },
+    "ai/2026-09-20-salesrlagent-reinforcement-learning-for-real-time-sales-conversion-prediction.md": {
+      "hash": "2a4ac9cd98bb06f3",
+      "topic": "ai"
+    },
+    "ai/2026-09-20-salesrlagent-turn-by-turn-sales-conversion-prediction.md": {
+      "hash": "16ba2975355cdd2a",
+      "topic": "ai"
+    },
+    "engineering/2026-09-20-using-the-typesafe-agent-skill.md": {
+      "hash": "215f769f93841dc7",
+      "topic": "engineering"
+    },
+    "product/2026-09-20-biotene-gentle-mint-moisturizing-mouth-spray.md": {
+      "hash": "82f25a5ade8e63c6",
+      "topic": "product"
+    },
+    "ai/2026-09-21-ax-declarative-infrastructure-for-scaling-agentic-tasks.md": {
+      "hash": "e12e0f99d2fe4ca8",
+      "topic": "ai"
+    },
+    "engineering/2026-09-24-a-practical-method-for-designing-data-products-in-a-data-mesh.md": {
+      "hash": "82e8a449aa4930c3",
+      "topic": "engineering"
+    },
+    "ai/2026-09-25-important-research-problems-for-ais-future.md": {
+      "hash": "a6758108364f289f",
+      "topic": "ai"
+    },
+    "product/2026-09-25-chatgpt-sites-capabilities-updates-and-remaining-limits.md": {
+      "hash": "473489cf72aec3ed",
+      "topic": "product"
+    },
+    "product/2026-09-25-chatgpt-sites-creation-publishing-access-and-management.md": {
+      "hash": "a42312f902957fa9",
+      "topic": "product"
+    },
+    "product/2026-09-25-forgejo-a-lightweight-self-hosted-software-forge.md": {
+      "hash": "38c4ad53e0d49779",
+      "topic": "product"
+    },
+    "ai/2026-09-28-prompting-and-harness-practices-for-claude-opus-55.md": {
+      "hash": "64b2de324821b83c",
+      "topic": "ai"
+    },
+    "engineering/2026-09-28-malleable-software-giving-users-agency-to-shape-their-tools.md": {
+      "hash": "efb35acb8f8151b9",
+      "topic": "engineering"
+    },
+    "engineering/2026-09-28-why-coding-agents-cannot-fully-replace-human-code-review.md": {
+      "hash": "0895ee2292a23c80",
+      "topic": "engineering"
+    },
+    "ai/2026-09-29-ai-assisted-game-modernisation-and-the-coming-knowledge-work-disruption.md": {
+      "hash": "8de3b7576d9236e8",
+      "topic": "ai"
+    },
+    "product/2026-09-30-how-platform-teams-invent-the-right-work.md": {
+      "hash": "9d4c1b5506192b44",
+      "topic": "product"
+    },
+    "product/2026-10-01-americagov-a-unified-gateway-to-government-services.md": {
+      "hash": "f4311711a1ca7491",
+      "topic": "product"
+    },
+    "ai/2026-10-02-deepseek-harness-open-source-agent-platform-in-public-preview.md": {
+      "hash": "898e0abdefa86d45",
+      "topic": "ai"
+    },
+    "engineering/2026-10-02-claude-code-introduces-typescript-mods.md": {
+      "hash": "af0e9b96d5698b4f",
+      "topic": "engineering"
+    },
+    "engineering/2026-10-02-pi-durable-a-durable-extensible-harness-for-long-running-agents.md": {
+      "hash": "24aa8d281d78eba0",
+      "topic": "engineering"
+    },
+    "product/2026-10-03-laytr-a-private-cross-device-alternative-to-pocket.md": {
+      "hash": "6ec88feb41baab0f",
+      "topic": "product"
+    },
+    "ai/2026-10-04-the-rise-of-the-ai-engineer.md": {
+      "hash": "f4469035a8cf3c7b",
+      "topic": "ai"
+    },
+    "engineering/2026-10-04-why-specialized-local-inference-engines-may-outrun-general-runtimes.md": {
+      "hash": "ed71d2b3be9ad763",
+      "topic": "engineering"
+    },
+    "ai/2026-10-05-a-mac-hack-ai-agents-and-the-limits-of-apples-walled-garden.md": {
+      "hash": "ff83ae2c7538b75c",
+      "topic": "ai"
+    },
+    "ai/2026-10-07-openai-decisions-api-general-availability.md": {
+      "hash": "998af2c6b4c2107c",
+      "topic": "ai"
+    },
+    "product/2026-10-07-penguin-mail-privacy-focused-mail-calendar-and-contacts-for-desktop.md": {
+      "hash": "7eb5266b2fae41a8",
+      "topic": "product"
+    },
+    "engineering/2026-10-09-building-an-illustrated-home-assistant-dashboard.md": {
+      "hash": "523d43d90918f323",
+      "topic": "engineering"
+    },
+    "engineering/2026-10-09-home-servers-self-hosting-and-private-networks.md": {
+      "hash": "7847733faf6db9a4",
+      "topic": "engineering"
+    },
+    "engineering/2026-10-10-esauron-detects-and-locates-hidden-spy-cameras-via-electromagnetic-emissions.md": {
+      "hash": "7bcc62c923e69e52",
+      "topic": "engineering"
+    },
+    "product/2026-10-10-utm-open-source-virtualization-for-mac.md": {
+      "hash": "9f11587d9a231831",
+      "topic": "product"
+    },
+    "ai/2026-10-11-constrained-llm-decisions-and-probability-calibration.md": {
+      "hash": "df83eda29f0ee6cc",
+      "topic": "ai"
+    },
+    "product/2026-10-11-agent-standup-a-live-meeting-view-for-ai-coding-agents.md": {
+      "hash": "9b8809111eb4cdff",
+      "topic": "product"
+    },
+    "ai/2026-10-12-the-widening-gap-in-llm-capability-experience.md": {
+      "hash": "2076c60bf90adc39",
+      "topic": "ai"
+    },
+    "ai/2026-10-12-voice-dictation-as-an-ai-native-coding-interface.md": {
+      "hash": "a5fe8b2d8eae5dde",
+      "topic": "ai"
+    },
+    "engineering/2026-10-12-browser-fingerprinting-and-the-erosion-of-online-privacy.md": {
+      "hash": "d1337ad3d10746f2",
+      "topic": "engineering"
+    },
+    "engineering/2026-10-12-passkeys-remote-attestation-and-user-control.md": {
+      "hash": "b48da4daa6596fa4",
+      "topic": "engineering"
+    },
+    "product/2026-10-12-a-practical-seo-playbook-for-growing-products-without-ads.md": {
+      "hash": "32dde59e2bd8a75b",
+      "topic": "product"
+    },
+    "product/2026-10-12-betterwispr-local-open-source-dictation-for-mac.md": {
+      "hash": "42c2aea4933ddbf5",
+      "topic": "product"
+    },
+    "product/2026-10-12-pensieve-local-context-management-for-coding-agents.md": {
+      "hash": "da0f94a228226719",
+      "topic": "product"
+    },
+    "product/2026-10-12-screenshot-studio-free-private-browser-based-screenshot-editing.md": {
+      "hash": "2ed6220534de288f",
+      "topic": "product"
+    },
+    "ai/2026-10-15-jev-1140-adds-experimental-multimodal-and-long-context-features.md": {
+      "hash": "df945104a6098157",
+      "topic": "ai"
+    },
+    "engineering/2026-10-15-opencode-20-a-unified-extensible-coding-agent-platform.md": {
+      "hash": "96c36fbda130c1ec",
+      "topic": "engineering"
+    },
+    "ai/2026-10-16-decision-models-put-to-the-trolley-problem.md": {
+      "hash": "4b639c53d267fe92",
+      "topic": "ai"
+    },
+    "engineering/2026-10-16-a-practical-guide-to-self-hosting-services-at-home.md": {
+      "hash": "05b7fec4db79ec71",
+      "topic": "engineering"
+    },
+    "engineering/2026-10-19-elasticsearch-a-unified-search-analytics-and-ai-platform.md": {
+      "hash": "966a1e86da5ab037",
+      "topic": "engineering"
+    },
+    "product/2026-10-21-epic-compass-rose-care-coordination-implementation-and-value-based-outcomes.md": {
+      "hash": "92432b1992587213",
+      "topic": "product"
+    },
+    "ai/2026-10-22-ai-powered-hacks-turn-smart-tvs-into-simpler-ad-free-devices.md": {
+      "hash": "bb899069c48424b6",
+      "topic": "ai"
+    },
+    "engineering/2026-10-22-emudhra-ca-keys-were-brute-forceable-in-seconds.md": {
+      "hash": "8b452ade2a59310c",
+      "topic": "engineering"
+    },
+    "product/2026-10-24-polymax-rubber-products-and-services.md": {
+      "hash": "7e49455682ed3414",
+      "topic": "product"
+    },
+    "product/2026-10-25-myntras-online-fashion-and-lifestyle-marketplace.md": {
+      "hash": "a899482534a12cf9",
+      "topic": "product"
+    },
+    "ai/2026-10-27-build-a-reasoning-model-from-scratch-eight-coding-lectures.md": {
+      "hash": "d824bed45804ccb1",
+      "topic": "ai"
+    },
+    "ai/2026-10-28-wispr-flows-voice-first-hiring-challenge-for-india.md": {
+      "hash": "8c1c9cd2685824eb",
+      "topic": "ai"
+    },
+    "product/2026-10-30-claude-smart-reports-setup-analysis-sharing-and-privacy.md": {
+      "hash": "6b7dad6ca1ee17b8",
+      "topic": "product"
+    },
+    "ai/2026-11-01-ais-diffusion-economic-disruption-and-the-new-rails-of-value.md": {
+      "hash": "9d04b6da1c661fa8",
+      "topic": "ai"
+    },
+    "engineering/2026-11-01-building-an-altoids-tin-computer-with-a-12-year-old.md": {
+      "hash": "089c75680158cfd8",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-01-leaking-data-from-air-gapped-computers-via-memory-bus-radio-signals.md": {
+      "hash": "e8251cd762ad9c3d",
+      "topic": "engineering"
+    },
+    "product/2026-11-01-zamzar-at-20-two-decades-of-making-file-conversion-easier.md": {
+      "hash": "853a0a906246969e",
+      "topic": "product"
+    },
+    "product/2026-11-01-zamzar-online-file-conversion-service.md": {
+      "hash": "e31f5f613625a116",
+      "topic": "product"
+    },
+    "engineering/2026-11-02-mapterhorn-open-terrain-tiles-for-web-maps.md": {
+      "hash": "708c5910a587fafb",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-02-occupysaas-open-source-clean-room-saas-replacements.md": {
+      "hash": "bf8d7fd1a277d1de",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-02-rooting-lg-tvs-to-reclaim-privacy-and-control.md": {
+      "hash": "b3dccd825722e9e1",
+      "topic": "engineering"
+    },
+    "product/2026-11-02-flyover-country-an-offline-guide-to-the-view-from-your-plane.md": {
+      "hash": "e8af2b8a05d4748e",
+      "topic": "product"
+    },
+    "engineering/2026-11-03-how-to-archive-the-web-yourself.md": {
+      "hash": "eb94260fba585f90",
+      "topic": "engineering"
+    },
+    "ai/2026-11-04-a-year-of-living-and-working-with-ai.md": {
+      "hash": "818eb288bd1eb8fa",
+      "topic": "ai"
+    },
+    "engineering/2026-11-04-building-a-scalable-macos-datacenter-with-macbooks.md": {
+      "hash": "67fffabd0bf2d310",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-04-rooting-a-renault-carminat-head-unit-to-change-the-clock.md": {
+      "hash": "ef05bcc3b6cb6aff",
+      "topic": "engineering"
+    },
+    "ai/2026-11-05-ask-hn-current-ai-agentic-setups.md": {
+      "hash": "2caf739d938f0f0a",
+      "topic": "ai"
+    },
+    "engineering/2026-11-05-codestorage-git-infrastructure-for-large-scale-workloads.md": {
+      "hash": "a72a3c29c15c4cef",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-05-why-paper-ballots-still-matter-in-secure-elections.md": {
+      "hash": "3ca873deea45f8b2",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-06-introduction-to-the-pwncollege-cybersecurity-dojo.md": {
+      "hash": "777f3c0d4d55303a",
+      "topic": "engineering"
+    },
+    "ai/2026-11-08-memorilla-compact-query-dependent-memory-for-frozen-llms.md": {
+      "hash": "c91bee3be9478dbd",
+      "topic": "ai"
+    },
+    "ai/2026-11-08-why-the-author-switched-from-claude-code-to-pi.md": {
+      "hash": "c492376cc018a2f7",
+      "topic": "ai"
+    },
+    "engineering/2026-11-08-fedora-asahi-remix-for-apple-silicon.md": {
+      "hash": "5c88f647faeeabd8",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-08-turning-a-10-openstick-into-a-silent-home-server.md": {
+      "hash": "e14657091d65b735",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-09-how-connected-car-security-flaws-enabled-remote-vehicle-control.md": {
+      "hash": "1ddb8cccef411a4a",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-09-microsoft-outlook-mail-rejections-caused-by-a-rolled-back-dmarc-rule-error.md": {
+      "hash": "a45e41b73e80a1ee",
+      "topic": "engineering"
+    },
+    "ai/2026-11-10-ai-trainer-twins-for-sales-leadership-and-communication-practice.md": {
+      "hash": "6a83797f96413352",
+      "topic": "ai"
+    },
+    "ai/2026-11-11-using-linear-programming-to-edit-model-weights-and-stop-reasoning-loops.md": {
+      "hash": "d203e735ce71792a",
+      "topic": "ai"
+    },
+    "engineering/2026-11-11-firefox-reduces-browser-fingerprinting.md": {
+      "hash": "3257a4ccb14a574e",
+      "topic": "engineering"
+    },
+    "product/2026-11-11-claude-adds-whiteboards-sheets-and-claude-data.md": {
+      "hash": "3c061895b5734ac0",
+      "topic": "product"
+    },
+    "engineering/2026-11-12-how-jane-street-is-evolving-software-engineering-interviews-for-the-llm-era.md": {
+      "hash": "ebae7dec22a02121",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-12-mailinator-for-email-and-sms-workflow-testing.md": {
+      "hash": "459e3753e265b215",
+      "topic": "engineering"
+    },
+    "product/2026-11-12-budget-tracking-and-financial-management-in-zoho-projects.md": {
+      "hash": "93cf28239255afb6",
+      "topic": "product"
+    },
+    "ai/2026-11-13-how-automated-ai-research-could-trigger-rapid-superintelligence.md": {
+      "hash": "d9e06cb7f845f459",
+      "topic": "ai"
+    },
+    "engineering/2026-11-15-repurposing-used-smartphones-as-embedded-project-computers.md": {
+      "hash": "a9ffc240cf330770",
+      "topic": "engineering"
+    },
+    "ai/2026-11-17-a-practical-guide-to-evaluating-ai-agents.md": {
+      "hash": "5c208c3d8936506b",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-ai-evals-benchmarks-vs-product-specific-tests.md": {
+      "hash": "32732bbdea678af6",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-ai-evaluations-for-reliable-deployment.md": {
+      "hash": "3e8bc3bbf9fad58d",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-benchmarks-for-evaluating-ai-reliability-reasoning-and-safety.md": {
+      "hash": "2cb35b65871925fc",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-building-a-text-to-sql-system-with-claude.md": {
+      "hash": "b81400370ac7411c",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-building-prompt-evals-for-model-and-prompt-selection.md": {
+      "hash": "990609f437026baf",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-defining-success-criteria-and-evaluating-llm-applications.md": {
+      "hash": "00208a39c5b44768",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-evals-for-ai-engineers-a-hands-on-course-for-production-agents.md": {
+      "hash": "1e427a6477a68321",
+      "topic": "ai"
+    },
+    "ai/2026-11-17-reviewing-anthropics-claude-code-eval-tooling.md": {
+      "hash": "a74fd93475a1d302",
+      "topic": "ai"
+    },
+    "engineering/2026-11-17-managing-full-disk-access-and-system-control-permissions-on-mac.md": {
+      "hash": "898203191332b4aa",
+      "topic": "engineering"
+    },
+    "product/2026-11-17-cmu-launches-free-online-computer-science-courses.md": {
+      "hash": "67bfd79c2b2b16ca",
+      "topic": "product"
+    },
+    "ai/2026-11-19-promptfoo-evaluate-and-red-team-llm-applications.md": {
+      "hash": "e149703d3e442b50",
+      "topic": "ai"
+    },
+    "ai/2026-11-19-promptfoo-for-ai-application-security-testing.md": {
+      "hash": "aa111b5232b23b82",
+      "topic": "ai"
+    },
+    "engineering/2026-11-19-ai-assisted-reverse-engineering-and-hardware-hacking.md": {
+      "hash": "516da8f789ad6d98",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-20-how-to-cad-almost-anything.md": {
+      "hash": "bb6f14aabc150229",
+      "topic": "engineering"
+    },
+    "ai/2026-11-23-how-to-run-a-private-local-ai-at-home-with-unsloth.md": {
+      "hash": "3aeeab39123738c0",
+      "topic": "ai"
+    },
+    "ai/2026-11-23-perplexity-as-a-shared-measure-for-ai-progress-and-safety.md": {
+      "hash": "a7f859a710655e5a",
+      "topic": "ai"
+    },
+    "ai/2026-11-24-how-next-token-prediction-gives-rise-to-ai-reasoning.md": {
+      "hash": "aaa51aec98d03d83",
+      "topic": "ai"
+    },
+    "engineering/2026-11-24-building-a-remote-controlled-tv-setup-with-an-esp32-and-ai.md": {
+      "hash": "e75e061d07ee99c1",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-24-ladybird-an-independent-browser-engine-built-from-scratch.md": {
+      "hash": "2af0fbbaa711fa41",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-24-ladybird-browser-enters-alpha.md": {
+      "hash": "d7f6ebfcb85218ac",
+      "topic": "engineering"
+    },
+    "product/2026-11-24-navidrome-open-source-music-streaming-server.md": {
+      "hash": "2b76db685de12b2f",
+      "topic": "product"
+    },
+    "ai/2026-11-25-ai-provider-bans-distillation-accusations-and-the-need-for-portability.md": {
+      "hash": "23964077eba7b6c3",
+      "topic": "ai"
+    },
+    "engineering/2026-11-26-ai-amplifies-engineering-culture-it-does-not-replace-accountability.md": {
+      "hash": "da31336d15e2a7bd",
+      "topic": "engineering"
+    },
+    "engineering/2026-11-26-qualcomm-oryon-3-a-competitive-high-performance-laptop-cpu.md": {
+      "hash": "2232668e2fe1b1fd",
+      "topic": "engineering"
+    },
+    "product/2026-11-27-google-play-trader-status-declaration-requirements.md": {
+      "hash": "851c1e4e1bcf3afc",
+      "topic": "product"
+    },
+    "product/2026-11-27-nextcloud-office-desktop-app-powered-by-euro-office.md": {
+      "hash": "3eb2b4af16789bfa",
+      "topic": "product"
+    },
+    "product/2026-11-27-zoho-office-online-and-desktop-suite.md": {
+      "hash": "3b2e472c1445b47a",
+      "topic": "product"
+    },
+    "engineering/2026-11-28-scaleway-dedicated-apple-m1-mac-mini-cloud-service.md": {
+      "hash": "4d44b00c2787678f",
+      "topic": "engineering"
+    },
+    "product/2026-11-28-remote-product-manager-role-training-ai-on-presentation-tasks.md": {
+      "hash": "a6e0b8ab7c4eff54",
+      "topic": "product"
+    },
+    "engineering/2026-11-30-building-a-self-hosted-remote-agentic-development-system.md": {
+      "hash": "aacd89a60dac48e7",
+      "topic": "engineering"
+    },
+    "ai/2026-12-01-how-four-open-source-agent-harnesses-turn-llms-into-agents.md": {
+      "hash": "0f29c9f9edbfaaf6",
+      "topic": "ai"
+    },
+    "ai/2026-12-02-saxecaps-ai-transformation-platform-for-private-equity.md": {
+      "hash": "b0d8e2de28e36e2a",
+      "topic": "ai"
+    },
+    "product/2026-12-02-ripplings-unified-global-workforce-platform.md": {
+      "hash": "0954df0de22b369a",
+      "topic": "product"
+    },
+    "ai/2026-12-03-ai-software-factories-make-human-attention-the-scarce-resource.md": {
+      "hash": "37b472787b1decd8",
+      "topic": "ai"
+    },
+    "ai/2026-12-03-autonomous-ai-agent-campaign-targeted-perplexity-and-two-other-companies.md": {
+      "hash": "c5143fe1600068ee",
+      "topic": "ai"
+    },
+    "ai/2026-12-03-how-ai-errors-can-escalate-in-military-targeting.md": {
+      "hash": "4dc02bff55feaef1",
+      "topic": "ai"
+    },
+    "ai/2026-12-03-sidequestions-optimizing-decision-models-with-helpful-questions.md": {
+      "hash": "666e23f7d9db201c",
+      "topic": "ai"
+    },
+    "ai/2026-12-03-software-factories-ai-agents-and-the-human-bottleneck.md": {
+      "hash": "8dcc38f34410af9e",
+      "topic": "ai"
+    },
+    "ai/2026-12-03-the-end-of-freelance-web-development-in-the-age-of-coding-agents.md": {
+      "hash": "bc0b4b06b92423cb",
+      "topic": "ai"
+    },
+    "engineering/2026-12-03-interpreting-the-nsas-cryptography-upgrade-warning.md": {
+      "hash": "2d0caf6de1a61604",
+      "topic": "engineering"
+    },
+    "engineering/2026-12-03-why-post-quantum-cryptography-migration-should-accelerate.md": {
+      "hash": "0d7da7503ca3a0f8",
+      "topic": "engineering"
+    },
+    "ai/2026-12-05-ai-assisted-sanskrit-learning-and-rule-based-grammar-benchmark.md": {
+      "hash": "e31e5f1d143f16ff",
+      "topic": "ai"
+    },
+    "ai/2026-12-05-freehand-a-minimal-harness-for-stronger-ai-agents.md": {
+      "hash": "bfb924f9d9853adc",
+      "topic": "ai"
+    },
+    "ai/2026-12-05-what-one-engineer-learned-building-a-product-with-ai.md": {
+      "hash": "3c6409d334177954",
+      "topic": "ai"
+    },
+    "engineering/2026-12-05-avic-unveils-a-lightweight-single-engine-stealth-fighter-concept.md": {
+      "hash": "de4697368e7d0516",
+      "topic": "engineering"
+    },
+    "product/2026-12-05-saturday-club-a-weekly-screen-free-magazine-for-kids.md": {
+      "hash": "fee0fa6d389d759f",
+      "topic": "product"
+    },
+    "product/2026-12-05-thunderbird-a-private-customizable-email-platform.md": {
+      "hash": "99438719c0d7c98d",
+      "topic": "product"
+    },
+    "product/2026-12-05-thundermail-privacy-first-email-from-thunderbird.md": {
+      "hash": "214fff540683fe14",
+      "topic": "product"
+    },
+    "product/2026-12-05-tv-compatibility-and-tested-models-for-a-tv-cleanup-tool.md": {
+      "hash": "35a57543af9f66c0",
+      "topic": "product"
+    }
+  },
+  "livingRecords": {
+    "ai/autonomous-agents": {
+      "id": "ai/autonomous-agents",
+      "topic": "ai",
+      "topic_label": "AI",
+      "slug": "autonomous-agents",
+      "question": "When should AI agents act autonomously, and where does the human bottleneck remain?",
+      "status": "active",
+      "confidence": "medium-high",
+      "position": "Let agents handle bounded, routine work under explicit constraints; keep humans responsible for goals, architecture, and consequential review.",
+      "implication": "Set autonomy thresholds and escalation rules for routine tasks, and reserve human attention for defining the problem, checking high-impact decisions, and correcting drift. Do not count a human review step as meaningful unless reviewers have the time and expertise to verify the evidence.",
+      "argument": "Agents offer the most leverage when the work is routine, the goal is clear, and their output can be checked against explicit constraints. Confidence thresholds can route uncertain cases to people, while documentation and oversight help prevent drift; in software, this makes agents useful for implementation without handing them responsibility for choosing what to build or how to structure it.\n\nThe bottleneck therefore shifts rather than disappears: people still need to define problems, provide feedback, make architectural judgments, and absorb new knowledge. More agents can also create management overhead and consume scarce human attention. In consequential settings, oversight can become nominal when reviewers lack time or expertise, so autonomy should narrow as the cost of error and difficulty of verification rise.",
+      "counterarguments": [
+        "Human oversight is not a reliable safeguard by itself: under time pressure, operators may accept algorithmic recommendations without meaningfully checking their evidence."
+      ],
+      "conditions_that_change_answer": [
+        {
+          "label": "Task clarity",
+          "detail": "Clear, bounded tasks support more autonomy; ambiguous problems requiring discovery and judgment call for continued human involvement."
+        },
+        {
+          "label": "Error consequences",
+          "detail": "As the potential harm increases, autonomy should narrow and review should become more rigorous."
+        },
+        {
+          "label": "Review capacity",
+          "detail": "If reviewers lack the time or expertise to verify outputs, nominal human oversight cannot justify autonomous action."
+        },
+        {
+          "label": "Confidence and constraints",
+          "detail": "Reliable confidence estimates, explicit limits, and escalation paths support autonomy; weak calibration or unclear constraints argue for less."
+        }
+      ],
+      "open_questions": [
+        "How reliably can confidence thresholds identify cases that need human review, especially when errors are costly?"
+      ],
+      "updated_at": "2026-12-06",
+      "evidence_refreshed_at": "2026-12-06",
+      "has_recent_change": true,
+      "evidence": [
+        {
+          "id": "clm-99df56e272",
+          "role": "support",
+          "title": "Jev: Machine-Native AI for Calibrated Decisions",
+          "url": "https://typesafe.ai/",
+          "domain": "typesafe.ai",
+          "captured_at": "2026-09-17",
+          "why_it_matters": "It describes using confidence thresholds to permit autonomous action while escalating uncertain cases."
+        },
+        {
+          "id": "clm-9703e27837",
+          "role": "support",
+          "title": "What One Engineer Learned Building a Product with AI",
+          "url": "https://drawsolve.com/blog/building-with-ai",
+          "domain": "drawsolve.com",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "It distinguishes routine implementation, where agents help, from problem definition and architecture, which remain human responsibilities."
+        },
+        {
+          "id": "clm-2061fc93c6",
+          "role": "support",
+          "title": "Software Factories, AI Agents, and the Human Bottleneck",
+          "url": "https://news.ycombinator.com/item?id=50736864",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It identifies discovering what to build and exercising judgment throughout development as human work."
+        },
+        {
+          "id": "clm-7e9b2dfeba",
+          "role": "boundary",
+          "title": "AI Software Factories Make Human Attention the Scarce Resource",
+          "url": "https://x.com/Steve_Yegge/status/2127977854944288923",
+          "domain": "x.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It frames human attention as scarce and relatively inelastic even when agent capacity grows."
+        },
+        {
+          "id": "clm-3d3d487665",
+          "role": "counter",
+          "title": "How AI Errors Can Escalate in Military Targeting",
+          "url": "https://ai-killchain.airwars.org/",
+          "domain": "ai-killchain.airwars.org",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It shows that oversight fails when people lack the time or expertise to verify recommendations."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial position: autonomy is appropriate for constrained routine execution, while human judgment and meaningful review remain essential."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "ai/harnesses-and-evaluation": {
+      "id": "ai/harnesses-and-evaluation",
+      "topic": "ai",
+      "topic_label": "AI",
+      "slug": "harnesses-and-evaluation",
+      "question": "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?",
+      "status": "active",
+      "confidence": "medium",
+      "position": "For reliable deployment, prioritize fit-for-purpose harnesses and living evaluations; stronger models help, but do not replace them.",
+      "implication": "Test model-and-harness combinations against outcome-based evaluations before launch, then monitor them in production and re-evaluate after changes. Match the harness’s guidance and autonomy to the model’s capability.",
+      "argument": "Reliability is a property of the deployed system, not just the model. Evaluations can expose errors and risks before launch, while ongoing monitoring is needed because models and their environments change. Agent evaluations are most useful when they verify outcomes rather than demand one prescribed sequence of actions.\n\nHarnesses also affect performance, though their value depends on model capability: presets can help weaker models, while stronger ones may benefit from more autonomy. The evidence therefore favors improving the surrounding system and measuring it continuously, rather than treating model strength as a sufficient proxy for reliability.",
+      "counterarguments": [
+        "Harness improvements do not help every model equally: the evidence says weaker models may benefit from presets while stronger models can benefit from greater autonomy, so model capability can change which harness works best."
+      ],
+      "conditions_that_change_answer": [
+        {
+          "label": "Model capability",
+          "detail": "If the model is weak, more structured harness support may matter more; if it is strong, excessive harness decisions may limit its performance."
+        },
+        {
+          "label": "Deployment changes",
+          "detail": "If the model or operating environment changes often, continuous production monitoring and re-evaluation become more important than one-time pre-deployment testing."
+        },
+        {
+          "label": "Evaluation quality",
+          "detail": "If evaluations lack reliable data or suitable success criteria, their results may not support confident deployment decisions."
+        }
+      ],
+      "open_questions": [
+        "Across representative real-world tasks, how much do stronger models improve reliability compared with well-matched harnesses and continuously maintained evaluations?"
+      ],
+      "updated_at": "2026-12-06",
+      "evidence_refreshed_at": "2026-12-06",
+      "has_recent_change": true,
+      "evidence": [
+        {
+          "id": "clm-d1a0af9a65",
+          "role": "support",
+          "title": "AI Evaluations for Reliable Deployment",
+          "url": "https://www.thoughtworks.com/en-in/insights/decoder/a/ai-evals",
+          "domain": "thoughtworks.com",
+          "captured_at": "2026-11-17",
+          "why_it_matters": "It describes how evaluations identify risks before launch and monitor system performance after deployment."
+        },
+        {
+          "id": "clm-d2a35211a1",
+          "role": "support",
+          "title": "A Practical Guide to Evaluating AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "domain": "anthropic.com",
+          "captured_at": "2026-11-17",
+          "why_it_matters": "It supports evaluating whether agents achieve valid outcomes rather than enforcing fixed action sequences."
+        },
+        {
+          "id": "clm-70fd3d63e8",
+          "role": "boundary",
+          "title": "Freehand: A Minimal Harness for Stronger AI Agents",
+          "url": "https://microsoft.github.io/FreeHand/",
+          "domain": "microsoft.github.io",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "It shows that the best harness design depends on model capability."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial synthesis from 3 AI sources."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "engineering/security-and-cryptography": {
+      "id": "engineering/security-and-cryptography",
+      "topic": "engineering",
+      "topic_label": "Engineering",
+      "slug": "security-and-cryptography",
+      "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
+      "status": "active",
+      "confidence": "medium-high",
+      "position": "Start cryptographic migration early, but make readiness measurable: test compatibility, rehearse changes, and preserve human accountability.",
+      "implication": "Inventory systems and dependencies now, then prioritize migration by replacement timeline and verify migration mechanisms in production. Review AI-generated code and security-critical changes rather than treating automation as a substitute for engineering judgment.",
+      "argument": "A threat need not be immediate to warrant action: some systems take 10–20 years to replace, so waiting for a practical cryptographic threat may leave too little time. Teams should measure compatibility and build and exercise migration mechanisms; a clear deadline and long lead time have not always been enough to complete migration.\n\nPreparation should also address how weaknesses combine across infrastructure, credentials, identity, and MFA, rather than treating each flaw in isolation. AI can increase the risks of weak practice when generated code is merged without verification or understanding, so accountability and repeated security testing remain essential.",
+      "counterarguments": [
+        "The cryptographic threat may be significant without being immediate or widespread, so the evidence supports early, staged preparation—not assuming an urgent, uniform migration deadline."
+      ],
+      "conditions_that_change_answer": [
+        {
+          "label": "Replacement timeline",
+          "detail": "Systems with long procurement or deployment timelines strengthen the case for starting migration earlier."
+        },
+        {
+          "label": "Compatibility readiness",
+          "detail": "Poorly measured compatibility or untested migration mechanisms increase the need for discovery and production exercises before a deadline."
+        },
+        {
+          "label": "AI code practices",
+          "detail": "If AI-generated code is merged without verification or understanding, stronger human review and accountability become more urgent."
+        }
+      ],
+      "open_questions": [
+        "Which systems in a typical engineering estate have the longest replacement timelines and the greatest compatibility barriers to post-quantum migration?"
+      ],
+      "updated_at": "2026-12-06",
+      "evidence_refreshed_at": "2026-12-06",
+      "has_recent_change": true,
+      "evidence": [
+        {
+          "id": "clm-d4ac9b4da0",
+          "role": "support",
+          "title": "Interpreting the NSA’s Cryptography Upgrade Warning",
+          "url": "https://news.ycombinator.com/item?id=50730738",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It explains why long procurement and deployment timelines make early migration prudent even when threats are not immediate."
+        },
+        {
+          "id": "clm-8f4c4870e2",
+          "role": "support",
+          "title": "Why Post-Quantum Cryptography Migration Should Accelerate",
+          "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
+          "domain": "unmitigatedrisk.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It grounds the practical recommendation to measure compatibility and exercise migration mechanisms in production."
+        },
+        {
+          "id": "clm-9b5ab57621",
+          "role": "support",
+          "title": "How Connected-Car Security Flaws Enabled Remote Vehicle Control",
+          "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
+          "domain": "shubs.io",
+          "captured_at": "2026-11-09",
+          "why_it_matters": "It shows why teams should consider interacting weaknesses across security layers, not only isolated vulnerabilities."
+        },
+        {
+          "id": "clm-20efc20b81",
+          "role": "support",
+          "title": "AI Amplifies Engineering Culture; It Does Not Replace Accountability",
+          "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
+          "domain": "iankduncan.com",
+          "captured_at": "2026-11-26",
+          "why_it_matters": "It links AI-related code risk to verification and engineering accountability rather than to AI use alone."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial position: the claims support early, testable migration and accountable security practice, while distinguishing long-term preparation from an immediate threat."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "engineering/self-hosting-and-ownership": {
+      "id": "engineering/self-hosting-and-ownership",
+      "topic": "engineering",
+      "topic_label": "Engineering",
+      "slug": "self-hosting-and-ownership",
+      "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
+      "status": "active",
+      "confidence": "medium",
+      "position": "Self-host when control or independence delivers recurring value that clearly exceeds maintenance, complexity, and reliability costs.",
+      "implication": "Prefer simple, established services for workloads where control matters and outages are tolerable or recoverable. Keep essential, failure-sensitive services hosted when upkeep or downtime would outweigh the benefits.",
+      "argument": "Self-hosting is a selective trade, not an all-or-nothing commitment: it can offer control and independence, but brings ongoing setup and maintenance work. The case is strongest when an existing tool fits your workflow and the added control is valuable enough to justify that burden; simplicity matters because complex stacks can turn ownership into continual troubleshooting.\n\nThe limiting case is a service whose failure blocks something essential. Email, for example, is described as a poor fit because the effort is high and failures can interrupt essential communication. So the decision should turn on the service’s practical value, operational complexity, and consequences of downtime—not on openness or self-sufficiency as goals by themselves.",
+      "counterarguments": [
+        "Self-hosting can reduce dependence on a provider and improve control, but its maintenance burden and reliability risks may outweigh those benefits, especially for essential services."
+      ],
+      "conditions_that_change_answer": [
+        {
+          "label": "Control value",
+          "detail": "Stronger privacy, independence, or workflow-control needs make self-hosting more worthwhile."
+        },
+        {
+          "label": "Failure consequences",
+          "detail": "If an outage would disrupt essential communication or another critical function, favor a more reliable hosted option."
+        },
+        {
+          "label": "Operational complexity",
+          "detail": "A simple, established service strengthens the case; a stack requiring continual upkeep weakens it."
+        }
+      ],
+      "open_questions": [
+        "How much maintenance and downtime can the user realistically tolerate for the control or independence gained?"
+      ],
+      "updated_at": "2026-12-06",
+      "evidence_refreshed_at": "2026-12-06",
+      "has_recent_change": true,
+      "evidence": [
+        {
+          "id": "clm-3cf1f7a8c6",
+          "role": "support",
+          "title": "Home Servers, Self-Hosting, and Private Networks",
+          "url": "https://news.ycombinator.com/item?id=49985548",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-10-09",
+          "why_it_matters": "It captures the central trade-off between control and independence on one side and ongoing maintenance on the other."
+        },
+        {
+          "id": "clm-833cdeb90e",
+          "role": "support",
+          "title": "A Practical Guide to Self-Hosting Services at Home",
+          "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
+          "domain": "viceconsole.fyi",
+          "captured_at": "2026-10-16",
+          "why_it_matters": "It directly supports treating self-hosting as selective and weighing practical value against complexity, reliability, and upkeep."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial position: the evidence supports a selective, value-over-cost rule rather than a blanket preference for self-hosting."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "product/privacy-and-open-alternatives": {
+      "id": "product/privacy-and-open-alternatives",
+      "topic": "product",
+      "topic_label": "Product",
+      "slug": "privacy-and-open-alternatives",
+      "question": "When can privacy-first and open-source products win against incumbent ecosystems?",
+      "status": "tentative",
+      "confidence": "low",
+      "position": "Privacy-first, open-source products can compete when user control comes with practical convenience, interoperability, and broad device support.",
+      "implication": "Prioritize privacy and open standards alongside everyday usability: support familiar formats, offline work, and the platforms customers already use. Treat trust alone as insufficient evidence of product-market fit.",
+      "argument": "The examples frame privacy, local control, and open standards as alternatives to ad-supported services and vendor lock-in. They also pair those values with practical appeal: customization across desktop and mobile, offline editing, common document formats, and availability across major desktop operating systems.\n\nThat combination suggests a plausible route to competition: make user control tangible without making routine work harder. But the claims describe product positioning and capabilities, not adoption or head-to-head results, so they do not establish that these products have won against incumbent ecosystems.",
+      "counterarguments": [
+        "The evidence shows features and positioning, not user adoption or competitive wins; it therefore cannot establish that privacy or open source outweighs incumbents’ advantages.",
+        "Offline access and free productivity tools are not unique to privacy-first products; Zoho’s suite, for example, also offers offline use and free access for individuals."
+      ],
+      "conditions_that_change_answer": [
+        {
+          "label": "Usability and compatibility",
+          "detail": "The case strengthens if privacy-first products work smoothly across devices, support common formats, and handle offline tasks; it weakens if control comes with practical friction."
+        },
+        {
+          "label": "Demonstrated adoption",
+          "detail": "Evidence of sustained use or switching from incumbent ecosystems would support a stronger claim; product descriptions alone keep the conclusion tentative."
+        },
+        {
+          "label": "Distinctive user value",
+          "detail": "The case weakens where incumbents offer similar convenience, such as free access or offline functionality, without users valuing the privacy or openness distinction."
+        }
+      ],
+      "open_questions": [
+        "Do these products attract and retain users switching from incumbent ecosystems, and which combination of privacy, interoperability, and convenience drives that behavior?"
+      ],
+      "updated_at": "2026-12-06",
+      "evidence_refreshed_at": "2026-12-06",
+      "has_recent_change": true,
+      "evidence": [
+        {
+          "id": "clm-a17207745f",
+          "role": "support",
+          "title": "Thunderbird: A Private, Customizable Email Platform",
+          "url": "https://www.thunderbird.net/en-US/",
+          "domain": "thunderbird.net",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "Frames an open-source, donation-funded model as a privacy-focused alternative to ad-supported email."
+        },
+        {
+          "id": "clm-c48268327d",
+          "role": "support",
+          "title": "Thundermail: Privacy-First Email from Thunderbird",
+          "url": "https://www.tb.pro/en-US/",
+          "domain": "tb.pro",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "Connects open standards to reduced vendor lock-in, a concrete user benefit."
+        },
+        {
+          "id": "clm-823ed7924e",
+          "role": "support",
+          "title": "Nextcloud Office Desktop App Powered by Euro-Office",
+          "url": "https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/",
+          "domain": "nextcloud.com",
+          "captured_at": "2026-11-27",
+          "why_it_matters": "Describes cross-platform availability, offline editing, common formats, and collaboration features."
+        },
+        {
+          "id": "clm-bf8e3df628",
+          "role": "counter",
+          "title": "Zoho Office Online and Desktop Suite",
+          "url": "https://www.zoho.com/officesuite/",
+          "domain": "zoho.com",
+          "captured_at": "2026-11-27",
+          "why_it_matters": "Shows offline access and syncing can be offered by a productivity suite outside the cited open-source examples."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial synthesis: the claims suggest a plausible competitive path through privacy plus practical usability, but provide no evidence of actual competitive wins."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "product/ai-product-workflows": {
+      "id": "product/ai-product-workflows",
+      "topic": "product",
+      "topic_label": "Product",
+      "slug": "ai-product-workflows",
+      "question": "How do AI-native workflows change product design, prioritization, and user trust?",
+      "status": "tentative",
+      "confidence": "low",
+      "position": "AI-native workflows should favor context-rich, controllable automation and disciplined pruning over feature volume.",
+      "implication": "Prioritize an AI workflow when reliable shared data enables a meaningful reduction in user effort; validate the underlying need, preserve user control, and remove features that add complexity without improving the core job.",
+      "argument": "The evidence suggests AI lowers the cost of building, which makes product judgment and maintenance more important—not less. Teams should prioritize validated problems and repeatedly prune complexity rather than equate faster feature production with better design. Workarounds can reveal recurring needs, but users’ proposed solutions should not be accepted uncritically.\n\nContext-rich data and unified workflows are presented as ways to improve automation and reduce handoffs, while customization and secure access are associated with user control and protection. These claims point toward designing AI around useful context and accountable workflows, but they do not directly establish how AI-native products affect user trust. The answer is therefore provisional, especially on trust.",
+      "counterarguments": [
+        "Consolidated workflows may reduce manual handoffs and administrative effort, so restraint and pruning should not become an excuse to preserve fragmented systems or avoid useful automation."
+      ],
+      "conditions_that_change_answer": [
+        {
+          "label": "Data readiness",
+          "detail": "If shared, structured data is reliable and provides relevant business context, broader automation is more defensible; without it, narrow workflows and human review should take precedence."
+        },
+        {
+          "label": "Repeated user need",
+          "detail": "A workaround or overloaded use case should influence prioritization when multiple users share the underlying problem, but not simply because one user requests a particular solution."
+        },
+        {
+          "label": "Control and security",
+          "detail": "If users cannot understand, control, or securely access the workflow, the case for automation weakens; stronger safeguards and customization would become more important."
+        }
+      ],
+      "open_questions": [
+        "What evidence shows that users trust AI-driven actions more when they have visibility and control over the data and steps behind them?"
+      ],
+      "updated_at": "2026-12-06",
+      "evidence_refreshed_at": "2026-12-06",
+      "has_recent_change": true,
+      "evidence": [
+        {
+          "id": "clm-4d817096a6",
+          "role": "support",
+          "title": "Why Product Teams Should Build Less and Remove More",
+          "url": "https://liamnugent.me/posts/what-you-dont-build/",
+          "domain": "liamnugent.me",
+          "captured_at": "2026-09-18",
+          "why_it_matters": "It directly connects easier AI-enabled building with the value of maintenance and selective pruning."
+        },
+        {
+          "id": "clm-8890852f14",
+          "role": "support",
+          "title": "How Platform Teams Invent the Right Work",
+          "url": "https://sujithjay.com/inventing-work",
+          "domain": "sujithjay.com",
+          "captured_at": "2026-09-30",
+          "why_it_matters": "It cautions teams to identify user problems rather than treating requested solutions as the product answer."
+        },
+        {
+          "id": "clm-691ebe2fef",
+          "role": "support",
+          "title": "Rippling’s Unified Global Workforce Platform",
+          "url": "https://www.rippling.com/en-IN",
+          "domain": "rippling.com",
+          "captured_at": "2026-12-02",
+          "why_it_matters": "It links structured shared data with better automation, reporting, and context-aware AI."
+        },
+        {
+          "id": "clm-9d7a4116f5",
+          "role": "boundary",
+          "title": "Thunderbird: A Private, Customizable Email Platform",
+          "url": "https://www.thunderbird.net/en-US/",
+          "domain": "thunderbird.net",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "It presents flexibility and user control as part of product value, a relevant boundary for automated workflows."
+        },
+        {
+          "id": "clm-b1a84fcfb1",
+          "role": "boundary",
+          "title": "JioPC: Cloud Computer Subscription",
+          "url": "https://www.jio.com/jiopc/",
+          "domain": "jio.com",
+          "captured_at": "2026-09-05",
+          "why_it_matters": "It gives a product example where secure access and data protection are explicit design features, though not evidence of AI-specific trust."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial position: the evidence supports a cautious emphasis on context, control, and pruning, but offers little direct evidence about AI-native design or user trust."
+        }
+      ],
+      "withdrawal_reason": ""
+    }
+  },
+  "spikyRecords": {
+    "portability-is-the-ai-app-test": {
+      "id": "portability-is-the-ai-app-test",
+      "slug": "portability-is-the-ai-app-test",
+      "title": "For AI-built apps, portability—not generation speed—will determine whether “anyone can make software” becomes real.",
+      "status": "active",
+      "topics": [
+        "engineering",
+        "product"
+      ],
+      "claim": "For AI-built apps, portability—not generation speed—will determine whether “anyone can make software” becomes real.",
+      "implication": "Run a migration test: build and publish a small app in ChatGPT Sites, then measure the time and data loss involved in moving its code and data to another host. Treat undocumented or blocked exits as a product defect, not a minor limitation.",
+      "argument": "Conversational app builders make creation feel effortless, but that is only one part of user agency. ChatGPT Sites offers publishing and management, yet its documented limits include no public publishing API and undocumented export behavior; invited viewers also need ChatGPT accounts. The easier it is to create an app inside one platform, the easier it is to mistake convenience for ownership.\n\nMalleable software argues for tools that can be edited, composed, and made to share data. That vision depends on users being able to take what they build into other tools, not just customize it in place. If AI lowers the cost of making software but raises the cost of leaving, it broadens creation while concentrating control.",
+      "topic_contributions": [
+        {
+          "topic": "product",
+          "contribution": "ChatGPT Sites reduces the friction of creating and publishing apps, but has documented gaps around APIs, exports, and viewer access."
+        },
+        {
+          "topic": "engineering",
+          "contribution": "Malleable software makes user agency depend on editable tools, composability, and shared data."
+        }
+      ],
+      "why_they_connect": "Both topics turn on whether users can retain control of the artifacts and data they create as they move between tools.",
+      "where_it_breaks": [
+        "A reliable, documented export and publishing API lets users migrate apps and data with little friction.",
+        "Most users consistently prefer a hosted, closed workflow even when a practical exit path is available."
+      ],
+      "updated_at": "2026-12-06",
+      "evidence": [
+        {
+          "id": "clm-b3ad258c6f",
+          "topic": "product",
+          "role": "contribution",
+          "title": "ChatGPT Sites: Capabilities, Updates, and Remaining Limits",
+          "url": "https://stacktr.ee/blog/what-is-chatgpt-sites",
+          "domain": "stacktr.ee",
+          "captured_at": "2026-09-25",
+          "why_it_matters": "It identifies concrete Sites constraints, including absent documented APIs and export behavior, that make portability a measurable concern."
+        },
+        {
+          "id": "clm-9f99f58615",
+          "topic": "engineering",
+          "role": "contribution",
+          "title": "Malleable Software: Giving Users Agency to Shape Their Tools",
+          "url": "https://www.inkandswitch.com/essay/malleable-software/",
+          "domain": "inkandswitch.com",
+          "captured_at": "2026-09-28",
+          "why_it_matters": "It supplies the user-agency case for composable tools and shared data as the basis of software malleability."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial cross-topic synthesis connecting engineering, product."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "evaluate-agent-recovery": {
+      "id": "evaluate-agent-recovery",
+      "slug": "evaluate-agent-recovery",
+      "title": "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work.",
+      "status": "active",
+      "topics": [
+        "ai",
+        "engineering"
+      ],
+      "claim": "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work.",
+      "implication": "Add fault-injection cases to agent evaluations: interrupt runs before and after tool calls, then score whether recovery preserves task state and avoids repeated side effects. Compare results with uninterrupted runs.",
+      "argument": "Durable agent frameworks checkpoint model requests, tool calls, and other work so applications can recover from crashes and continue across conversations or handoffs. That extends an agent’s useful life, but also creates a new question: after interruption, does it know what has already happened? A resumed run that repeats a payment, overwrites a file, or skips a completed step can be worse than one that simply fails visibly.\n\nAgent evaluations already treat success as a multi-turn interaction between a model and its harness, and recommend isolated trials, transcript review, and ongoing monitoring. Applying that discipline to recovery makes durability a testable behavior rather than a reassuring architectural feature. The relevant unit is not just task completion, but completion across interruptions without harmful duplicate actions or lost state.",
+      "topic_contributions": [
+        {
+          "topic": "engineering",
+          "contribution": "Pi Durable checkpoints agent work and is designed to recover from crashes and continue across handoffs."
+        },
+        {
+          "topic": "ai",
+          "contribution": "Agent evaluation guidance tests multi-turn model-and-harness behavior using isolated trials, robust graders, and monitoring."
+        }
+      ],
+      "why_they_connect": "Persistence carries agent state across failures, while evaluation provides a way to test whether that recovered state still produces correct outcomes.",
+      "where_it_breaks": [
+        "Fault-injection tests show no meaningful difference in correctness or side effects between resumed and uninterrupted runs.",
+        "The agent performs only read-only or naturally idempotent actions, so repeated work cannot cause material harm."
+      ],
+      "updated_at": "2026-12-06",
+      "evidence": [
+        {
+          "id": "clm-653a4f03ad",
+          "topic": "engineering",
+          "role": "contribution",
+          "title": "Pi Durable: A Durable, Extensible Harness for Long-Running Agents",
+          "url": "https://earendil.com/posts/pi-durable/",
+          "domain": "earendil.com",
+          "captured_at": "2026-10-02",
+          "why_it_matters": "It describes checkpointed tasks and crash recovery, the engineering behavior whose reliability needs to be tested."
+        },
+        {
+          "id": "clm-184bcafb18",
+          "topic": "ai",
+          "role": "contribution",
+          "title": "A Practical Guide to Evaluating AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "domain": "anthropic.com",
+          "captured_at": "2026-11-17",
+          "why_it_matters": "It provides evaluation methods for multi-turn agent behavior, including isolated trials, transcript review, and production monitoring."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-06",
+          "change_type": "initial",
+          "summary": "Initial cross-topic synthesis connecting ai, engineering."
+        }
+      ],
+      "withdrawal_reason": ""
+    }
+  }
+}

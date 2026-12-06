@@ -1,0 +1,15 @@
+{
+  "name": "pov-synthesizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gistify POV synthesis pipeline: ingests private Gistify notes, synthesizes verified Living POV and Spiky POV arguments, and auto-publishes public-safe Jekyll pages to ProductAndCoffee.github.io.",
+  "bin": {
+    "pov-synth": "./bin/pov-synth.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
