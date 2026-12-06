@@ -14,7 +14,7 @@ Bookmarks that could not be fetched or summarized automatically.
 | 2026-11-28 | கங்கா தேவியின் மதுரா விஜயம் - எஸ். கிருஷ்ணன் (S. Krishnan) - சுவாசம் (Swasam Bookart) \| CommonFolks | https://www.commonfolks.in/books/d/ganga-deviyin-madura-vijayam | Content too short (184 words) / likely paywall or JS-only | Needs manual |
 | 2026-11-26 | Cars India - Official Forum for discussions on Car scene! ( carin cari CarIndi CarIndia CarIND ) | https://www.reddit.com/r/CarsIndia/ | Readability could not extract article content | Needs manual |
 | 2026-11-26 | My Claude Code now calls my phone when it needs me. No Twilio, no phone number, free : r/ClaudeCode | https://www.reddit.com/r/ClaudeCode/comments/1y5y1a0/my_claude_code_now_calls_my_phone_when_it_needs/ | Readability could not extract article content | Needs manual |
-| 2026-11-25 | Macrohistory in Six Facts — Basil Halperin | https://basilhalperin.com/essays/macrohistory.html | Failed to read response body: Cannot read properties of null (reading 'tagName') | Retrying (2/3) |
+| 2026-11-25 | Macrohistory in Six Facts — Basil Halperin | https://basilhalperin.com/essays/macrohistory.html | Failed to read response body: Cannot read properties of null (reading 'tagName') | Needs manual |
 | 2026-11-25 | Shapes of Rivers | https://dominicroye.github.io/shapes-of-rivers/ | Content too short (23 words) / likely paywall or JS-only | Needs manual |
 | 2026-11-24 | linkding \| linkding | https://linkding.link/ | Content too short (122 words) / likely paywall or JS-only | Needs manual |
 | 2026-11-24 | SQLRide — Learn, Practice and Master SQL | https://sqlride.com/ | Content too short (149 words) / likely paywall or JS-only | Needs manual |
