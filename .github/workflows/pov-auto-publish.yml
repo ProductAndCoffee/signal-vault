@@ -22,6 +22,8 @@ concurrency:
 jobs:
   synthesize-and-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout private Gistify notes repo
         uses: actions/checkout@v4
@@ -45,6 +47,7 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
+          bundler: '2'
           working-directory: public-site
           bundler-cache: true
 
