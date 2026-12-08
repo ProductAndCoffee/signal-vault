@@ -1,6 +1,6 @@
 {
-  "lastSourceRevision": "a97e4c7685d889e25cbde67efe847fb5b4afc419",
-  "lastRefreshedAt": "2026-12-07",
+  "lastSourceRevision": "0baad41bd265b4570d989508bd550b83d830bd8b",
+  "lastRefreshedAt": "2026-12-08",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
       "hash": "ed007f333ff8ae1e",
@@ -637,6 +637,10 @@
     "product/2026-12-05-tv-compatibility-and-tested-models-for-a-tv-cleanup-tool.md": {
       "hash": "35a57543af9f66c0",
       "topic": "product"
+    },
+    "ai/2026-12-06-ai-regulation-and-the-future-of-linux-phones.md": {
+      "hash": "96b234fd6860ad56",
+      "topic": "ai"
     }
   },
   "livingRecords": {
@@ -648,35 +652,36 @@
       "question": "When should AI agents act autonomously, and where does the human bottleneck remain?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Let agents handle bounded, routine work under explicit constraints; keep humans responsible for goals, architecture, and consequential review.",
-      "implication": "Set autonomy thresholds and escalation rules for routine tasks, and reserve human attention for defining the problem, checking high-impact decisions, and correcting drift. Do not count a human review step as meaningful unless reviewers have the time and expertise to verify the evidence.",
-      "argument": "Agents offer the most leverage when the work is routine, the goal is clear, and their output can be checked against explicit constraints. Confidence thresholds can route uncertain cases to people, while documentation and oversight help prevent drift; in software, this makes agents useful for implementation without handing them responsibility for choosing what to build or how to structure it.\n\nThe bottleneck therefore shifts rather than disappears: people still need to define problems, provide feedback, make architectural judgments, and absorb new knowledge. More agents can also create management overhead and consume scarce human attention. In consequential settings, oversight can become nominal when reviewers lack time or expertise, so autonomy should narrow as the cost of error and difficulty of verification rise.",
+      "position": "Give agents bounded routine work; keep humans responsible for problem definition, system design, and consequential verification.",
+      "implication": "Set explicit constraints and confidence thresholds for routine tasks, with escalation for uncertain or high-impact decisions. Treat human review as a safeguard only when reviewers have enough time and expertise to check the evidence.",
+      "argument": "Agents can take meaningful work off human hands when the task is routine, the goal is clear, and constraints are explicit. Confidence-based escalation offers one way to route uncertain cases to people, while experience with coding agents suggests routine implementation is where they provide the most leverage. But orchestration itself can create management work, so adding agents is not automatically an efficiency gain.\n\nThe remaining bottleneck is often deciding what should be built and making sound architectural choices, which require human judgment and feedback. Human oversight also fails when reviewers lack the expertise or time to verify recommendations; under pressure, review can become nominal. Autonomy should therefore depend not just on task repeatability, but on whether the system can be bounded and whether meaningful human review is actually available.",
       "counterarguments": [
-        "Human oversight is not a reliable safeguard by itself: under time pressure, operators may accept algorithmic recommendations without meaningfully checking their evidence."
+        "Confidence thresholds and agent automation can reduce routine workload, so requiring human escalation too broadly may waste scarce attention.",
+        "Software factories may help prioritize requests, build features, and incorporate feedback as an agile process rather than adding unhelpful orchestration."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Task clarity",
-          "detail": "Clear, bounded tasks support more autonomy; ambiguous problems requiring discovery and judgment call for continued human involvement."
+          "detail": "Clear, routine work with explicit constraints supports more autonomy; unclear goals increase the need for human direction and feedback."
         },
         {
-          "label": "Error consequences",
-          "detail": "As the potential harm increases, autonomy should narrow and review should become more rigorous."
+          "label": "Uncertainty",
+          "detail": "If confidence estimates can reliably identify uncertain cases, threshold-based escalation can safely reserve human review for those cases."
         },
         {
           "label": "Review capacity",
-          "detail": "If reviewers lack the time or expertise to verify outputs, nominal human oversight cannot justify autonomous action."
+          "detail": "When reviewers lack time or expertise to check evidence, a nominal human-in-the-loop step does not justify greater autonomy."
         },
         {
-          "label": "Confidence and constraints",
-          "detail": "Reliable confidence estimates, explicit limits, and escalation paths support autonomy; weak calibration or unclear constraints argue for less."
+          "label": "Orchestration burden",
+          "detail": "If coordinating agents consumes more attention than the work they save, simplify the setup and rely more on sound engineering practices and direct feedback."
         }
       ],
       "open_questions": [
-        "How reliably can confidence thresholds identify cases that need human review, especially when errors are costly?"
+        "How reliably do confidence estimates distinguish cases that agents can handle from those that require informed human review?"
       ],
-      "updated_at": "2026-12-06",
-      "evidence_refreshed_at": "2026-12-06",
+      "updated_at": "2026-12-08",
+      "evidence_refreshed_at": "2026-12-08",
       "has_recent_change": true,
       "evidence": [
         {
@@ -686,7 +691,7 @@
           "url": "https://typesafe.ai/",
           "domain": "typesafe.ai",
           "captured_at": "2026-09-17",
-          "why_it_matters": "It describes using confidence thresholds to permit autonomous action while escalating uncertain cases."
+          "why_it_matters": "Describes threshold-based autonomy with uncertain cases escalated for human review."
         },
         {
           "id": "clm-9703e27837",
@@ -695,7 +700,7 @@
           "url": "https://drawsolve.com/blog/building-with-ai",
           "domain": "drawsolve.com",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It distinguishes routine implementation, where agents help, from problem definition and architecture, which remain human responsibilities."
+          "why_it_matters": "Places agent leverage in routine implementation while retaining problem definition and architecture as human responsibilities."
         },
         {
           "id": "clm-2061fc93c6",
@@ -704,7 +709,16 @@
           "url": "https://news.ycombinator.com/item?id=50736864",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It identifies discovering what to build and exercising judgment throughout development as human work."
+          "why_it_matters": "Shows why discovering what to build and applying judgment remain human-intensive."
+        },
+        {
+          "id": "clm-3d3d487665",
+          "role": "boundary",
+          "title": "How AI Errors Can Escalate in Military Targeting",
+          "url": "https://ai-killchain.airwars.org/",
+          "domain": "ai-killchain.airwars.org",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "Warns that oversight is insufficient when people cannot verify the evidence behind recommendations."
         },
         {
           "id": "clm-7e9b2dfeba",
@@ -713,19 +727,16 @@
           "url": "https://x.com/Steve_Yegge/status/2127977854944288923",
           "domain": "x.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It frames human attention as scarce and relatively inelastic even when agent capacity grows."
-        },
-        {
-          "id": "clm-3d3d487665",
-          "role": "counter",
-          "title": "How AI Errors Can Escalate in Military Targeting",
-          "url": "https://ai-killchain.airwars.org/",
-          "domain": "ai-killchain.airwars.org",
-          "captured_at": "2026-12-03",
-          "why_it_matters": "It shows that oversight fails when people lack the time or expertise to verify recommendations."
+          "why_it_matters": "Emphasizes that human attention is limited, making its pacing and protection part of the autonomy decision."
         }
       ],
       "revisions": [
+        {
+          "version": 2,
+          "date": "2026-12-08",
+          "change_type": "strengthened",
+          "summary": "Recent claims reinforce the existing case for bounded autonomy while emphasizing that orchestration can consume attention and human review is ineffective without time and expertise."
+        },
         {
           "version": 1,
           "date": "2026-12-06",
@@ -743,31 +754,27 @@
       "question": "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?",
       "status": "active",
       "confidence": "medium",
-      "position": "For reliable deployment, prioritize fit-for-purpose harnesses and living evaluations; stronger models help, but do not replace them.",
-      "implication": "Test model-and-harness combinations against outcome-based evaluations before launch, then monitor them in production and re-evaluate after changes. Match the harness’s guidance and autonomy to the model’s capability.",
-      "argument": "Reliability is a property of the deployed system, not just the model. Evaluations can expose errors and risks before launch, while ongoing monitoring is needed because models and their environments change. Agent evaluations are most useful when they verify outcomes rather than demand one prescribed sequence of actions.\n\nHarnesses also affect performance, though their value depends on model capability: presets can help weaker models, while stronger ones may benefit from more autonomy. The evidence therefore favors improving the surrounding system and measuring it continuously, rather than treating model strength as a sufficient proxy for reliability.",
+      "position": "Reliable deployment depends more on fit-for-purpose harnesses and living evaluations than on raw model strength alone.",
+      "implication": "Before launch, test the model and harness together against verifiable, outcome-based criteria; then monitor and re-evaluate them in production. Tune how much guidance and autonomy the harness provides to the model’s capability.",
+      "argument": "A stronger model does not by itself establish that a system will meet its goals or manage deployment risks. Evaluations can assess performance and risks before launch, guide changes, and build confidence, but must continue in production because models and their environments change. They work best as maintained product infrastructure, with outcomes—not prescribed action sequences—as the measure of success.\n\nHarnesses also need to fit the model and workflow rather than follow a universal recipe: presets can help weaker models, while stronger ones may benefit from more autonomy. The evidence therefore supports prioritizing the model-harness-evaluation combination over model strength in isolation, without assuming harness design can compensate for every capability gap.",
       "counterarguments": [
-        "Harness improvements do not help every model equally: the evidence says weaker models may benefit from presets while stronger models can benefit from greater autonomy, so model capability can change which harness works best."
+        "Harness performance is context-dependent: in the tested lower-tier models, first-party harnesses outperformed Freehand by 5.1 to 6.7 points, and stronger models may need different levels of autonomy. The evidence does not establish that harnesses and evaluations matter more than model capability in every task."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Model capability",
-          "detail": "If the model is weak, more structured harness support may matter more; if it is strong, excessive harness decisions may limit its performance."
+          "detail": "If the model is weaker, presets may help; if stronger, a more autonomous harness may be preferable, shifting which harness-model pairing performs best."
         },
         {
-          "label": "Deployment changes",
-          "detail": "If the model or operating environment changes often, continuous production monitoring and re-evaluation become more important than one-time pre-deployment testing."
-        },
-        {
-          "label": "Evaluation quality",
-          "detail": "If evaluations lack reliable data or suitable success criteria, their results may not support confident deployment decisions."
+          "label": "Deployment stability",
+          "detail": "If models or operating environments change, continuous monitoring and re-evaluation become more important; in a stable setting, the need for ongoing evaluation may be less intensive."
         }
       ],
       "open_questions": [
-        "Across representative real-world tasks, how much do stronger models improve reliability compared with well-matched harnesses and continuously maintained evaluations?"
+        "Across representative tasks and deployment settings, how much does changing the model improve verified outcomes compared with changing the harness and evaluation process?"
       ],
-      "updated_at": "2026-12-06",
-      "evidence_refreshed_at": "2026-12-06",
+      "updated_at": "2026-12-08",
+      "evidence_refreshed_at": "2026-12-08",
       "has_recent_change": true,
       "evidence": [
         {
@@ -777,28 +784,34 @@
           "url": "https://www.thoughtworks.com/en-in/insights/decoder/a/ai-evals",
           "domain": "thoughtworks.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It describes how evaluations identify risks before launch and monitor system performance after deployment."
+          "why_it_matters": "It describes evaluations as a way to measure goals and risks before launch and monitor performance after deployment."
         },
         {
-          "id": "clm-d2a35211a1",
+          "id": "clm-060cb934b7",
           "role": "support",
           "title": "A Practical Guide to Evaluating AI Agents",
           "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
           "domain": "anthropic.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It supports evaluating whether agents achieve valid outcomes rather than enforcing fixed action sequences."
+          "why_it_matters": "It frames evaluation suites as maintained infrastructure rather than one-time launch checks."
         },
         {
           "id": "clm-70fd3d63e8",
-          "role": "boundary",
+          "role": "support",
           "title": "Freehand: A Minimal Harness for Stronger AI Agents",
           "url": "https://microsoft.github.io/FreeHand/",
           "domain": "microsoft.github.io",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It shows that the best harness design depends on model capability."
+          "why_it_matters": "It directly supports adapting harness guidance and autonomy to model capability."
         }
       ],
       "revisions": [
+        {
+          "version": 2,
+          "date": "2026-12-08",
+          "change_type": "strengthened",
+          "summary": "The evidence reinforces the existing priority on fit-for-purpose harnesses and ongoing evaluations while adding that harness autonomy should vary with model capability."
+        },
         {
           "version": 1,
           "date": "2026-12-06",
@@ -1246,6 +1259,122 @@
           "date": "2026-12-06",
           "change_type": "initial",
           "summary": "Initial cross-topic synthesis connecting ai, engineering."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "measure-closed-workflow-loops": {
+      "id": "measure-closed-workflow-loops",
+      "slug": "measure-closed-workflow-loops",
+      "title": "AI agents should be judged by whether they close human workflow loops, not by how many tasks they execute.",
+      "status": "active",
+      "topics": [
+        "engineering",
+        "product"
+      ],
+      "claim": "AI agents should be judged by whether they close human workflow loops, not by how many tasks they execute.",
+      "implication": "Pilot an agent in a workflow with explicit handoffs and compare it with the existing process on completed outcomes, unresolved handoffs, and human rework—not just agent task counts.",
+      "argument": "Agentic coding can remove routine work, but faster execution does not establish that anyone owns the result. The engineering account argues that AI amplifies existing habits: verification and accountability produce deeper work, while carelessness ships unverified code faster.\n\nCare coordination offers a concrete parallel: software alone did not determine outcomes; workflow redesign, standardized data, training, governance, and named task ownership mattered, and some measured results were mixed. The useful unit of automation is therefore the completed loop between people and systems, not the task an agent claims to have finished.",
+      "topic_contributions": [
+        {
+          "topic": "product",
+          "contribution": "Care-coordination outcomes depended on workflow design, governance, and defined ownership, not software alone."
+        }
+      ],
+      "why_they_connect": "In both settings, automation produces value only when someone owns the handoff from a system’s action to a verified real-world outcome.",
+      "where_it_breaks": [
+        "In workflows with no meaningful human handoffs or downstream consequences, task completion may be an adequate measure.",
+        "If a controlled pilot shows that agent task counts reliably predict completed outcomes and rework, the distinction may not justify a separate metric."
+      ],
+      "updated_at": "2026-12-08",
+      "evidence": [
+        {
+          "id": "clm-f5b6488635",
+          "topic": "engineering",
+          "role": "contribution",
+          "title": "AI Amplifies Engineering Culture; It Does Not Replace Accountability",
+          "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
+          "domain": "iankduncan.com",
+          "captured_at": "2026-11-26",
+          "why_it_matters": "It links AI’s effects to verification, ownership, and accountability rather than to code generation alone."
+        },
+        {
+          "id": "clm-ffc95c7971",
+          "topic": "product",
+          "role": "contribution",
+          "title": "Epic Compass Rose: Care Coordination, Implementation, and Value-Based Outcomes",
+          "url": "https://www.mindbowser.com/epic-compass-rose-guide-to-care-coordination/",
+          "domain": "mindbowser.com",
+          "captured_at": "2026-10-21",
+          "why_it_matters": "It shows that care-coordination results depended on workflow redesign and explicit task ownership, with mixed operational measures."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-08",
+          "change_type": "initial",
+          "summary": "Initial cross-topic synthesis connecting engineering, product."
+        }
+      ],
+      "withdrawal_reason": ""
+    },
+    "separate-audience-from-capability-access": {
+      "id": "separate-audience-from-capability-access",
+      "slug": "separate-audience-from-capability-access",
+      "title": "AI-built apps need capability-level access controls, not just audience-level sharing.",
+      "status": "active",
+      "topics": [
+        "engineering",
+        "product"
+      ],
+      "claim": "AI-built apps need capability-level access controls, not just audience-level sharing.",
+      "implication": "Test whether an invited viewer can use only the app functions intended for them, especially when it connects to plugins or private services. Make publishing contingent on a review of both who can enter and what each role can do.",
+      "argument": "A site’s sharing setting answers who can view it; it does not, by itself, explain which connected services or actions that audience can reach. ChatGPT Sites supports connected apps and private-service tunnels alongside invited or public sharing, and places responsibility for shared content on the owner. That combination makes the boundary between audience access and backend capability a consequential publishing question.\n\nMCP’s production value comes partly from exposing narrowly scoped operations, not merely connecting an agent to a system. Apply the same principle to AI-built apps: define permissions around individual capabilities as well as viewers. This is not a claim that Sites lacks such controls; it is a test for whether its publishing model makes them visible and enforceable.",
+      "topic_contributions": [
+        {
+          "topic": "product",
+          "contribution": "Sites combines multiple audience-sharing modes with connected apps and private-service tunnels, while making owners responsible for shared content."
+        },
+        {
+          "topic": "engineering",
+          "contribution": "MCP can expose narrowly scoped operations, providing a model for limiting what a connected client can do."
+        }
+      ],
+      "why_they_connect": "Both app publishing and tool integration create risk when access to a user or client is mistaken for permission to every underlying capability.",
+      "where_it_breaks": [
+        "If Sites already enforces fine-grained, role-specific permissions for every connected capability and makes them clear to publishers, the proposed gap is smaller.",
+        "For apps with no connected services, private data, or consequential actions, audience-level sharing may be sufficient."
+      ],
+      "updated_at": "2026-12-08",
+      "evidence": [
+        {
+          "id": "clm-46eae99ce4",
+          "topic": "product",
+          "role": "contribution",
+          "title": "ChatGPT Sites: Creation, Publishing, Access, and Management",
+          "url": "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites",
+          "domain": "help.openai.com",
+          "captured_at": "2026-09-25",
+          "why_it_matters": "It establishes that Sites combines sharing choices with connected apps, private-service tunnels, and owner responsibility."
+        },
+        {
+          "id": "clm-4bd096099d",
+          "topic": "engineering",
+          "role": "contribution",
+          "title": "Where MCP Helps in Production—and Where It Doesn’t",
+          "url": "https://news.ycombinator.com/item?id=49548600",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-09-04",
+          "why_it_matters": "It identifies narrowly scoped operations as a core security and usability benefit of MCP."
+        }
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-08",
+          "change_type": "initial",
+          "summary": "Initial cross-topic synthesis connecting engineering, product."
         }
       ],
       "withdrawal_reason": ""
