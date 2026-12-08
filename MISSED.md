@@ -4,6 +4,7 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-06 | Lalita Sahasranama — Nama Cards | https://swamyuma.github.io/lalitha-sahasra-namam/ | Content too short (99 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-06 | Sacred Tamil Daily Calendar & Divine Panchangam \| தமிழ் நாட்காட்டி | https://tcal1.distilledego.chatgpt.site/ | Readability could not extract article content | Needs manual |
 | 2026-12-05 | Apps for GNOME – Discover the best Apps for GNOME | https://apps.gnome.org/ | Readability could not extract article content | Needs manual |
 | 2026-12-04 | Cybersecurity Risk Management and Information Protection \| HITRUST | https://hitrustalliance.net/ | Content too short (131 words) / likely paywall or JS-only | Needs manual |
