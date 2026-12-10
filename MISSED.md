@@ -4,6 +4,7 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-09 | Donald Knuth, Near The End — LessWrong | https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end | Content too short (1 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-06 | Lalita Sahasranama — Nama Cards | https://swamyuma.github.io/lalitha-sahasra-namam/ | Content too short (99 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-06 | Sacred Tamil Daily Calendar & Divine Panchangam \| தமிழ் நாட்காட்டி | https://tcal1.distilledego.chatgpt.site/ | Readability could not extract article content | Needs manual |
 | 2026-12-05 | Apps for GNOME – Discover the best Apps for GNOME | https://apps.gnome.org/ | Readability could not extract article content | Needs manual |
