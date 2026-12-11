@@ -4,6 +4,8 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-09 | Discovery is all on me and I can't keep up with an AI-accelerated dev team anymore. How are other P… | https://www.reddit.com/r/ProductManagement/comments/1yg1gg1/discovery_is_all_on_me_and_i_cant_keep_up_with_an/ | Readability could not extract article content | Needs manual |
+| 2026-12-09 | Not experiencing being the bottleneck : r/ProductManagement | https://www.reddit.com/r/ProductManagement/comments/1yggho4/not_experiencing_being_the_bottleneck/ | Readability could not extract article content | Needs manual |
 | 2026-12-09 | Donald Knuth, Near The End — LessWrong | https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end | Content too short (1 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-06 | Lalita Sahasranama — Nama Cards | https://swamyuma.github.io/lalitha-sahasra-namam/ | Content too short (99 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-06 | Sacred Tamil Daily Calendar & Divine Panchangam \| தமிழ் நாட்காட்டி | https://tcal1.distilledego.chatgpt.site/ | Readability could not extract article content | Needs manual |
