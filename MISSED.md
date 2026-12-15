@@ -4,6 +4,12 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 | Arohana Avarohana \| Anirudh Arun \| Substack | https://anirudharun.substack.com/ | Content too short (60 words) / likely paywall or JS-only | Needs manual |
+| 2026-12-14 | How do AI tools like Lean actually work when they're solving mathematical problems, and what are th… | https://www.quora.com/How-do-AI-tools-like-Lean-actually-work-when-theyre-solving-mathematical-problems-and-what-are-their-main-advantages-and-drawbacks | HTTP 403 Forbidden | Needs manual |
+| 2026-12-14 | Are Intel "Ultra" processor variants useful in practice? : r/MiniPCs | https://www.reddit.com/r/MiniPCs/comments/1o79wvj/are_intel_ultra_processor_variants_useful_in/ | Readability could not extract article content | Needs manual |
+| 2026-12-14 | Automated my job search using GitHub Actions and Telegram. Here's what I built." : r/developersIndia | https://www.reddit.com/r/developersIndia/comments/1yki5oy/automated_my_job_search_using_github_actions_and/ | Readability could not extract article content | Needs manual |
+| 2026-12-14 | Unified Offensive and Defensive Security Solutions \| UltraViolet Cyber | https://www.uvcyber.com/ | Content too short (131 words) / likely paywall or JS-only | Needs manual |
+| 2026-12-14 | 7 Claude Code features from the last few months that nobody seems to talk about : r/ClaudeCode | https://www.reddit.com/r/ClaudeCode/comments/1yk0exz/7_claude_code_features_from_the_last_few_months/ | Readability could not extract article content | Needs manual |
 | 2026-12-13 | https://www.linkedin.com/learning/ | https://www.linkedin.com/learning/ | Content too short (168 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-12 | Indian philosophy, as a family tree | https://darshanamap.com/ | Content too short (14 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-12 | Product Management in a backend-only squad: Where should the PM's responsibility end? : r/ProductMa… | https://www.reddit.com/r/ProductManagement/comments/1yitgui/product_management_in_a_backendonly_squad_where/ | Readability could not extract article content | Needs manual |
