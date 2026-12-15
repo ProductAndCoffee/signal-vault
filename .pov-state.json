@@ -1,6 +1,6 @@
 {
-  "lastSourceRevision": "aad581156c763bdbe97d5b242e9769df7c767859",
-  "lastRefreshedAt": "2026-12-14",
+  "lastSourceRevision": "fdeeddf4b8cb1f9200980ca3206e2fb38c6c5d66",
+  "lastRefreshedAt": "2026-12-15",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
       "hash": "ed007f333ff8ae1e",
@@ -673,6 +673,22 @@
     "product/2026-12-13-zettlr-a-privacy-first-writing-and-research-workspace.md": {
       "hash": "93492183a7b0175b",
       "topic": "product"
+    },
+    "engineering/2026-12-14-formalizing-paninis-sanskrit-grammar-in-lean.md": {
+      "hash": "15d955592af0afc9",
+      "topic": "engineering"
+    },
+    "engineering/2026-12-14-gravity-linux-alpha-brings-gaming-and-broad-m4-support.md": {
+      "hash": "bce923c02e0bf96d",
+      "topic": "engineering"
+    },
+    "engineering/2026-12-14-lean-formal-proofs-for-mathematics-and-software.md": {
+      "hash": "b933010d5d952541",
+      "topic": "engineering"
+    },
+    "product/2026-12-14-elevenlabs-grants-for-startups-building-voice-ai.md": {
+      "hash": "d7caf703c41fd87c",
+      "topic": "product"
     }
   },
   "livingRecords": {
@@ -877,35 +893,31 @@
       "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Begin long-lead cryptographic migration early, validate it in production, and retain accountable human review across the security system.",
-      "implication": "Inventory cryptography-dependent systems by replacement lead time, then test compatibility and migration mechanisms in production. Require people to understand and verify security-critical changes, including AI-generated code, and assess how weaknesses can combine across systems.",
-      "argument": "Post-quantum threats need not be immediate to warrant action: some systems may take 10–20 years to replace, and a clear deadline with substantial lead time has not always ensured migration is completed. Teams should therefore start with long-lead systems, measure compatibility, and exercise migration mechanisms in production rather than treating plans or deadlines as proof of readiness.\n\nPreparation must also address how security failures compound. Individually overlooked weaknesses can combine into a more consequential attack path, while AI-generated code increases risk when merged without verification or understanding. The practical response is system-wide security review with accountable human judgment—not assuming either that every threat is imminent or that automation can take responsibility.",
+      "position": "Start long-lead cryptographic migrations early, test them in production, and preserve accountable human review across interconnected security systems.",
+      "implication": "Inventory cryptography-dependent systems by replacement lead time, then prioritize migration mechanisms and production compatibility tests for the hardest-to-replace systems. Require engineers to understand and verify security-critical changes, including AI-generated code, and review how weaknesses can combine across systems.",
+      "argument": "Post-quantum threats need not be immediate to justify action: some systems can take 10–20 years to replace, and the DNSSEC example shows that even a clear deadline and substantial lead time may not be enough to complete migration. Teams should begin with long-lead systems, measure compatibility, and exercise migration mechanisms in production rather than treating plans or deadlines as proof of readiness.\n\nPreparation must also address how security failures compound. Connected-system weaknesses can combine into much greater impact, while AI-generated code is dangerous when merged without understanding or verification. AI may also help uncover unforeseen cryptographic weaknesses, according to one author’s assessment, which strengthens the case for resilience and accountable engineering rather than assuming current controls will remain sufficient.",
       "counterarguments": [
-        "A significant threat is not necessarily immediate or widespread, so teams should avoid treating future cryptographic risk as an emergency detached from actual timelines."
+        "A significant threat is not necessarily immediate or widespread, so urgency alone does not establish that every system should migrate at once; prioritization should reflect replacement timelines and system exposure."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Replacement lead time",
-          "detail": "The longer a system takes to replace, the earlier migration should begin; short replacement timelines weaken the case for prioritizing it ahead of longer-lead systems."
+          "detail": "The longer a system takes to replace or upgrade, the earlier migration should begin; shorter timelines allow more targeted sequencing."
         },
         {
-          "label": "Threat timing",
-          "detail": "Evidence that a threat is practical or widespread would strengthen the case for faster migration, while a distant or limited threat supports planned rather than emergency action."
+          "label": "Production compatibility",
+          "detail": "If testing reveals incompatibilities or migration mechanisms fail in production, teams should prioritize resolving those blockers before broad rollout."
         },
         {
-          "label": "Production readiness",
-          "detail": "Poor compatibility or untested migration mechanisms increase the need for staged production exercises before relying on the migration."
-        },
-        {
-          "label": "Security review quality",
-          "detail": "If AI-generated changes are independently verified and understood, the specific concern about unreviewed code is reduced; absent that accountability, risk increases."
+          "label": "Connected-system dependencies",
+          "detail": "Where weaknesses can chain across infrastructure, credentials, identity, or MFA, teams should assess the system as a whole rather than rank components in isolation."
         }
       ],
       "open_questions": [
-        "Which cryptography-dependent systems in a given organization have replacement timelines long enough to require migration work to begin now?"
+        "Which cryptography-dependent systems in a typical engineering organization have replacement timelines long enough that migration must begin now?"
       ],
-      "updated_at": "2026-12-13",
-      "evidence_refreshed_at": "2026-12-13",
+      "updated_at": "2026-12-15",
+      "evidence_refreshed_at": "2026-12-15",
       "has_recent_change": true,
       "evidence": [
         {
@@ -915,16 +927,16 @@
           "url": "https://news.ycombinator.com/item?id=50730738",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "The possibility of 10–20-year replacement timelines supports beginning migration well before a threat becomes practical."
+          "why_it_matters": "The cited 10–20-year replacement timelines make early migration a practical necessity for some systems."
         },
         {
-          "id": "clm-8f4c4870e2",
+          "id": "clm-cb240033ff",
           "role": "support",
           "title": "Why Post-Quantum Cryptography Migration Should Accelerate",
           "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
           "domain": "unmitigatedrisk.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It supports measuring compatibility and exercising migration mechanisms in production."
+          "why_it_matters": "The DNSSEC example shows that deadlines and lead time alone may not ensure migration is completed."
         },
         {
           "id": "clm-9b5ab57621",
@@ -933,7 +945,7 @@
           "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
           "domain": "shubs.io",
           "captured_at": "2026-11-09",
-          "why_it_matters": "It demonstrates how separate weaknesses can combine into a greater security impact."
+          "why_it_matters": "It demonstrates that individually overlooked weaknesses can combine into a more serious system-level failure."
         },
         {
           "id": "clm-20efc20b81",
@@ -942,10 +954,16 @@
           "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
           "domain": "iankduncan.com",
           "captured_at": "2026-11-26",
-          "why_it_matters": "It grounds the need to verify and understand AI-generated code in engineering practice and accountability."
+          "why_it_matters": "It grounds the need for human verification and understanding of AI-generated security-critical code."
         }
       ],
       "revisions": [
+        {
+          "version": 5,
+          "date": "2026-12-15",
+          "change_type": "strengthened",
+          "summary": "New evidence reinforces early, production-tested migration and adds clearer support for treating chained weaknesses and AI-assisted changes as accountability concerns."
+        },
         {
           "version": 4,
           "date": "2026-12-13",
@@ -979,48 +997,39 @@
       "topic_label": "Engineering",
       "slug": "self-hosting-and-ownership",
       "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
-      "status": "active",
-      "confidence": "medium",
-      "position": "Self-host when control or independence has practical value and the service’s upkeep, failure risk, and recovery needs remain proportionate.",
-      "implication": "Prefer simple, established self-hosted tools where losing service temporarily is tolerable, and keep a separate recovery path. Keep essential, failure-sensitive services hosted when their operational burden or downtime outweighs the value of control.",
-      "argument": "The evidence favors selective self-hosting, not a blanket commitment to open-source or independence. Control and reduced reliance on outside services can matter, but they come with ongoing maintenance; complexity, reliability risk, and upkeep can make a service a poor fit. Simpler projects are preferred over stacks that demand continual troubleshooting.\n\nThe deciding factor is whether the control gained is worth the operational responsibility for that particular service. Email is a clear limiting case because effort is high and failure can interrupt essential communication. Conversely, self-hosting can suit projects where control is valuable and the operator can manage the work; AI has also made one complex personal infrastructure project achievable, though that does not remove the burden or make every service a good candidate.",
+      "status": "tentative",
+      "confidence": "low",
+      "position": "Self-host when control or independence has practical value and upkeep, failure risk, and recovery remain proportionate.",
+      "implication": "Choose simple, established services when their maintenance is manageable and interruption is tolerable; keep independent backups. Avoid self-hosting essential services when their failure would be costly and their upkeep is high.",
+      "argument": "The case for self-hosting is practical control and independence, not ownership for its own sake. Contributors value those benefits, and some prefer existing self-hosted services to subscriptions or tools shaped by someone else’s workflow. But the evidence also treats self-hosting as selective: complexity and ongoing maintenance can outweigh the value gained.\n\nReliability and recovery needs set important limits. Email is singled out as a poor fit because the effort is high and failures could block essential communication; even simpler projects can become burdensome when they require frequent troubleshooting. The evidence is qualitative, so it supports a cautious decision rule rather than a universal ranking of hosted and self-hosted services.",
       "counterarguments": [
-        "Self-hosting can provide meaningful control and independence, and AI may make some complex personal infrastructure feasible; avoiding it solely because it requires maintenance could forgo those benefits."
+        "Hosted services may be preferable even when control matters: self-hosting adds maintenance work, and failures in essential services such as email can disrupt critical communication."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Failure consequences",
-          "detail": "If an outage could block essential communication or otherwise cause serious disruption, favor a hosted service."
+          "label": "Value of control",
+          "detail": "Greater practical value from independence or control makes self-hosting more worthwhile; a preference alone may not justify substantial upkeep."
+        },
+        {
+          "label": "Service criticality",
+          "detail": "If an outage would block essential communication or other important work, the case shifts toward a hosted option unless reliability and recovery are well addressed."
         },
         {
           "label": "Operational complexity",
-          "detail": "If upkeep requires extensive troubleshooting or a complex stack, the control benefit is less likely to justify self-hosting."
+          "detail": "Simple projects with little troubleshooting favor self-hosting; stacks that demand ongoing maintenance weaken the case."
         },
         {
-          "label": "Value of independence",
-          "detail": "If reducing reliance on another provider has substantial practical value, accepting more setup and maintenance may be justified."
-        },
-        {
-          "label": "Recovery readiness",
-          "detail": "If there is no separate recovery path, self-hosting becomes less attractive; redundancy alone is not a backup."
+          "label": "Recovery provisions",
+          "detail": "Reliable independent backups make self-hosting more defensible; RAID alone does not provide a backup."
         }
       ],
       "open_questions": [
-        "For which services does the value of independent control outweigh the expected maintenance and consequences of an outage?"
+        "For a specific service, how much measurable control or independence does self-hosting provide relative to its actual maintenance, outage, and recovery burden?"
       ],
-      "updated_at": "2026-12-13",
-      "evidence_refreshed_at": "2026-12-13",
+      "updated_at": "2026-12-15",
+      "evidence_refreshed_at": "2026-12-15",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-833cdeb90e",
-          "role": "support",
-          "title": "A Practical Guide to Self-Hosting Services at Home",
-          "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
-          "domain": "viceconsole.fyi",
-          "captured_at": "2026-10-16",
-          "why_it_matters": "It directly supports treating self-hosting as a selective choice based on complexity, reliability, upkeep, and practical value."
-        },
         {
           "id": "clm-3cf1f7a8c6",
           "role": "support",
@@ -1028,19 +1037,34 @@
           "url": "https://news.ycombinator.com/item?id=49985548",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-10-09",
-          "why_it_matters": "It captures the central trade-off between control and independence on one side and ongoing maintenance on the other."
+          "why_it_matters": "It identifies control and independence as benefits while acknowledging ongoing maintenance."
         },
         {
-          "id": "clm-8bb9133fed",
-          "role": "counter",
+          "id": "clm-a585fdb37c",
+          "role": "support",
           "title": "Building a Self-Hosted Remote Agentic Development System",
           "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
           "domain": "kudmitry.com",
           "captured_at": "2026-11-30",
-          "why_it_matters": "It shows that AI can make a complex personal infrastructure project achievable, qualifying a blanket rejection of complex self-hosting."
+          "why_it_matters": "It illustrates a preference for existing self-hosted services over subscriptions or tools built around another party’s workflow."
+        },
+        {
+          "id": "clm-833cdeb90e",
+          "role": "support",
+          "title": "A Practical Guide to Self-Hosting Services at Home",
+          "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
+          "domain": "viceconsole.fyi",
+          "captured_at": "2026-10-16",
+          "why_it_matters": "It directly supports treating self-hosting as selective when complexity, reliability risks, or upkeep exceed practical value."
         }
       ],
       "revisions": [
+        {
+          "version": 5,
+          "date": "2026-12-15",
+          "change_type": "strengthened",
+          "summary": "The evidence reinforces the selective self-hosting rule, particularly the contrast between practical control and high-upkeep, failure-sensitive services."
+        },
         {
           "version": 4,
           "date": "2026-12-13",
@@ -1076,31 +1100,31 @@
       "question": "When can privacy-first and open-source products win against incumbent ecosystems?",
       "status": "tentative",
       "confidence": "low",
-      "position": "Privacy-first, open-source products can win when user control comes with familiar workflows, offline utility, interoperability, and broad device support.",
-      "implication": "Treat privacy and open source as differentiators, not substitutes for usability. Prioritize common file formats, reliable offline work, and support for the devices and services customers already use.",
-      "argument": "The examples suggest that control is most compelling when paired with practical product strengths. Thunderbird combines a privacy-focused, open-source model with customization, extensibility, and desktop and mobile availability; its open-standards approach is also framed as a way to avoid vendor lock-in. These are reasons users might choose an alternative, but the claims do not show that they have done so at scale.\n\nNextcloud Office makes the convenience case more concrete: it supports common Microsoft and open document formats, offline editing, Windows, macOS, and Linux, and connection to cloud files and team collaboration. That combination is consistent with the conditions in the prior view. Still, the evidence describes capabilities and positioning rather than customer adoption or displacement of incumbent ecosystems, so the answer remains tentative.",
+      "position": "Privacy-first, open-source products can compete when control is paired with interoperable, familiar, cross-device workflows and useful offline access.",
+      "implication": "Prioritize common file formats, reliable offline editing, and support across the devices and services customers already use; treat privacy and openness as reasons to choose, not replacements for everyday utility.",
+      "argument": "The strongest product case combines user control with practical escape from lock-in. Thunderbird and Thundermail foreground privacy, customization, and open standards, while Nextcloud Office pairs open-source development with common document formats, offline editing, desktop availability across major operating systems, and access to cloud collaboration. Together, these examples suggest that openness becomes more compelling when it fits existing work rather than demanding a new one.\n\nOffline use can add value too: Zoho describes desktop access that continues without connectivity and syncs when it returns, while Penguin Mail offers a locally controlled desktop alternative. But the claims describe product models and features, not adoption or displacement of incumbents. They support a plausible route to competing, not a conclusion that privacy or open source alone makes a product win.",
       "counterarguments": [
-        "The claims describe product features and positioning, not evidence of adoption or incumbent displacement; a desktop-first, locally controlled product may also be less convenient for people who prefer web-based workflows."
+        "The evidence documents positioning and features, but gives no evidence that users switch or that these products overcome incumbent ecosystem advantages."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Observed adoption",
-          "detail": "Evidence of sustained use or switching from incumbents would support a stronger claim that these advantages can win in practice."
+          "label": "Workflow fit",
+          "detail": "If open alternatives cannot handle customers’ common files and collaboration needs, privacy and openness are less likely to overcome switching friction."
         },
         {
-          "label": "Workflow compatibility",
-          "detail": "If users encounter friction with familiar formats, services, or collaboration workflows, privacy and open source may not offset the inconvenience."
+          "label": "Access needs",
+          "detail": "Strong offline support and availability across users’ devices make the case stronger; a desktop-first offer may be a poor fit for users who need web-based access."
         },
         {
-          "label": "Device and offline support",
-          "detail": "Broad platform availability and useful offline work strengthen the case; gaps in either weaken it."
+          "label": "Market evidence",
+          "detail": "Evidence of sustained adoption or switching would raise confidence that these product advantages translate into actual wins."
         }
       ],
       "open_questions": [
-        "Do products combining privacy and open standards with offline access and broad compatibility achieve sustained retention or switching from incumbent ecosystems?"
+        "Do users choose these products over incumbents because of privacy and openness when core workflows and interoperability are comparable?"
       ],
-      "updated_at": "2026-12-13",
-      "evidence_refreshed_at": "2026-12-13",
+      "updated_at": "2026-12-15",
+      "evidence_refreshed_at": "2026-12-15",
       "has_recent_change": true,
       "evidence": [
         {
@@ -1110,7 +1134,7 @@
           "url": "https://www.thunderbird.net/en-US/",
           "domain": "thunderbird.net",
           "captured_at": "2026-12-05",
-          "why_it_matters": "Shows the privacy-focused, open-source positioning of an email alternative."
+          "why_it_matters": "Thunderbird illustrates an open-source, donation-funded privacy alternative to ad-supported email."
         },
         {
           "id": "clm-c48268327d",
@@ -1119,7 +1143,7 @@
           "url": "https://www.tb.pro/en-US/",
           "domain": "tb.pro",
           "captured_at": "2026-12-05",
-          "why_it_matters": "Connects open standards with reduced vendor lock-in."
+          "why_it_matters": "Its open-standards approach connects user control to reduced vendor lock-in."
         },
         {
           "id": "clm-823ed7924e",
@@ -1128,28 +1152,34 @@
           "url": "https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/",
           "domain": "nextcloud.com",
           "captured_at": "2026-11-27",
-          "why_it_matters": "Provides concrete evidence of compatibility, offline editing, cross-platform support, and collaboration features."
-        },
-        {
-          "id": "clm-66ad7a046e",
-          "role": "counter",
-          "title": "Penguin Mail: Privacy-Focused Mail, Calendar, and Contacts for Desktop",
-          "url": "https://penguin-mail.com/",
-          "domain": "penguin-mail.com",
-          "captured_at": "2026-10-07",
-          "why_it_matters": "Illustrates that a locally controlled, desktop-first alternative may not suit users seeking web-based workflows."
+          "why_it_matters": "Nextcloud Office combines open-source development with common formats, offline editing, multiple operating systems, and cloud collaboration."
         },
         {
           "id": "clm-bf8e3df628",
-          "role": "boundary",
+          "role": "support",
           "title": "Zoho Office Online and Desktop Suite",
           "url": "https://www.zoho.com/officesuite/",
           "domain": "zoho.com",
           "captured_at": "2026-11-27",
-          "why_it_matters": "Shows offline access and later syncing as useful product conveniences, without demonstrating privacy or open-source-driven adoption."
+          "why_it_matters": "Zoho’s offline use and later synchronization illustrate a practical benefit that does not depend on privacy positioning."
+        },
+        {
+          "id": "clm-66ad7a046e",
+          "role": "boundary",
+          "title": "Penguin Mail: Privacy-Focused Mail, Calendar, and Contacts for Desktop",
+          "url": "https://penguin-mail.com/",
+          "domain": "penguin-mail.com",
+          "captured_at": "2026-10-07",
+          "why_it_matters": "Penguin Mail’s desktop-first model illustrates that local control may suit some workflows better than others."
         }
       ],
       "revisions": [
+        {
+          "version": 3,
+          "date": "2026-12-15",
+          "change_type": "strengthened",
+          "summary": "The position now has concrete support for common formats, offline use, cross-platform availability, and open standards, while actual competitive success remains unproven."
+        },
         {
           "version": 2,
           "date": "2026-12-13",
@@ -1173,35 +1203,35 @@
       "question": "How do AI-native workflows change product design, prioritization, and user trust?",
       "status": "tentative",
       "confidence": "low",
-      "position": "AI-native products should automate shared, validated work while keeping outputs reviewable and pruning complexity.",
-      "implication": "Prioritize an AI workflow when structured shared data supports a meaningful reduction in handoffs or effort, and make its work reviewable before users depend on it. Reassess features that add complexity without advancing the core job.",
-      "argument": "The claims point toward designing AI around a coherent workflow, not adding isolated features: one product connects a task, an agent session, visual work, a reviewed diff, and an updated task. A shared, structured data layer is also presented as a basis for context-aware automation, while unified workflows may reduce manual handoffs and effort. Together, these examples support automation where context and workflow continuity are present.\n\nThat case is bounded by product discipline and user control. Evidence favors discovering validated needs through user problems and recurring workarounds rather than adopting users’ proposed solutions uncritically; it also warns that an expansive product can become complicated and still fail at its core job. Reviewable work and user control are plausible trust safeguards, but the claims do not establish their effect on trust or provide comparative evidence that AI-native designs outperform alternatives.",
+      "position": "AI-native products should automate validated, shared workflows while keeping outputs reviewable and the product focused on its core job.",
+      "implication": "Prioritize AI where shared, structured information can reduce handoffs or effort, and make its work reviewable before users rely on it. Remove additions that do not advance the core workflow; preserve user control where flexibility matters.",
+      "argument": "AI-native design is strongest when it connects steps in a real workflow rather than adding an isolated feature. One example links a task to an agent session, visual work, a reviewed diff, and an updated task; a separate platform claim argues that shared, structured data can support automation and context-aware AI. Together, these suggest prioritizing validated needs and meaningful reductions in handoffs, not AI for its own sake.\n\nTrust and focus must shape that design: reviewable work gives users a point to inspect an AI-produced change, while flexibility and control matter to some products’ appeal. But the evidence does not establish that these design choices reliably increase trust or that promised efficiency gains occur. Keep the position provisional, and regularly remove complexity that distracts from the core job.",
       "counterarguments": [
-        "Unified workflows and shared data are presented as reducing handoffs and administrative effort, so excessive pruning or requiring review at every step could preserve avoidable work; the claims do not compare these tradeoffs."
+        "The evidence offers examples and company assertions, not measured proof that AI workflows reduce effort or build trust; moreover, flexibility and customization can themselves be central product value."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Shared data quality",
-          "detail": "Reliable, structured data strengthens the case for context-aware automation; without it, the evidence for automating across workflows weakens."
+          "label": "Validated shared need",
+          "detail": "Stronger evidence that multiple users share a problem and that automation reduces handoffs would support prioritizing the workflow."
         },
         {
           "label": "Reviewability",
-          "detail": "When users can inspect consequential work, automation may be more acceptable; if outputs are difficult to review, stronger user control is needed."
+          "detail": "If users cannot inspect AI-produced work before depending on it, the case for automating that workflow weakens."
         },
         {
-          "label": "Validated recurring need",
-          "detail": "Repeated workarounds or overloaded use cases shared by other users strengthen the case to build; a one-off request does not establish that need."
+          "label": "User control",
+          "detail": "If customization or extensibility is central to the product’s appeal, simplification should preserve those capabilities rather than remove them indiscriminately."
         },
         {
-          "label": "Complexity versus core value",
-          "detail": "If added capabilities make the product more complicated without serving its core job, the case shifts toward removing them."
+          "label": "Demonstrated outcomes",
+          "detail": "Measured efficiency and trust outcomes would justify raising confidence; absent those outcomes, the position remains tentative."
         }
       ],
       "open_questions": [
-        "Do users trust AI workflows more when they can review and control consequential outputs, and does that trust persist as automation reduces manual steps?"
+        "Do AI workflows that expose reviewable outputs measurably reduce user effort while maintaining or improving trust?"
       ],
-      "updated_at": "2026-12-13",
-      "evidence_refreshed_at": "2026-12-13",
+      "updated_at": "2026-12-15",
+      "evidence_refreshed_at": "2026-12-15",
       "has_recent_change": true,
       "evidence": [
         {
@@ -1211,7 +1241,7 @@
           "url": "https://nimbalyst.com/",
           "domain": "nimbalyst.com",
           "captured_at": "2026-12-13",
-          "why_it_matters": "It provides a concrete example of an AI workflow linking a task, agent activity, visual work, and a reviewed result."
+          "why_it_matters": "It gives a concrete AI workflow that includes visual work and a reviewed diff."
         },
         {
           "id": "clm-691ebe2fef",
@@ -1220,7 +1250,7 @@
           "url": "https://www.rippling.com/en-IN",
           "domain": "rippling.com",
           "captured_at": "2026-12-02",
-          "why_it_matters": "It connects shared structured data with context-aware AI and automation."
+          "why_it_matters": "It connects shared, structured data with automation and context-aware AI."
         },
         {
           "id": "clm-5e15ad7003",
@@ -1229,28 +1259,34 @@
           "url": "https://sujithjay.com/inventing-work",
           "domain": "sujithjay.com",
           "captured_at": "2026-09-30",
-          "why_it_matters": "It supports treating recurring workarounds and shared use cases as evidence of validated needs."
+          "why_it_matters": "It supports prioritizing workarounds and use cases when they reveal needs shared by other users."
         },
         {
-          "id": "clm-b316ce6b38",
-          "role": "counter",
+          "id": "clm-b1d2e8a9a9",
+          "role": "support",
           "title": "Why Product Teams Should Build Less and Remove More",
           "url": "https://liamnugent.me/posts/what-you-dont-build/",
           "domain": "liamnugent.me",
           "captured_at": "2026-09-18",
-          "why_it_matters": "It warns that broad product scope can create complexity without reliably serving the core purpose."
+          "why_it_matters": "It grounds the recommendation to focus resources and regularly consider what to remove."
         },
         {
-          "id": "clm-9d7a4116f5",
-          "role": "boundary",
+          "id": "clm-55ab5a73de",
+          "role": "counter",
           "title": "Thunderbird: A Private, Customizable Email Platform",
           "url": "https://www.thunderbird.net/en-US/",
           "domain": "thunderbird.net",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It offers a product example associating user control with flexibility, while not directly measuring trust in AI."
+          "why_it_matters": "It shows that customization and extensibility can be central product value, limiting a blanket push toward simplification."
         }
       ],
       "revisions": [
+        {
+          "version": 3,
+          "date": "2026-12-15",
+          "change_type": "strengthened",
+          "summary": "A concrete reviewable AI workflow and claims about shared structured data reinforce the prior position, though outcome evidence remains limited."
+        },
         {
           "version": 2,
           "date": "2026-12-13",
