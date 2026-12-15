@@ -4,6 +4,10 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-15 | Imgur: The magic of the Internet | https://imgur.com/a/Hxj2oF9 | Readability could not extract article content | Needs manual |
+| 2026-12-15 | 22 years ago today, a high school student asked the Unabomber if math was worth studying. His reply… | https://www.reddit.com/r/whoathatsinteresting/comments/1yl0l30/22_years_ago_today_a_high_school_student_asked/ | Readability could not extract article content | Needs manual |
+| 2026-12-15 | IEEE Spectrum - The world's leading engineering magazine | https://spectrum.ieee.org/ | Content too short (97 words) / likely paywall or JS-only | Needs manual |
+| 2026-12-15 | Tech5: Leading Solutions in Digital Identity & Biometrics | https://tech5.ai/ | Content too short (159 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-14 | Arohana Avarohana \| Anirudh Arun \| Substack | https://anirudharun.substack.com/ | Content too short (60 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-14 | How do AI tools like Lean actually work when they're solving mathematical problems, and what are th… | https://www.quora.com/How-do-AI-tools-like-Lean-actually-work-when-theyre-solving-mathematical-problems-and-what-are-their-main-advantages-and-drawbacks | HTTP 403 Forbidden | Needs manual |
 | 2026-12-14 | Are Intel "Ultra" processor variants useful in practice? : r/MiniPCs | https://www.reddit.com/r/MiniPCs/comments/1o79wvj/are_intel_ultra_processor_variants_useful_in/ | Readability could not extract article content | Needs manual |
