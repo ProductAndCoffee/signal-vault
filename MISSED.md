@@ -4,6 +4,7 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 | AI SDK | https://ai-sdk.dev/ | Content too short (170 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-17 | Claude reverse engineered my 15yo car head unit and built me a custom home screen : r/ClaudeCode | https://www.reddit.com/r/ClaudeCode/comments/1ymeogt/claude_reverse_engineered_my_15yo_car_head_unit/ | Readability could not extract article content | Needs manual |
 | 2026-12-16 | Bhuvan-Indian Geoportal of ISRO | https://bhuvan.nrsc.gov.in/ngmaps#3.02/22.91/82.77 | Content too short (1 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-16 | Freebuff: One free AI for everything | https://freebuff.com/ | Content too short (97 words) / likely paywall or JS-only | Needs manual |
