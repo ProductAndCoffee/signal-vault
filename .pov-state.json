@@ -1,5 +1,5 @@
 {
-  "lastSourceRevision": "b182ceb68bed45bb06cf147c7bda7eb48d00ab48",
+  "lastSourceRevision": "06f6643ad54895e9f360c2cf2d0783d6daae3dc7",
   "lastRefreshedAt": "2026-12-17",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
@@ -693,6 +693,10 @@
     "engineering/2026-12-15-open-source-digital-id-offers-an-alternative-to-vendor-lock-in.md": {
       "hash": "025238137d6a3f70",
       "topic": "engineering"
+    },
+    "ai/2026-12-16-openpilot-10-end-to-end-driver-assistance.md": {
+      "hash": "365ff883245f87d1",
+      "topic": "ai"
     }
   },
   "livingRecords": {
@@ -704,56 +708,37 @@
       "question": "When should AI agents act autonomously, and where does the human bottleneck remain?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Let agents handle bounded, proven routine work; keep humans on problem definition, architecture, and consequential verification.",
-      "implication": "Use explicit constraints and confidence thresholds, retaining approval gates until reliability is demonstrated. Escalate uncertain or high-impact decisions only to reviewers with enough time and expertise to check the evidence.",
-      "argument": "The evidence supports autonomy as something agents earn, not a default: confidence thresholds can route routine, sufficiently reliable work without review, while demonstrated reliability can justify removing approval gates. Agents appear most useful in implementation and repeatable workflows, but producing output is not the same as deciding what should be built or making sound architectural choices.\n\nThe human bottleneck therefore remains in problem discovery, design, and meaningful verification. Oversight is not a safeguard if reviewers lack time or expertise, and elaborate orchestration can itself add management work. Autonomy should expand only where it reduces work without displacing the judgment needed to define goals and catch consequential errors.",
+      "position": "Agents should autonomously execute bounded, proven tasks; humans must define problems, set architecture, and verify consequential results.",
+      "implication": "Start with explicit constraints and human approval, then remove gates only where reliability is demonstrated and confidence thresholds are useful. Keep review for uncertain or high-impact decisions with people who have enough time and expertise to check the evidence.",
+      "argument": "The strongest case for agent autonomy is bounded implementation work: agents can take on routine tasks, and configured confidence thresholds can route uncertain cases to review. But capability at execution does not resolve the harder work of deciding what to build or making architectural choices; complex problems require human feedback throughout development. Autonomy should therefore be earned through demonstrated reliability, not assumed from a system’s ability to produce output. (clm-9703e27837; clm-2061fc93c6; clm-99df56e272; clm-a059707a38)\n\nHuman oversight is not automatically meaningful. Reviewers need sufficient time and expertise, especially for consequential decisions; under severe time pressure, automation bias can turn approval into a formality. Nor should agent orchestration become a new management burden: good engineering practices and direct feedback may matter more than elaborate coordination. The bottleneck remains human judgment and effective verification, so autonomy should expand only when it reduces work without making those checks nominal. (clm-3d3d487665; clm-197182d205; clm-8c64d50ed1)",
       "counterarguments": [
-        "Agent orchestration can create its own management burden; sound engineering practices and direct human feedback may matter more than adding layers of automation.",
-        "Human approval gates can become nominal under time pressure or when reviewers lack the expertise to verify AI-generated conclusions."
+        "Agent workflows can be useful as an agile automation layer for prioritizing requests, building features, and incorporating customer feedback; overly cautious approval gates could limit that leverage. (clm-fe96edfcc8)"
       ],
       "conditions_that_change_answer": [
         {
           "label": "Demonstrated reliability",
-          "detail": "Consistent performance within explicit constraints supports removing approval gates for that task; weak or untested performance calls for continued review."
+          "detail": "Consistent evidence of reliable performance in a bounded task supports removing approval gates for that task; failures or drift argue for retaining them."
         },
         {
-          "label": "Impact and uncertainty",
-          "detail": "Higher-impact or less certain decisions should remain escalated rather than being treated as routine autonomous work."
+          "label": "Decision impact",
+          "detail": "Higher-impact decisions call for stronger human review, while routine, reversible work is a better candidate for autonomy."
         },
         {
           "label": "Review capacity",
-          "detail": "If reviewers lack time or expertise, human approval is not meaningful verification; the workflow needs stronger safeguards or less reliance on the recommendation."
+          "detail": "If reviewers lack time or expertise to examine the evidence, nominal human approval is not a meaningful safeguard and the workflow should be redesigned."
         },
         {
-          "label": "Problem ambiguity",
-          "detail": "When the goal or requirements are unclear, keep humans involved in discovery and feedback rather than delegating execution alone."
+          "label": "Coordination overhead",
+          "detail": "If agent orchestration creates more management burden than it removes, prefer simpler workflows and direct human feedback."
         }
       ],
       "open_questions": [
-        "What task-specific evidence of reliability is sufficient to remove human approval gates without increasing consequential errors?"
+        "What evidence of reliability is sufficient to remove approval gates for a given task without weakening the quality of consequential verification?"
       ],
-      "updated_at": "2026-12-11",
-      "evidence_refreshed_at": "2026-12-11",
+      "updated_at": "2026-12-17",
+      "evidence_refreshed_at": "2026-12-17",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-99df56e272",
-          "role": "support",
-          "title": "Jev: Machine-Native AI for Calibrated Decisions",
-          "url": "https://typesafe.ai/",
-          "domain": "typesafe.ai",
-          "captured_at": "2026-09-17",
-          "why_it_matters": "It supports threshold-based autonomy for sufficiently confident cases and escalation of uncertain ones."
-        },
-        {
-          "id": "clm-a059707a38",
-          "role": "support",
-          "title": "AI Software Factories: From Agents to Governed Workflows",
-          "url": "https://upsun.com/blog/ai-software-factory/",
-          "domain": "upsun.com",
-          "captured_at": "2026-12-10",
-          "why_it_matters": "It frames autonomy as earned through demonstrated reliability, supporting retained gates until evidence justifies removing them."
-        },
         {
           "id": "clm-9703e27837",
           "role": "support",
@@ -761,7 +746,7 @@
           "url": "https://drawsolve.com/blog/building-with-ai",
           "domain": "drawsolve.com",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It directly distinguishes routine implementation, where agents help, from problem definition and architecture, which remain human responsibilities."
+          "why_it_matters": "It directly supports delegating routine implementation while keeping problem definition and architecture with people."
         },
         {
           "id": "clm-2061fc93c6",
@@ -770,7 +755,25 @@
           "url": "https://news.ycombinator.com/item?id=50736864",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It locates a key human contribution in discovering what should be built and applying judgment throughout development."
+          "why_it_matters": "It grounds the human bottleneck in discovering what should be built and sustaining feedback on complex problems."
+        },
+        {
+          "id": "clm-99df56e272",
+          "role": "support",
+          "title": "Jev: Machine-Native AI for Calibrated Decisions",
+          "url": "https://typesafe.ai/",
+          "domain": "typesafe.ai",
+          "captured_at": "2026-09-17",
+          "why_it_matters": "It describes threshold-based autonomy with uncertain cases escalated for review."
+        },
+        {
+          "id": "clm-a059707a38",
+          "role": "support",
+          "title": "AI Software Factories: From Agents to Governed Workflows",
+          "url": "https://upsun.com/blog/ai-software-factory/",
+          "domain": "upsun.com",
+          "captured_at": "2026-12-10",
+          "why_it_matters": "It supports making autonomy conditional on demonstrated reliability and safely removing approval gates."
         },
         {
           "id": "clm-3d3d487665",
@@ -779,10 +782,16 @@
           "url": "https://ai-killchain.airwars.org/",
           "domain": "ai-killchain.airwars.org",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It shows that human oversight is inadequate when reviewers cannot verify the recommendation with sufficient time or expertise."
+          "why_it_matters": "It shows that oversight fails as a safeguard when reviewers lack the time or expertise to verify recommendations."
         }
       ],
       "revisions": [
+        {
+          "version": 4,
+          "date": "2026-12-17",
+          "change_type": "strengthened",
+          "summary": "The evidence reinforces the existing division of labor and sharpens the requirement that human review be genuinely capable rather than merely present."
+        },
         {
           "version": 3,
           "date": "2026-12-11",
@@ -812,42 +821,33 @@
       "question": "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?",
       "status": "active",
       "confidence": "medium",
-      "position": "For reliability, fit-for-purpose harnesses and maintained evaluations matter more than raw model strength alone; neither substitutes for the other.",
-      "implication": "Evaluate the model and harness together against verifiable outcomes before launch, then monitor and re-evaluate in production. Adjust how much structure or autonomy the harness provides to the model’s capability.",
-      "argument": "Model capability matters, but it does not by itself establish that a system will perform reliably in a particular workflow. Harnesses can guide weaker models while giving stronger ones more autonomy, so reliability depends on matching the harness to the model and task rather than maximizing either in isolation.\n\nEvaluations make that fit testable: assess outcomes before deployment and keep checking performance as models and environments change. Use realistic, verifiable criteria that allow valid approaches, and treat the evaluation suite as maintained product infrastructure—not a one-time benchmark.",
+      "position": "Reliable AI depends more on a well-matched harness and maintained evaluations than on model strength alone.",
+      "implication": "Before launch, compare model–harness combinations on realistic, verifiable outcomes, then monitor and re-evaluate in production. Use more structure for weaker models and allow stronger models more autonomy.",
+      "argument": "A stronger model is not, by itself, evidence of a reliable deployed system. Evaluations can test whether systems meet defined goals and surface errors or other risks, but they need quality data and expertise; because models and environments change, pre-launch tests must be followed by production monitoring and re-evaluation. Evaluations are most useful when they check verifiable outcomes rather than require one prescribed sequence of actions.\n\nHarnesses also affect results, but there is no universal best design: evidence suggests weaker models can benefit from presets while stronger models may benefit from greater autonomy. The practical priority is therefore not harness complexity or model capability in isolation, but a tested fit between the model, harness, and task, supported by evaluations maintained as product infrastructure.",
       "counterarguments": [
-        "Raw capability and harness choice both affect results: in the reported tests, first-party harnesses led Freehand by 5.1 to 6.7 points on lower-tier models, so better harnesses do not necessarily outperform existing ones."
+        "Model capability still changes which harness works best: stronger models may need less intervention, while weaker models benefit from presets, so a single harness rule cannot apply across systems."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Model capability",
-          "detail": "Weaker models may benefit from more guided presets, while stronger models may perform better with greater autonomy."
+          "detail": "If the model is weaker, more structured presets may improve results; if it is stronger, a less interventionist harness may be better."
         },
         {
-          "label": "Workflow fit",
-          "detail": "A harness that mismatches the desired workflow can undermine reliability even if the model is capable."
+          "label": "Evaluation quality",
+          "detail": "If teams lack reliable data or expertise, evaluations may provide weaker guidance and the comparative advantage of harness tuning is less clear."
         },
         {
-          "label": "Changing environment",
-          "detail": "Changes to models or deployment conditions increase the importance of continuous monitoring and re-evaluation."
+          "label": "System change",
+          "detail": "When models or operating environments change, earlier evaluation results become less dependable, increasing the need for ongoing monitoring and re-evaluation."
         }
       ],
       "open_questions": [
-        "Across representative real-world tasks, how much does changing the harness improve outcome reliability compared with upgrading the underlying model?"
+        "Across representative tasks, how much do model upgrades improve verified outcomes compared with changing the harness while holding the model fixed?"
       ],
-      "updated_at": "2026-12-11",
-      "evidence_refreshed_at": "2026-12-11",
+      "updated_at": "2026-12-17",
+      "evidence_refreshed_at": "2026-12-17",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-70fd3d63e8",
-          "role": "support",
-          "title": "Freehand: A Minimal Harness for Stronger AI Agents",
-          "url": "https://microsoft.github.io/FreeHand/",
-          "domain": "microsoft.github.io",
-          "captured_at": "2026-12-05",
-          "why_it_matters": "It directly supports tuning harness guidance and autonomy to model capability."
-        },
         {
           "id": "clm-d1a0af9a65",
           "role": "support",
@@ -855,7 +855,7 @@
           "url": "https://www.thoughtworks.com/en-in/insights/decoder/a/ai-evals",
           "domain": "thoughtworks.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It grounds the role of pre-deployment and production evaluations while noting their resource and data requirements."
+          "why_it_matters": "It describes how evaluations measure goals and risks before and after launch, while noting their resource and data requirements."
         },
         {
           "id": "clm-d2a35211a1",
@@ -864,10 +864,25 @@
           "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
           "domain": "anthropic.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It supports judging agents by verifiable outcomes rather than prescribed action sequences."
+          "why_it_matters": "It supports evaluating whether an agent achieves verifiable goals rather than enforcing one action sequence."
+        },
+        {
+          "id": "clm-70fd3d63e8",
+          "role": "boundary",
+          "title": "Freehand: A Minimal Harness for Stronger AI Agents",
+          "url": "https://microsoft.github.io/FreeHand/",
+          "domain": "microsoft.github.io",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "It shows that useful harness structure varies with model capability."
         }
       ],
       "revisions": [
+        {
+          "version": 4,
+          "date": "2026-12-17",
+          "change_type": "narrowed",
+          "summary": "The core position remains, but new evidence narrows it by showing that the best harness depends on model capability and should be tested alongside the model."
+        },
         {
           "version": 3,
           "date": "2026-12-11",
