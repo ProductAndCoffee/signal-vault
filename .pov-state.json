@@ -1,5 +1,5 @@
 {
-  "lastSourceRevision": "6030c4865b1a2c74e9fc71514e67e3bed99e128e",
+  "lastSourceRevision": "5041153a31b3ea095fe18ca5c10806a43a5374fe",
   "lastRefreshedAt": "2026-12-18",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
@@ -697,6 +697,10 @@
     "ai/2026-12-16-openpilot-10-end-to-end-driver-assistance.md": {
       "hash": "365ff883245f87d1",
       "topic": "ai"
+    },
+    "engineering/2026-12-18-opencode-desktop-and-platform-release-rune-migration-performance-and-new-workflo.md": {
+      "hash": "c0a2cec955c507a1",
+      "topic": "engineering"
     }
   },
   "livingRecords": {
@@ -912,42 +916,37 @@
       "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Begin long-lead cryptographic migrations now, validate compatibility in production, and keep accountable engineers reviewing interconnected security risks.",
-      "implication": "Inventory systems by replacement lead time and prioritize migration mechanisms and production tests for the hardest-to-replace systems. Require engineers to verify security-critical changes and assess how weaknesses can combine across systems.",
-      "argument": "A threat need not be imminent to demand action: some systems may take 10–20 years to replace, so waiting for practical exploitation could leave too little time. Early migration should be paired with compatibility measurement and production testing; even a clear deadline and ample lead time may not ensure the work gets done.\n\nPreparation must also address how security failures compound. A chain of overlooked weaknesses can enable much greater harm than any single flaw, while AI may help uncover unexpected cryptographic weaknesses and can produce dangerous code if merged without understanding or verification. The durable response is disciplined engineering and accountable human review, not assuming tools or isolated fixes will secure the whole system.",
+      "position": "Start long-lead cryptographic migrations early, test compatibility in production, and have accountable engineers assess security across connected systems.",
+      "implication": "Inventory systems by replacement lead time and prioritize migration mechanisms and production tests for the hardest-to-replace systems. Require engineers to verify security-critical changes and examine how weaknesses can combine across systems.",
+      "argument": "A threat need not be imminent to justify action when systems take years to replace: some may require 10–20 years, and even clear deadlines may not ensure migration is completed. Teams should measure compatibility, build migration mechanisms, and exercise them in production rather than wait for a threat to become practical.\n\nPreparation should also account for security as a system property: individually overlooked weaknesses can combine into much greater impact. AI-generated code still requires human verification and understanding; while AI’s potential to uncover unexpected cryptographic weaknesses is a concern raised in the evidence, it is not a reason to treat the threat as certain or immediate.",
       "counterarguments": [
-        "A significant threat is not necessarily immediate or widespread, and migration still requires compatibility testing; treating every system as equally urgent could misallocate effort."
+        "A significant cryptographic threat may not be immediate or widespread, so migration urgency should reflect actual exposure and replacement costs rather than assume an imminent crisis."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Replacement lead time",
-          "detail": "The longer a system takes to replace, the earlier migration should begin; short replacement timelines may allow a more staged approach."
-        },
-        {
-          "label": "Compatibility results",
-          "detail": "Production testing that reveals incompatibilities should shift effort toward migration mechanisms and staged validation before broader deployment."
+          "detail": "Long procurement or deployment timelines strengthen the case for beginning migration early; short timelines may allow a more staged response."
         },
         {
           "label": "Threat immediacy",
-          "detail": "Evidence of a practical, near-term threat would strengthen the case for accelerated migration; a distant threat may support prioritization by exposure and lead time rather than blanket urgency."
+          "detail": "Evidence that a threat is practical or widespread would increase urgency; evidence that it remains distant supports prioritization by exposure and cost."
+        },
+        {
+          "label": "Compatibility",
+          "detail": "Production testing that reveals incompatibilities would make migration mechanisms and phased validation more important."
+        },
+        {
+          "label": "System interdependence",
+          "detail": "More paths for weaknesses to combine strengthen the need to review security across systems, not only individual components."
         }
       ],
       "open_questions": [
-        "Which cryptography-dependent systems in a given organization have replacement timelines long enough that migration must begin now?"
+        "Which systems in a given engineering environment have replacement timelines long enough that migration must begin before post-quantum threats become practical?"
       ],
-      "updated_at": "2026-12-15",
-      "evidence_refreshed_at": "2026-12-15",
+      "updated_at": "2026-12-18",
+      "evidence_refreshed_at": "2026-12-18",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-8f4c4870e2",
-          "role": "support",
-          "title": "Why Post-Quantum Cryptography Migration Should Accelerate",
-          "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
-          "domain": "unmitigatedrisk.com",
-          "captured_at": "2026-12-03",
-          "why_it_matters": "It supports building migration mechanisms and exercising compatibility in production."
-        },
         {
           "id": "clm-d4ac9b4da0",
           "role": "support",
@@ -955,7 +954,16 @@
           "url": "https://news.ycombinator.com/item?id=50730738",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It grounds early migration in long procurement and deployment timelines despite threats not being immediate."
+          "why_it_matters": "It supports early migration even when a threat is significant but not yet immediate or widespread."
+        },
+        {
+          "id": "clm-cb240033ff",
+          "role": "support",
+          "title": "Why Post-Quantum Cryptography Migration Should Accelerate",
+          "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
+          "domain": "unmitigatedrisk.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It shows that deadlines and lead time alone may not ensure migration is completed."
         },
         {
           "id": "clm-9b5ab57621",
@@ -964,7 +972,7 @@
           "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
           "domain": "shubs.io",
           "captured_at": "2026-11-09",
-          "why_it_matters": "It supports reviewing how multiple individually overlooked weaknesses can combine into a larger compromise."
+          "why_it_matters": "It demonstrates how individually overlooked weaknesses can combine into a more severe security impact."
         },
         {
           "id": "clm-20efc20b81",
@@ -973,10 +981,16 @@
           "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
           "domain": "iankduncan.com",
           "captured_at": "2026-11-26",
-          "why_it_matters": "It supports requiring engineers to verify and understand security-critical AI-generated code."
+          "why_it_matters": "It grounds the requirement that engineers verify and understand AI-generated security-relevant code."
         }
       ],
       "revisions": [
+        {
+          "version": 7,
+          "date": "2026-12-18",
+          "change_type": "strengthened",
+          "summary": "The position is strengthened by evidence that connected weaknesses can compound and that AI-generated code still requires accountable engineering review."
+        },
         {
           "version": 6,
           "date": "2026-12-15",
@@ -1024,35 +1038,35 @@
       "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
       "status": "active",
       "confidence": "medium",
-      "position": "Self-host when control or independence delivers concrete value that outweighs upkeep and failure risk; otherwise prefer managed simplicity.",
-      "implication": "Before adopting, identify the specific control or workflow benefit and weigh it against maintenance and recovery costs. Avoid self-hosting services whose failure would block essential communication, and keep backups independent of the hosted system.",
-      "argument": "The case for self-hosting is strongest when control, independence, or freedom from subscriptions and imposed workflows has practical value. But those benefits do not justify hosting everything: the evidence favors choosing services individually, based on whether their value exceeds the work and reliability risks they introduce.\n\nComplexity and consequences of failure should set the boundary. Simple projects are preferred over stacks that demand continual troubleshooting; self-hosted control planes can reduce reliance on another provider but require added setup and maintenance. Email illustrates the limiting case: high effort combined with the risk of losing essential communication can make self-hosting a poor trade.",
+      "position": "Self-host when control, independence, or workflow fit yields durable value greater than upkeep, reliability, and recovery costs.",
+      "implication": "Name the specific benefit first, then favor a simple setup you can maintain and recover. Avoid self-hosting essential communication when a failure could block it, and do not treat RAID as a backup.",
+      "argument": "Self-hosting is most defensible when it provides concrete control, independence, or a better fit for how the work is done. Those benefits are real, but they do not erase the ongoing work of operating the service; a self-hosted option may also trade convenience for privacy or reduced reliance on a provider.\n\nThe decision should be selective, not ideological. Prefer simple, existing services over stacks that demand continuous troubleshooting, and reject a service when its complexity or failure risk outweighs its practical value. For services whose failure would be costly, maintenance and recovery are part of the price—not afterthoughts.",
       "counterarguments": [
-        "When convenience or dependable access matters more than control, a managed option may be the better choice; self-hosted alternatives add setup and maintenance, and failure of essential communication services can be costly."
+        "Even valuable control or independence may not justify recurring setup and maintenance work, especially when reliability risks or recovery costs exceed the service’s practical benefit."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Value of control",
-          "detail": "A concrete need for independence, control, or a preferred workflow makes self-hosting more worthwhile; a merely abstract preference does not offset upkeep."
+          "label": "Concrete control benefit",
+          "detail": "A clear need for independence or a better workflow strengthens the case; a merely theoretical preference weakens it."
         },
         {
-          "label": "Failure consequences",
-          "detail": "If an outage would interrupt essential communication, the reliability risk weighs strongly against self-hosting."
+          "label": "Operational simplicity",
+          "detail": "A simple service that can be maintained reliably is more attractive than a complex stack requiring frequent troubleshooting."
         },
         {
-          "label": "Operational complexity",
-          "detail": "Simple, low-troubleshooting services favor self-hosting; stacks requiring frequent maintenance shift the choice toward managed services."
+          "label": "Failure impact",
+          "detail": "If an outage could block essential communication, the answer shifts toward a managed option unless recovery is dependable."
         },
         {
-          "label": "Recovery readiness",
-          "detail": "Reliable independent backups reduce recovery risk; redundancy such as RAID alone does not establish that data is backed up."
+          "label": "Provider trade-offs",
+          "detail": "A meaningful privacy or independence gain can justify extra work, while convenience that matters more to the user can favor the managed service."
         }
       ],
       "open_questions": [
-        "For which specific services does the value of control or independence exceed the expected maintenance and outage costs?"
+        "For a specific service, how much ongoing maintenance and recovery work is acceptable in exchange for its control or workflow benefit?"
       ],
-      "updated_at": "2026-12-15",
-      "evidence_refreshed_at": "2026-12-15",
+      "updated_at": "2026-12-18",
+      "evidence_refreshed_at": "2026-12-18",
       "has_recent_change": true,
       "evidence": [
         {
@@ -1071,7 +1085,7 @@
           "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
           "domain": "kudmitry.com",
           "captured_at": "2026-11-30",
-          "why_it_matters": "It grounds the practical value self-hosting can provide through subscription avoidance and workflow control."
+          "why_it_matters": "It grounds workflow fit and preference for existing self-hosted services as practical reasons to host."
         },
         {
           "id": "clm-833cdeb90e",
@@ -1080,10 +1094,16 @@
           "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
           "domain": "viceconsole.fyi",
           "captured_at": "2026-10-16",
-          "why_it_matters": "It directly supports treating self-hosting as a selective choice based on complexity, reliability, upkeep, and practical value."
+          "why_it_matters": "It directly supports treating self-hosting as selective and rejecting services whose costs exceed their value."
         }
       ],
       "revisions": [
+        {
+          "version": 7,
+          "date": "2026-12-18",
+          "change_type": "strengthened",
+          "summary": "The existing selective approach is reinforced by evidence that workflow fit can be a concrete benefit, while complexity and reliability remain decisive costs."
+        },
         {
           "version": 6,
           "date": "2026-12-15",
