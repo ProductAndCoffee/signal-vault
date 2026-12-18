@@ -4,6 +4,8 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | Bengaluru, India · meet.hn | https://meet.hn/city/R7902476/Bengaluru | Content too short (28 words) / likely paywall or JS-only | Needs manual |
+| 2026-12-18 | Claude Conjectures: an open catalog of candidate discoveries in biology | https://conjectures.claude.com/ | Content too short (27 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-18 | xkcd: Internet Friends | https://xkcd.com/3338/ | Content too short (83 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-17 | AI SDK | https://ai-sdk.dev/ | Content too short (170 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-17 | Claude reverse engineered my 15yo car head unit and built me a custom home screen : r/ClaudeCode | https://www.reddit.com/r/ClaudeCode/comments/1ymeogt/claude_reverse_engineered_my_15yo_car_head_unit/ | Readability could not extract article content | Needs manual |
