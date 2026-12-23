@@ -4,6 +4,8 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-21 | Is PM getting saturated, or is the work itself changing? Looking at where product management goes o… | https://www.reddit.com/r/ProductManagement/comments/1yp5ugy/is_pm_getting_saturated_or_is_the_work_itself/ | Readability could not extract article content | Needs manual |
+| 2026-12-20 | Even Spotlight | https://hospitals.even.in/spotlight/ | Content too short (57 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-18 | Bengaluru, India · meet.hn | https://meet.hn/city/R7902476/Bengaluru | Content too short (28 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-18 | Claude Conjectures: an open catalog of candidate discoveries in biology | https://conjectures.claude.com/ | Content too short (27 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-18 | xkcd: Internet Friends | https://xkcd.com/3338/ | Content too short (83 words) / likely paywall or JS-only | Needs manual |
