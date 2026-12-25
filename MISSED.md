@@ -4,6 +4,9 @@ Bookmarks that could not be fetched or summarized automatically.
 
 | Added | Title | URL | Reason | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-25 | I gave Claude Code access to everything I own, and my operating system kind of disappeared : r/Clau… | https://www.reddit.com/r/ClaudeAI/comments/1ysn54l/i_gave_claude_code_access_to_everything_i_own_and/ | Readability could not extract article content | Needs manual |
+| 2026-12-24 | The PalmPilot was a software wonderland—no app store required - Fast Company | https://www.fastcompany.com/91648185/palmpilot-apps | HTTP 403 Forbidden | Needs manual |
+| 2026-12-23 | Aurora Silicon \| Linux and Windows on Apple Silicon | https://aurorasilicon.org/ | Content too short (160 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-21 | Is PM getting saturated, or is the work itself changing? Looking at where product management goes o… | https://www.reddit.com/r/ProductManagement/comments/1yp5ugy/is_pm_getting_saturated_or_is_the_work_itself/ | Readability could not extract article content | Needs manual |
 | 2026-12-20 | Even Spotlight | https://hospitals.even.in/spotlight/ | Content too short (57 words) / likely paywall or JS-only | Needs manual |
 | 2026-12-18 | Bengaluru, India · meet.hn | https://meet.hn/city/R7902476/Bengaluru | Content too short (28 words) / likely paywall or JS-only | Needs manual |
