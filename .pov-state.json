@@ -1,5 +1,5 @@
 {
-  "lastSourceRevision": "e9c2b1ca8c092496cf21c94744f5871726ff202c",
+  "lastSourceRevision": "640bb379c28f09d0df0192080a5354005ab69a97",
   "lastRefreshedAt": "2026-12-29",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
@@ -753,6 +753,22 @@
     "engineering/2026-12-24-perplexity-for-engineering-a-multi-model-distributed-coding-agent-workspace.md": {
       "hash": "f7a31bd6924a8ca6",
       "topic": "engineering"
+    },
+    "ai/2026-12-28-ai-as-empowerment-rather-than-replacement.md": {
+      "hash": "d78b451549d49ec6",
+      "topic": "ai"
+    },
+    "ai/2026-12-28-vrucare-ai-powered-ckd-risk-detection-for-indian-insurers.md": {
+      "hash": "e481ca04444b84d9",
+      "topic": "ai"
+    },
+    "engineering/2026-12-28-linux-power-efficiency-gains-on-an-m4-max-macbook-pro.md": {
+      "hash": "a0d4afdf0552a6ba",
+      "topic": "engineering"
+    },
+    "engineering/2026-12-29-vobiz-telephony-infrastructure-for-ai-voice-agents.md": {
+      "hash": "e345c8f4d6372092",
+      "topic": "engineering"
     }
   },
   "livingRecords": {
@@ -764,35 +780,35 @@
       "question": "When should AI agents act autonomously, and where does the human bottleneck remain?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Grant autonomy to bounded tasks only as reliability is demonstrated; keep humans responsible for framing, architecture, and consequential judgment.",
-      "implication": "Begin with explicit constraints and human approval, then remove gates task by task when performance evidence supports it. Retain review only where people have the time and expertise to verify the result meaningfully.",
-      "argument": "The evidence supports earned, calibrated autonomy: confidence thresholds can route routine, reliable work to agents and uncertain cases to people, while clear constraints help prevent drift. Agents appear most useful for routine implementation; elaborate orchestration can add management burden, and engineering practice and direct feedback still matter.\n\nThe durable human bottleneck is deciding what problem to solve and making architectural or consequential judgments—not merely producing output. Human oversight is not a safeguard by itself: under time pressure or without relevant expertise, review can become nominal. Autonomy should therefore depend on demonstrated reliability and a real capacity to check the cases that remain escalated.",
+      "position": "Let agents run bounded tasks once reliability is demonstrated; humans remain essential for problem framing, architecture, and consequential verification.",
+      "implication": "Start with explicit constraints and human approval, then remove gates only for tasks with demonstrated reliability. Keep human review where reviewers have enough time and expertise to check the result meaningfully.",
+      "argument": "Agents offer their clearest leverage on routine implementation, and confidence thresholds can help route sufficiently certain cases to autonomous action while escalating uncertain ones. But producing an output is often not the hardest part: discovering what should be built, setting sound architecture, and preventing drift still call for human judgment and feedback.\n\nHuman oversight is not automatically a safeguard: under time pressure, or without relevant expertise, review can become nominal and automation bias can take hold. The right boundary is therefore not simply human versus autonomous work, but whether a task is bounded and reliability is demonstrated—and whether a human can meaningfully verify consequential decisions.",
       "counterarguments": [
-        "Even bounded automation can create substantial coordination and micromanagement costs, while routine-looking output may still need expert review to reach production quality."
+        "Agent orchestration can create its own management burden, while direct human feedback and sound engineering practices may matter more; adding approval gates can also become micromanagement."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Demonstrated reliability",
-          "detail": "Strong task-specific evidence supports removing approval gates; uncertain or inconsistent performance calls for continued constraints and escalation."
+          "detail": "Consistent performance on a bounded task supports removing approval gates; weak or untested performance argues for retaining them."
         },
         {
-          "label": "Consequence of error",
-          "detail": "As potential harm rises, retain meaningful human judgment and verification rather than treating a confidence threshold alone as sufficient."
+          "label": "Consequences of error",
+          "detail": "As the impact of a mistaken action rises, the case for human judgment and meaningful review strengthens."
         },
         {
           "label": "Review capacity",
-          "detail": "If reviewers lack time or expertise, nominal human oversight does not justify autonomy; redesign the workflow or limit the agent's authority."
+          "detail": "If reviewers lack the time or expertise to check the evidence, human approval is not an effective safeguard and the workflow needs stronger constraints or a different review design."
         },
         {
-          "label": "Problem clarity",
-          "detail": "Clear, routine implementation is a better candidate for autonomy; ambiguous goals and architectural choices require ongoing human feedback and judgment."
+          "label": "Task ambiguity",
+          "detail": "When the main challenge is determining what should be built, keep humans involved in framing and feedback rather than delegating the work as routine execution."
         }
       ],
       "open_questions": [
-        "What task-specific reliability evidence and error severity thresholds are sufficient to remove human approval without making remaining review ineffective?"
+        "What task-specific evidence is sufficient to show that an agent is reliable enough for its approval gates to be removed?"
       ],
-      "updated_at": "2026-12-25",
-      "evidence_refreshed_at": "2026-12-25",
+      "updated_at": "2026-12-29",
+      "evidence_refreshed_at": "2026-12-29",
       "has_recent_change": true,
       "evidence": [
         {
@@ -802,7 +818,7 @@
           "url": "https://typesafe.ai/",
           "domain": "typesafe.ai",
           "captured_at": "2026-09-17",
-          "why_it_matters": "It describes threshold-based autonomy with uncertain cases escalated for human review."
+          "why_it_matters": "It describes confidence thresholds for autonomous action and escalation of uncertain cases."
         },
         {
           "id": "clm-a059707a38",
@@ -811,7 +827,7 @@
           "url": "https://upsun.com/blog/ai-software-factory/",
           "domain": "upsun.com",
           "captured_at": "2026-12-10",
-          "why_it_matters": "It directly supports earning autonomy through demonstrated reliability and removing gates only with evidence."
+          "why_it_matters": "It directly supports earning autonomy through demonstrated reliability and removing approval gates only with evidence."
         },
         {
           "id": "clm-9703e27837",
@@ -820,7 +836,7 @@
           "url": "https://drawsolve.com/blog/building-with-ai",
           "domain": "drawsolve.com",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It distinguishes routine implementation leverage from human responsibility for problem definition and architecture."
+          "why_it_matters": "It distinguishes routine implementation, where agents help, from problem definition and architecture, which remain human responsibilities."
         },
         {
           "id": "clm-2061fc93c6",
@@ -829,7 +845,7 @@
           "url": "https://news.ycombinator.com/item?id=50736864",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It grounds the human bottleneck in discovering what should be built and exercising judgment throughout development."
+          "why_it_matters": "It grounds the human bottleneck in discovering what to build and providing judgment throughout development."
         },
         {
           "id": "clm-3d3d487665",
@@ -838,19 +854,16 @@
           "url": "https://ai-killchain.airwars.org/",
           "domain": "ai-killchain.airwars.org",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It shows that human oversight is insufficient when operators cannot verify the underlying evidence."
-        },
-        {
-          "id": "clm-c02f13bd6c",
-          "role": "counter",
-          "title": "Building a Minimum Viable AI Software Factory",
-          "url": "https://gauntletai.com/night-school/how-to-build-a-software-factory",
-          "domain": "gauntletai.com",
-          "captured_at": "2026-12-10",
-          "why_it_matters": "It indicates that automated output may still require engineers to bring it to production quality."
+          "why_it_matters": "It shows that nominal human oversight fails when operators lack time or expertise to verify recommendations."
         }
       ],
       "revisions": [
+        {
+          "version": 8,
+          "date": "2026-12-29",
+          "change_type": "strengthened",
+          "summary": "New evidence reinforces the reliability-first position and sharpens its boundary: oversight only protects when people can verify the result meaningfully."
+        },
         {
           "version": 7,
           "date": "2026-12-25",
@@ -902,52 +915,52 @@
       "topic_label": "AI",
       "slug": "harnesses-and-evaluation",
       "question": "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?",
-      "status": "active",
-      "confidence": "medium",
-      "position": "For reliable deployment, fit-for-purpose harnesses and maintained evaluations usually matter more than raw model strength, though capability changes the right harness.",
-      "implication": "Test model–harness combinations on a small set of realistic tasks with verifiable outcomes, then monitor and re-evaluate in production. Add useful structure for weaker models; avoid unnecessary constraints when stronger models perform better with autonomy.",
-      "argument": "Reliability is a property of the deployed system, not just the model. In the cited comparison, first-party harnesses led Freehand by 5.1 to 6.7 points on tested lower-tier models, while the broader finding is that presets can help weaker models and stronger ones may benefit from more autonomy. That argues for selecting the harness to fit the model rather than treating either a stronger model or a minimal harness as a universal answer.\n\nEvaluations make that choice testable and keep it accountable after launch: they can assess goals and risks before deployment, while production monitoring catches changes in models or environments. Their value depends on quality data and ongoing maintenance, so evaluations should reflect realistic tasks and verifiable outcomes rather than rigid action scripts or benchmark artifacts.",
+      "status": "tentative",
+      "confidence": "low",
+      "position": "Reliable AI depends more on a well-matched, continuously evaluated system than on model strength alone.",
+      "implication": "Compare model–harness combinations on a small set of realistic tasks with verifiable outcomes, then monitor and re-evaluate in production. Use more structure for weaker models and preserve autonomy when stronger models benefit from it.",
+      "argument": "The evidence favors treating reliability as a system property: evaluations can reveal whether a system meets goals and risks, and they need maintenance as models and environments change. For agents, tests should focus on verifiable outcomes rather than requiring one prescribed action sequence; a small realistic suite is a practical starting point.\n\nHarness choice is capability-dependent, not a one-way contest between model strength and scaffolding. Presets appear to help weaker models, while stronger models may benefit from autonomy; in the cited lower-tier tests, first-party harnesses still outperformed Freehand. These findings support testing the combination, but do not establish a universal ranking of harnesses, evaluations, and model capability.",
       "counterarguments": [
-        "Harnesses and evaluations cannot be assumed to compensate for an inadequate model; the evidence is limited, and it also indicates that stronger models may perform better with greater autonomy."
+        "Stronger models may perform better with greater autonomy, and the reported harness comparison covers only tested lower-tier models; it does not show that harnesses or evaluations generally matter more than model capability."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Model capability",
-          "detail": "If the model is weak, helpful presets may improve results; if it is strong, extra harness decisions may hinder performance."
+          "detail": "If a stronger model reliably succeeds with fewer constraints, prioritize capability and avoid harness choices that unnecessarily limit autonomy; weaker models may need more structure."
         },
         {
-          "label": "Evaluation quality",
-          "detail": "Poor data or stale tests weaken the case for evaluations as a reliability safeguard; realistic, maintained tests strengthen it."
+          "label": "Task verifiability",
+          "detail": "When outcomes can be checked reliably, evaluations can provide a strong basis for deployment decisions; where they cannot, confidence in measured reliability should fall."
         },
         {
-          "label": "Deployment drift",
-          "detail": "When models or environments change after launch, continuous monitoring and re-evaluation become more important."
+          "label": "System change",
+          "detail": "Frequent model or environment changes increase the importance of continuous production monitoring and re-evaluation."
         }
       ],
       "open_questions": [
-        "Across representative real-world tasks, how much reliability improvement comes from increasing model capability versus changing the harness and evaluation process?"
+        "Across representative tasks and model tiers, how much does a maintained evaluation-and-harness improvement change real-world reliability compared with upgrading the model?"
       ],
-      "updated_at": "2026-12-25",
-      "evidence_refreshed_at": "2026-12-25",
+      "updated_at": "2026-12-29",
+      "evidence_refreshed_at": "2026-12-29",
       "has_recent_change": true,
       "evidence": [
         {
           "id": "clm-e5bc53537f",
-          "role": "support",
+          "role": "counter",
           "title": "Freehand: A Minimal Harness for Stronger AI Agents",
           "url": "https://microsoft.github.io/FreeHand/",
           "domain": "microsoft.github.io",
           "captured_at": "2026-12-05",
-          "why_it_matters": "The tested lower-tier models scored better with first-party harnesses than with Freehand, showing harness choice can materially affect outcomes."
+          "why_it_matters": "In the tested lower-tier models, first-party harnesses beat Freehand, showing that harness choice can affect results and that one minimal harness is not universally best."
         },
         {
-          "id": "clm-d1a0af9a65",
+          "id": "clm-c8556312d0",
           "role": "support",
           "title": "AI Evaluations for Reliable Deployment",
           "url": "https://www.thoughtworks.com/en-in/insights/decoder/a/ai-evals",
           "domain": "thoughtworks.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It describes evaluations as tools for measuring goals and risks before deployment and monitoring performance afterward."
+          "why_it_matters": "It supports monitoring and re-evaluation because models and their operating environments can change."
         },
         {
           "id": "clm-d2a35211a1",
@@ -956,19 +969,16 @@
           "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
           "domain": "anthropic.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It supports evaluating whether agents achieve verifiable outcomes without prescribing a single action sequence."
-        },
-        {
-          "id": "clm-27c5d5fda8",
-          "role": "boundary",
-          "title": "Benchmarks for Evaluating AI Reliability, Reasoning, and Safety",
-          "url": "https://deepmind.google/research/evals/",
-          "domain": "deepmind.google",
-          "captured_at": "2026-11-17",
-          "why_it_matters": "It cautions that evaluation quality should be precise and comprehensive enough to discourage benchmark overfitting."
+          "why_it_matters": "It grounds the recommendation to judge agents by verified outcomes rather than rigid action sequences."
         }
       ],
       "revisions": [
+        {
+          "version": 8,
+          "date": "2026-12-29",
+          "change_type": "strengthened",
+          "summary": "The conditional view is reinforced by evidence that harness benefits vary with model capability and that evaluations must be maintained, though the evidence does not establish a universal ranking."
+        },
         {
           "version": 7,
           "date": "2026-12-25",
@@ -1022,42 +1032,33 @@
       "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Start cryptographic migration early and make security an accountable, system-wide engineering practice.",
-      "implication": "Inventory cryptographic exposure and replacement lead times, then prioritize migration mechanisms and production compatibility tests for systems hardest to change. Require verification of security-critical changes and review how weaknesses across connected systems can combine.",
-      "argument": "Post-quantum risk need not be immediate to justify action: some systems may take 10–20 years to replace, and even clear deadlines with extensive lead time may not ensure migration is completed. Teams should therefore identify long-lead systems early, build migration mechanisms, and test compatibility in production rather than wait for a threat to become practical.\n\nPreparation also means treating security as a system property and an accountable engineering responsibility. Connected-car weaknesses show how overlooked flaws can combine into much greater impact, while AI-generated code is dangerous when merged without verification or understanding. Possible AI-assisted discovery of cryptographic weaknesses adds uncertainty, not a reason to abandon disciplined review.",
+      "position": "Treat cryptographic migration and security verification as long-lead, accountable engineering work—not a deadline-driven retrofit.",
+      "implication": "Inventory cryptographic dependencies and replacement lead times, then prioritize hard-to-change systems and build migration mechanisms that are exercised in production. Require review of security-critical changes and assess how weaknesses across connected systems can combine.",
+      "argument": "A threat need not be immediate or widespread to warrant action: some systems may take 10–20 years to replace, and a clear deadline with ample lead time may still fail to produce a completed migration. Teams should start by measuring compatibility and building and testing migration mechanisms in production, rather than assuming they can retrofit later.\n\nPreparation also means treating security as a system-wide engineering responsibility. Connected weaknesses can compound into serious impact, while AI-generated code can increase risk when merged without verification or understanding. AI may also help uncover cryptographic weaknesses, though that possibility is an author’s view rather than a demonstrated timeline; neither it nor new tooling removes the need for accountable engineering judgment.",
       "counterarguments": [
-        "A significant threat is not necessarily immediate or widespread, and the possibility that AI may uncover unanticipated cryptographic weaknesses is an author’s concern rather than established evidence of a present break."
+        "The threat may not be immediate or widespread, and the evidence does not establish when AI or quantum advances will make cryptographic weaknesses practical; premature migration could divert effort from nearer-term risks."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Replacement lead time",
-          "detail": "Long procurement or deployment timelines strengthen the case for starting migration early; shorter timelines reduce the need to begin as far in advance."
+          "detail": "Long procurement or deployment timelines strengthen the case for starting migration early; short, reversible replacement paths reduce the urgency."
         },
         {
-          "label": "Threat immediacy",
-          "detail": "Evidence that a cryptographic threat is practical or widespread would make migration more urgent; a distant, limited threat supports planned prioritization rather than panic."
+          "label": "Compatibility evidence",
+          "detail": "Production testing that exposes broad incompatibility or operational risk should shift effort toward staged migration mechanisms and targeted prioritization."
         },
         {
-          "label": "Production compatibility",
-          "detail": "If migration mechanisms fail compatibility tests, teams should prioritize resolving those failures before relying on the migration in production."
+          "label": "Threat evidence",
+          "detail": "Evidence that cryptographic weaknesses are becoming practical or widespread would increase urgency; evidence that the threat remains remote would support a measured, risk-ranked rollout."
         }
       ],
       "open_questions": [
-        "Which systems in the organization combine cryptographic exposure with replacement timelines long enough to require migration work now?"
+        "Which systems in the organization have the longest cryptographic replacement lead times, and what production tests would reveal whether they can migrate safely?"
       ],
-      "updated_at": "2026-12-25",
-      "evidence_refreshed_at": "2026-12-25",
+      "updated_at": "2026-12-29",
+      "evidence_refreshed_at": "2026-12-29",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-339913e7de",
-          "role": "support",
-          "title": "Interpreting the NSA’s Cryptography Upgrade Warning",
-          "url": "https://news.ycombinator.com/item?id=50730738",
-          "domain": "news.ycombinator.com",
-          "captured_at": "2026-12-03",
-          "why_it_matters": "The cited 10–20-year replacement timelines show why preparation may need to precede practical threats by years."
-        },
         {
           "id": "clm-8f4c4870e2",
           "role": "support",
@@ -1065,7 +1066,16 @@
           "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
           "domain": "unmitigatedrisk.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It supports building migration mechanisms and testing compatibility in production."
+          "why_it_matters": "It directly supports measuring compatibility and exercising migration mechanisms in production."
+        },
+        {
+          "id": "clm-d4ac9b4da0",
+          "role": "support",
+          "title": "Interpreting the NSA’s Cryptography Upgrade Warning",
+          "url": "https://news.ycombinator.com/item?id=50730738",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "It explains why a significant but not immediate threat can still justify early migration."
         },
         {
           "id": "clm-9b5ab57621",
@@ -1074,7 +1084,7 @@
           "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
           "domain": "shubs.io",
           "captured_at": "2026-11-09",
-          "why_it_matters": "It demonstrates how individually overlooked weaknesses can compound across connected systems."
+          "why_it_matters": "It supports reviewing connected systems for chains of weaknesses rather than evaluating vulnerabilities only in isolation."
         },
         {
           "id": "clm-20efc20b81",
@@ -1083,10 +1093,16 @@
           "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
           "domain": "iankduncan.com",
           "captured_at": "2026-11-26",
-          "why_it_matters": "It ties AI-related risk to verification and engineering accountability rather than treating it as inevitable."
+          "why_it_matters": "It links security risk to inadequate verification and understanding of AI-generated code."
         }
       ],
       "revisions": [
+        {
+          "version": 10,
+          "date": "2026-12-29",
+          "change_type": "strengthened",
+          "summary": "The position is strengthened by evidence that long replacement timelines and missed migration deadlines make early, production-tested preparation more important."
+        },
         {
           "version": 9,
           "date": "2026-12-25",
@@ -1152,42 +1168,37 @@
       "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Self-host when control or workflow fit creates durable value that exceeds the service’s maintenance and reliability costs.",
-      "implication": "Name the benefit and the upkeep you can sustain before adopting a service; prefer simple, recoverable setups. Keep high-consequence services such as email on a dependable alternative when failure would disrupt essential communication.",
-      "argument": "The case for self-hosting is strongest when it gives meaningful control, independence, or a better fit for how work is done. A self-hosted development system shows that existing tools can support a substantial workflow, while a self-hosted control plane can reduce reliance on another provider’s services. These benefits are real, but they do not erase the work of operating the system.\n\nThe right choice is selective, not ideological: reject services whose complexity, reliability risks, or upkeep exceed their practical value. Favor simple systems that can be maintained and recovered, and be especially cautious when outages would block essential communication. Open-source or self-hosted infrastructure is worth its cost when its concrete benefit remains valuable after accounting for ownership.",
+      "position": "Self-host when durable control or workflow gains justify the upkeep and reliability risk; otherwise use a dependable managed service.",
+      "implication": "Before deploying, name the specific control or workflow gain and assess the maintenance and recovery burden you can sustain. Keep critical communications on a dependable alternative if an outage would block essential contact.",
+      "argument": "Self-hosting is a selective choice, not an all-or-nothing commitment. Control, independence, and a better fit with one’s workflow can justify running services oneself, particularly when existing self-hosted tools meet the need without adding unnecessary layers. But those gains must be durable enough to outweigh ongoing maintenance.\n\nThe practical test is whether the service remains simple to operate and recover. Setup and upkeep can outweigh privacy or control benefits, and reliability matters most when failure disrupts essential communication; email is a clear case for restraint. Prefer self-hosting where the value is concrete and the operational burden is manageable, not merely because open-source or self-hosted options are available.",
       "counterarguments": [
-        "A service may be too demanding or failure-prone to operate reliably; email is a clear example because outages can prevent essential communication."
+        "Self-hosting can deliver meaningful control and workflow fit, while managed services may impose their own dependence or constraints; accepting more upkeep may be worthwhile when those gains are substantial."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Control or workflow value",
-          "detail": "Stronger benefits from independence, privacy, or a better workflow make the operational burden more worthwhile."
+          "label": "Durable workflow gain",
+          "detail": "A strong, recurring fit with an established workflow makes self-hosting more worthwhile; a marginal convenience does not."
         },
         {
           "label": "Maintenance capacity",
-          "detail": "Limited time or tolerance for troubleshooting favors managed services or simpler self-hosted projects."
+          "detail": "Reliable time and skill for ongoing upkeep favor self-hosting; limited capacity shifts the choice toward managed services."
         },
         {
-          "label": "Failure consequence",
-          "detail": "If an outage would interrupt essential communication or other critical work, the case for self-hosting weakens unless reliability and recovery are dependable."
+          "label": "Failure consequences",
+          "detail": "If an outage could block essential communication, favor a dependable alternative; lower-consequence services are better candidates."
+        },
+        {
+          "label": "Implementation complexity",
+          "detail": "A simple existing service strengthens the case; stacks that demand many components or repeated troubleshooting weaken it."
         }
       ],
       "open_questions": [
-        "What level of ongoing maintenance and recovery effort can an operator reliably sustain for the specific service?"
+        "How much ongoing maintenance and recovery effort do these self-hosted services actually require compared with the managed alternatives they replace?"
       ],
-      "updated_at": "2026-12-25",
-      "evidence_refreshed_at": "2026-12-25",
+      "updated_at": "2026-12-29",
+      "evidence_refreshed_at": "2026-12-29",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-3cf1f7a8c6",
-          "role": "support",
-          "title": "Home Servers, Self-Hosting, and Private Networks",
-          "url": "https://news.ycombinator.com/item?id=49985548",
-          "domain": "news.ycombinator.com",
-          "captured_at": "2026-10-09",
-          "why_it_matters": "It directly pairs the appeal of control and independence with the ongoing maintenance burden."
-        },
         {
           "id": "clm-833cdeb90e",
           "role": "support",
@@ -1195,7 +1206,16 @@
           "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
           "domain": "viceconsole.fyi",
           "captured_at": "2026-10-16",
-          "why_it_matters": "It supports a selective decision rule based on practical value versus complexity, reliability risk, and upkeep."
+          "why_it_matters": "It directly supports a selective cost-benefit test based on complexity, reliability, upkeep, and practical value."
+        },
+        {
+          "id": "clm-3cf1f7a8c6",
+          "role": "support",
+          "title": "Home Servers, Self-Hosting, and Private Networks",
+          "url": "https://news.ycombinator.com/item?id=49985548",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-10-09",
+          "why_it_matters": "It captures the central trade-off between control and independence on one side and ongoing maintenance on the other."
         },
         {
           "id": "clm-a585fdb37c",
@@ -1204,10 +1224,16 @@
           "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
           "domain": "kudmitry.com",
           "captured_at": "2026-11-30",
-          "why_it_matters": "It illustrates how self-hosted existing services can better fit a preferred workflow."
+          "why_it_matters": "It shows how preference for existing self-hosted services can be driven by workflow fit and avoiding unwanted tools or subscriptions."
         }
       ],
       "revisions": [
+        {
+          "version": 10,
+          "date": "2026-12-29",
+          "change_type": "strengthened",
+          "summary": "The position is reinforced by evidence that self-hosting can serve control and workflow needs, while simplicity, upkeep, and reliability set clear limits."
+        },
         {
           "version": 9,
           "date": "2026-12-25",
