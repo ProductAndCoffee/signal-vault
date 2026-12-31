@@ -241,41 +241,28 @@ function buildWithdrawnRecord(previousRecord, { reason, runDate }) {
 }
 
 /**
- * Verify a Spiky POV candidate against cross-topic necessity (>= minDistinctTopics)
- * and near-duplicate suppression against existing published takes.
+ * Determine whether a Spiky POV take changed substantively vs. merely restating
+ * the existing claim and implication.
  */
-function verifySpikyCandidate({
-  candidate,
-  retrievedClaims,
-  existingTakes = [],
-  minDistinctTopics = 2,
-  runDate
-}) {
-  const errors = [];
-  if (!candidate || typeof candidate !== 'object') {
-    return { ok: false, errors: ['Spiky candidate must be a JSON object'] };
-  }
+function isSubstantiveSpikyChange(prev, next) {
+  if (!prev) return true;
+  if (prev.status !== next.status) return true;
 
-  const claimMap = new Map(retrievedClaims.map(c => [c.id, c]));
-  const claim = String(candidate.claim || '').trim();
-  const implication = String(candidate.implication || '').trim();
-  const argument = String(candidate.argument || '').trim();
-  const slug = slugify(candidate.slug || claim);
-
-  if (!slug) errors.push('Missing valid slug');
-  if (!claim) errors.push('Missing claim');
-  if (!implication) errors.push('Missing testable implication');
-  if (!argument) errors.push('Missing argument prose');
-
-  // Near-duplicate check against existing active takes
-  for (const existing of existingTakes) {
-    if (existing.status === 'withdrawn') continue;
-    if (existing.id === slug || jaccardSimilarity(existing.claim, claim) >= 0.65) {
-      errors.push(`Near-duplicate of existing take "${existing.id}"`);
-      break;
+  const claimSim = jaccardSimilarity(prev.claim, next.claim);
+  const impSim = jaccardSimilarity(prev.implication, next.implication);
+  if (claimSim >= 0.72 && impSim >= 0.65) {
+    const prevBreakCount = (prev.where_it_breaks || []).length;
+    const nextBreakCount = (next.where_it_breaks || []).length;
+    if (Math.abs(nextBreakCount - prevBreakCount) === 0) {
+      return false;
     }
   }
+  return true;
+}
 
+function validateSpikyEvidence({ candidate, retrievedClaims, minDistinctTopics }) {
+  const errors = [];
+  const claimMap = new Map(retrievedClaims.map(c => [c.id, c]));
   const rawCitations = Array.isArray(candidate.citations) ? candidate.citations : [];
   if (rawCitations.length < minDistinctTopics) {
     errors.push(`Spiky take must cite at least ${minDistinctTopics} claims across distinct topics`);
@@ -311,10 +298,6 @@ function verifySpikyCandidate({
     errors.push(`Cross-topic requirement failed: cited only ${citedTopics.size} topic(s), need >= ${minDistinctTopics}`);
   }
 
-  if (errors.length > 0) {
-    return { ok: false, errors };
-  }
-
   const topics = Array.from(citedTopics).sort();
   const topicContributions = Array.isArray(candidate.topic_contributions)
     ? candidate.topic_contributions
@@ -325,6 +308,51 @@ function verifySpikyCandidate({
         .filter(tc => tc.topic && tc.contribution && citedTopics.has(tc.topic))
     : [];
 
+  return { errors, topics, citedTopics, topicContributions, evidence };
+}
+
+/**
+ * Verify a Spiky POV candidate against cross-topic necessity (>= minDistinctTopics)
+ * and near-duplicate suppression against existing published takes.
+ */
+function verifySpikyCandidate({
+  candidate,
+  retrievedClaims,
+  existingTakes = [],
+  minDistinctTopics = 2,
+  runDate
+}) {
+  const errors = [];
+  if (!candidate || typeof candidate !== 'object') {
+    return { ok: false, errors: ['Spiky candidate must be a JSON object'] };
+  }
+
+  const claim = String(candidate.claim || '').trim();
+  const implication = String(candidate.implication || '').trim();
+  const argument = String(candidate.argument || '').trim();
+  const slug = slugify(candidate.slug || claim);
+
+  if (!slug) errors.push('Missing valid slug');
+  if (!claim) errors.push('Missing claim');
+  if (!implication) errors.push('Missing testable implication');
+  if (!argument) errors.push('Missing argument prose');
+
+  // Near-duplicate check against existing active takes
+  for (const existing of existingTakes) {
+    if (existing.status === 'withdrawn') continue;
+    if (existing.id === slug || jaccardSimilarity(existing.claim, claim) >= 0.65) {
+      errors.push(`Near-duplicate of existing take "${existing.id}"`);
+      break;
+    }
+  }
+
+  const checked = validateSpikyEvidence({ candidate, retrievedClaims, minDistinctTopics });
+  errors.push(...checked.errors);
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
   const whereItBreaks = Array.isArray(candidate.where_it_breaks)
     ? candidate.where_it_breaks.map(s => String(s || '').trim()).filter(Boolean)
     : [];
@@ -334,21 +362,22 @@ function verifySpikyCandidate({
     slug,
     title: claim,
     status: 'active',
-    topics,
+    topics: checked.topics,
     claim,
     implication,
     argument,
-    topic_contributions: topicContributions,
+    topic_contributions: checked.topicContributions,
     why_they_connect: String(candidate.why_they_connect || '').trim(),
     where_it_breaks: whereItBreaks,
     updated_at: runDate,
-    evidence,
+    evidence_refreshed_at: runDate,
+    evidence: checked.evidence,
     revisions: [
       {
         version: 1,
         date: runDate,
         change_type: 'initial',
-        summary: `Initial cross-topic synthesis connecting ${topics.join(', ')}.`
+        summary: `Initial cross-topic synthesis connecting ${checked.topics.join(', ')}.`
       }
     ],
     withdrawal_reason: ''
@@ -357,11 +386,115 @@ function verifySpikyCandidate({
   return { ok: true, record };
 }
 
+/**
+ * Verify a periodic revision of an existing Spiky POV take.
+ * Preserves stable id/slug, suppresses noisy revisions on restatements, and bumps
+ * revisions when the claim, implication, or boundary conditions change substantively.
+ */
+function verifySpikyRevision({
+  candidate,
+  previousRecord,
+  retrievedClaims,
+  minDistinctTopics = 2,
+  runDate
+}) {
+  const errors = [];
+  if (!previousRecord || typeof previousRecord !== 'object') {
+    return { ok: false, errors: ['Missing previousRecord for spiky revision'] };
+  }
+  if (!candidate || typeof candidate !== 'object') {
+    return { ok: false, errors: ['Spiky revision candidate must be a JSON object'] };
+  }
+
+  const claim = String(candidate.claim || '').trim();
+  const implication = String(candidate.implication || '').trim();
+  const argument = String(candidate.argument || '').trim();
+
+  if (!claim) errors.push('Missing claim');
+  if (!implication) errors.push('Missing testable implication');
+  if (!argument) errors.push('Missing argument prose');
+
+  const checked = validateSpikyEvidence({ candidate, retrievedClaims, minDistinctTopics });
+  errors.push(...checked.errors);
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  const whereItBreaks = Array.isArray(candidate.where_it_breaks)
+    ? candidate.where_it_breaks.map(s => String(s || '').trim()).filter(Boolean)
+    : [];
+
+  const nextCore = {
+    status: 'active',
+    claim,
+    implication,
+    where_it_breaks: whereItBreaks
+  };
+
+  const substantiveChange = isSubstantiveSpikyChange(previousRecord, nextCore);
+  const prevRevisions = Array.isArray(previousRecord.revisions) ? previousRecord.revisions : [];
+
+  let revisions;
+  let updatedAt;
+  if (substantiveChange) {
+    const nextVersion = prevRevisions.length + 1;
+    const changeType = ['strengthened', 'narrowed', 'revised'].includes(candidate.change_type)
+      ? candidate.change_type
+      : 'revised';
+    const summary = String(candidate.change_summary || '').trim()
+      || `Updated cross-topic bet based on refreshed ${checked.topics.join(', ')} evidence.`;
+    revisions = [
+      {
+        version: nextVersion,
+        date: runDate,
+        change_type: changeType,
+        summary
+      },
+      ...prevRevisions
+    ];
+    updatedAt = runDate;
+  } else {
+    revisions = prevRevisions;
+    updatedAt = previousRecord.updated_at || runDate;
+  }
+
+  const record = {
+    ...previousRecord,
+    id: previousRecord.id,
+    slug: previousRecord.slug || previousRecord.id,
+    title: substantiveChange ? claim : previousRecord.title,
+    status: 'active',
+    topics: checked.topics,
+    claim: substantiveChange ? claim : previousRecord.claim,
+    implication: substantiveChange ? implication : previousRecord.implication,
+    argument: substantiveChange ? argument : previousRecord.argument,
+    topic_contributions: substantiveChange && checked.topicContributions.length > 0
+      ? checked.topicContributions
+      : (checked.topicContributions.length >= checked.topics.length
+          ? checked.topicContributions
+          : previousRecord.topic_contributions),
+    why_they_connect: substantiveChange
+      ? (String(candidate.why_they_connect || '').trim() || previousRecord.why_they_connect)
+      : previousRecord.why_they_connect,
+    where_it_breaks: substantiveChange ? whereItBreaks : previousRecord.where_it_breaks,
+    updated_at: updatedAt,
+    evidence_refreshed_at: runDate,
+    evidence: checked.evidence,
+    revisions,
+    withdrawal_reason: ''
+  };
+
+  return { ok: true, record, substantiveChange };
+}
+
 module.exports = {
   slugify,
   jaccardSimilarity,
   isSubstantiveLivingChange,
+  isSubstantiveSpikyChange,
   verifyLivingCandidate,
   buildWithdrawnRecord,
-  verifySpikyCandidate
+  verifySpikyCandidate,
+  verifySpikyRevision
 };

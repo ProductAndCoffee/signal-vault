@@ -112,10 +112,22 @@ function retrieveForLivingQuestion(allClaims, questionConfig, { maxClaims = 16, 
  * Retrieve candidate claims across ALL topics for Spiky POV cross-topic synthesis.
  * Finds lexical bridges (shared non-trivial concepts/mechanisms appearing across >=2 topics)
  * and returns a balanced cross-topic set of claims.
+ *
+ * When existingTakes are provided, claims whose sourceKey is already cited by an existing
+ * take are deprioritized slightly so newer/uncited material surfaces for discovery.
  */
-function retrieveForSpikySynthesis(allClaims, { maxClaims = 24, maxPerTopic = 6, maxPerSource = 2 } = {}) {
+function retrieveForSpikySynthesis(allClaims, {
+  maxClaims = 24,
+  maxPerTopic = 6,
+  maxPerSource = 2,
+  excludeSourceKeys = null
+} = {}) {
   const topicsPresent = new Set(allClaims.map(c => c.topic));
   if (topicsPresent.size < 2) return [];
+
+  const citedSources = excludeSourceKeys instanceof Set
+    ? excludeSourceKeys
+    : new Set(Array.isArray(excludeSourceKeys) ? excludeSourceKeys : []);
 
   // Find terms that appear in at least 2 distinct topics (cross-domain mechanisms)
   const termTopics = new Map();
@@ -140,18 +152,21 @@ function retrieveForSpikySynthesis(allClaims, { maxClaims = 24, maxPerTopic = 6,
     let bridgeScore = 0;
     for (const tok of tokens) {
       if (bridgeTerms.has(tok)) {
-        // Prefer rare bridge terms (higher specificity across topics)
         bridgeScore += 1;
       }
     }
     if (claim.kind === 'notable_opinion') bridgeScore += 0.75;
     if (claim.kind === 'key_insight') bridgeScore += 0.5;
-    return { claim, score: bridgeScore };
+    const isAlreadyCited = citedSources.has(claim.sourceKey);
+    return { claim, score: bridgeScore, isAlreadyCited };
   });
 
-  scored.sort((a, b) =>
-    b.score - a.score || b.claim.capturedAt.localeCompare(a.claim.capturedAt)
-  );
+  scored.sort((a, b) => {
+    if (a.isAlreadyCited !== b.isAlreadyCited) {
+      return a.isAlreadyCited ? 1 : -1;
+    }
+    return b.score - a.score || b.claim.capturedAt.localeCompare(a.claim.capturedAt);
+  });
 
   const selected = [];
   const perTopic = new Map();
@@ -173,9 +188,67 @@ function retrieveForSpikySynthesis(allClaims, { maxClaims = 24, maxPerTopic = 6,
   return selected;
 }
 
+/**
+ * Retrieve relevant cross-topic claims to re-evaluate an existing Spiky POV take.
+ * Balances topical relevance to the existing take with keeping every contributing
+ * topic represented in the evidence window.
+ */
+function retrieveForSpikyRevision(allClaims, existingTake, { maxClaims = 16, maxPerSource = 2 } = {}) {
+  const topics = Array.isArray(existingTake?.topics) ? existingTake.topics : [];
+  if (topics.length < 2) return [];
+
+  const queryText = [
+    existingTake.claim || '',
+    existingTake.implication || '',
+    existingTake.why_they_connect || ''
+  ].join(' ');
+  const queryTokens = tokenize(queryText);
+
+  const scored = scoreClaimsBM25(allClaims, queryTokens);
+  const existingIds = new Set((existingTake.evidence || []).map(e => e.id));
+
+  for (const item of scored) {
+    if (topics.includes(item.claim.topic)) item.score += 0.5;
+    if (existingIds.has(item.claim.id)) item.score += 0.35;
+    if (item.claim.kind === 'notable_opinion') item.score += 0.2;
+  }
+
+  scored.sort((a, b) =>
+    b.score - a.score || b.claim.capturedAt.localeCompare(a.claim.capturedAt)
+  );
+
+  const selected = [];
+  const selectedIds = new Set();
+  const perSource = new Map();
+
+  // First guarantee at least one top claim from each of the take's existing topics
+  for (const topic of topics) {
+    const bestForTopic = scored.find(({ claim }) => claim.topic === topic && !selectedIds.has(claim.id));
+    if (bestForTopic) {
+      selected.push(bestForTopic.claim);
+      selectedIds.add(bestForTopic.claim.id);
+      perSource.set(bestForTopic.claim.sourceKey, 1);
+    }
+  }
+
+  for (const { claim } of scored) {
+    if (selected.length >= maxClaims) break;
+    if (selectedIds.has(claim.id)) continue;
+    const count = perSource.get(claim.sourceKey) || 0;
+    if (count >= maxPerSource) continue;
+
+    selected.push(claim);
+    selectedIds.add(claim.id);
+    perSource.set(claim.sourceKey, count + 1);
+  }
+
+  return selected;
+}
+
 module.exports = {
   tokenize,
   scoreClaimsBM25,
   retrieveForLivingQuestion,
-  retrieveForSpikySynthesis
+  retrieveForSpikySynthesis,
+  retrieveForSpikyRevision
 };

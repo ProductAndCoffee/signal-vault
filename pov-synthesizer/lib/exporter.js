@@ -144,6 +144,7 @@ function renderSpikyMarkdown(record) {
   lines.push(`claim: ${yamlQuote(record.claim)}`);
   lines.push(`implication: ${yamlQuote(record.implication)}`);
   lines.push(`updated_at: ${yamlQuote(record.updated_at)}`);
+  lines.push(`evidence_refreshed_at: ${yamlQuote(record.evidence_refreshed_at || record.updated_at)}`);
 
   if (record.withdrawal_reason) {
     lines.push(`withdrawal_reason: ${yamlQuote(record.withdrawal_reason)}`);

@@ -66,7 +66,11 @@
   ],
   "spiky": {
     "enabled": true,
-    "maxActiveTakes": 4,
+    "maxActiveTakes": 24,
+    "maxNewPerMonth": 3,
+    "maxNewPerRun": 1,
+    "reviewIntervalDays": 14,
+    "maxReviewsPerRun": 2,
     "minDistinctTopics": 2,
     "maxCandidateClaims": 28
   },
