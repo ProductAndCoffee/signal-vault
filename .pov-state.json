@@ -1,5 +1,5 @@
 {
-  "lastSourceRevision": "a59d29f3f11ce53d276359fdaa2f1ce8f24d4f1e",
+  "lastSourceRevision": "1fd48ca0299f94d05cda46bacbed4aa86f2d3aca",
   "lastRefreshedAt": "2026-12-31",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
@@ -805,6 +805,10 @@
     "ai/2026-12-31-how-transformer-layers-build-context-and-predict-tokens.md": {
       "hash": "d1c82ce52cacc320",
       "topic": "ai"
+    },
+    "engineering/2026-12-31-catalyst-an-agent-ready-platform-for-building-and-deploying-apps.md": {
+      "hash": "62301105c61af6eb",
+      "topic": "engineering"
     }
   },
   "livingRecords": {
@@ -1098,32 +1102,32 @@
       "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Start cryptographic migration early, test compatibility and rollout mechanisms in production, and keep security-critical changes accountable to human review.",
-      "implication": "Inventory cryptographic dependencies and replacement lead times, prioritizing systems that are difficult to change. Exercise migration mechanisms in production and review security-critical changes for how weaknesses could combine across connected systems.",
-      "argument": "Cryptographic migration is long-lead engineering, not a task to defer until a threat is immediate: some systems may take 10–20 years to replace, and even a clear deadline with extensive lead time has not guaranteed completion. Teams should measure compatibility and exercise migration mechanisms in production rather than assume that plans or deadlines will produce a safe transition.\n\nPreparation also means treating security as a system property and preserving engineering accountability. Individually overlooked weaknesses can combine into severe outcomes, while unverified AI-generated code can introduce danger through failures of review and understanding. The case for early preparation is therefore strong, but it supports prioritized, verified migration—not indiscriminate emergency replacement.",
+      "position": "Begin cryptographic migration before threats are practical, test compatibility and rollout in production, and keep security-critical work accountable to humans.",
+      "implication": "Inventory cryptographic dependencies and replacement timelines, prioritizing systems that are hardest to change. Exercise migration mechanisms in production and review changes for weaknesses that could combine across connected systems.",
+      "argument": "Post-quantum migration is a long-lead engineering program, not a response to wait until a threat is immediate: some systems may take 10–20 years to replace, and even a clear deadline may not ensure migration is completed. Teams should measure compatibility and test rollout mechanisms in production rather than assuming a plan will work when needed.\n\nThreats also extend beyond a single cryptographic break. AI may uncover unanticipated weaknesses, while connected systems can turn individually overlooked flaws into a much larger compromise. These risks support rigorous verification and human accountability for security-critical changes, without treating every threat as immediate or widespread.",
       "counterarguments": [
-        "A cryptographic threat can be significant without being immediate or widespread, so treating every system as an urgent replacement could overstate present risk; migration priority should reflect exposure and replacement timelines."
+        "A significant threat may still be neither immediate nor widespread, so an indiscriminate emergency migration could be less appropriate than prioritizing long-lead systems and testing compatibility."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Replacement lead time",
-          "detail": "Systems with long procurement or deployment cycles strengthen the case for starting migration well before a threat becomes practical."
+          "detail": "Systems with very long procurement or deployment timelines strengthen the case for starting migration earlier; shorter timelines may allow more targeted sequencing."
         },
         {
-          "label": "Threat immediacy and reach",
-          "detail": "Evidence that a threat is immediate or widespread would justify more urgent migration; limited or distant risk supports staged prioritization."
+          "label": "Threat immediacy",
+          "detail": "Evidence that a threat is practical or widespread would justify faster, broader action; a distant or limited threat supports prioritization rather than panic."
         },
         {
-          "label": "Compatibility and rollout readiness",
-          "detail": "Poor compatibility or untested migration mechanisms increase the need for early production exercises; demonstrated readiness may reduce the urgency of preparatory work."
+          "label": "Compatibility and rollout results",
+          "detail": "Production testing that reveals incompatibilities or unreliable migration mechanisms would make resolving those issues a more urgent prerequisite."
         },
         {
-          "label": "Connected-system exposure",
-          "detail": "Evidence of weaknesses that can compound across connected systems would raise the priority of security review beyond cryptography alone."
+          "label": "AI capability",
+          "detail": "Stronger evidence that AI can uncover cryptographic weaknesses would increase the urgency of migration and verification; this claim is currently presented as an author’s belief."
         }
       ],
       "open_questions": [
-        "Which deployed systems have cryptographic dependencies and replacement timelines long enough that migration must begin now?"
+        "Which cryptographic dependencies in a given organization have the longest replacement timelines and the least-tested migration paths?"
       ],
       "updated_at": "2026-12-31",
       "evidence_refreshed_at": "2026-12-31",
@@ -1136,7 +1140,7 @@
           "url": "https://news.ycombinator.com/item?id=50730738",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "The stated 10–20-year replacement horizon supports treating migration as long-lead work."
+          "why_it_matters": "The possible 10–20-year replacement horizon supports beginning migration well before a threat becomes practical."
         },
         {
           "id": "clm-cb240033ff",
@@ -1145,7 +1149,7 @@
           "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
           "domain": "unmitigatedrisk.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "The DNSSEC example shows that deadlines and lead time alone may not complete migration."
+          "why_it_matters": "The DNSSEC example shows that deadlines and lead time alone may not complete migration work."
         },
         {
           "id": "clm-9b5ab57621",
@@ -1154,7 +1158,7 @@
           "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
           "domain": "shubs.io",
           "captured_at": "2026-11-09",
-          "why_it_matters": "It grounds the recommendation to assess how individually overlooked weaknesses can compound across connected systems."
+          "why_it_matters": "It shows why security review must consider how multiple weaknesses can combine across connected systems."
         },
         {
           "id": "clm-20efc20b81",
@@ -1163,10 +1167,16 @@
           "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
           "domain": "iankduncan.com",
           "captured_at": "2026-11-26",
-          "why_it_matters": "It links security risk from AI-generated code to inadequate verification and engineering accountability."
+          "why_it_matters": "It supports verification and accountability rather than merging security-sensitive generated code without understanding."
         }
       ],
       "revisions": [
+        {
+          "version": 12,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The earlier position is reinforced by evidence on long replacement timelines, incomplete migrations despite deadlines, production testing, and risks from combined weaknesses."
+        },
         {
           "version": 11,
           "date": "2026-12-31",
@@ -1244,28 +1254,32 @@
       "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Self-host when durable control or workflow gains outweigh ongoing upkeep and recovery risks; keep failure-sensitive services managed.",
-      "implication": "Before adopting a self-hosted service, identify the concrete control or workflow gain and confirm you can sustain its maintenance and recovery. Keep essential communications on a dependable alternative when an outage would block contact.",
-      "argument": "Self-hosting is a selective trade, not an all-or-nothing commitment: control and independence can be valuable, but they come with ongoing maintenance, and some services are not worth their complexity or reliability risk. The case is strongest when a self-hosted tool fits a meaningful workflow or offers control that a managed option does not.\n\nThat benefit still has to clear the operational bar. A self-hosted control plane can reduce reliance on a provider while adding setup and upkeep, and a complex project may be achievable without being low-maintenance. For services where failure could prevent essential communication, the cost of an outage can outweigh the control gained.",
+      "position": "Self-host when durable control or workflow gains justify upkeep and recovery; avoid it for failure-sensitive services without a dependable fallback.",
+      "implication": "Before self-hosting, name the specific control or workflow benefit and assess whether you can maintain and recover the service. Keep essential communications on a dependable alternative if an outage could block contact.",
+      "argument": "Self-hosting is a selective trade-off, not an all-or-nothing commitment. Control and independence can be worthwhile, and a self-hosted development setup can deliver a distinctive workflow; but those benefits must be weighed against ongoing maintenance, complexity, and recovery risk. Prefer existing, simple services over stacks that demand continual troubleshooting unless the additional control or workflow value is concrete.\n\nReliability needs set a harder limit than preference: email is a poor candidate when failure could prevent essential communication. Conversely, a service whose outage is tolerable may justify self-hosting when its control or workflow gains are meaningful and its upkeep is sustainable. The decision should therefore turn on service criticality, practical value, and the availability of a fallback—not on openness or self-hosting as ends in themselves.",
       "counterarguments": [
-        "The maintenance and reliability burden can exceed the practical value; email is a clear limiting case because failure could prevent essential communication."
+        "Managed services may be more practical when self-hosting adds more maintenance, complexity, or reliability risk than the control or workflow benefit is worth."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Control or workflow value",
-          "detail": "A concrete, durable gain in independence or workflow fit favors self-hosting; a marginal gain favors a managed service."
+          "label": "Service criticality",
+          "detail": "If an outage could block essential communication, favor a dependable managed option or maintain a reliable alternative."
         },
         {
-          "label": "Operational capacity",
-          "detail": "Sustainable maintenance and recovery capacity makes self-hosting more viable; complex stacks or ongoing troubleshooting weaken the case."
+          "label": "Workflow value",
+          "detail": "A substantial, specific workflow improvement can justify more operational effort than control or independence alone."
         },
         {
-          "label": "Failure impact",
-          "detail": "If an outage could block essential communication, keep a dependable alternative or use a managed service."
+          "label": "Maintenance burden",
+          "detail": "If the service requires complex stacks or continual troubleshooting, the case for self-hosting weakens."
+        },
+        {
+          "label": "Privacy and convenience",
+          "detail": "When reducing reliance on another provider matters more, self-hosting may be worth added setup and maintenance; when convenience dominates, it may not be."
         }
       ],
       "open_questions": [
-        "What recovery time and maintenance effort can the operator reliably sustain for the specific service?"
+        "How often do the concrete workflow gains from self-hosted systems outweigh the maintenance and recovery costs in practice?"
       ],
       "updated_at": "2026-12-31",
       "evidence_refreshed_at": "2026-12-31",
@@ -1278,28 +1292,34 @@
           "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
           "domain": "viceconsole.fyi",
           "captured_at": "2026-10-16",
-          "why_it_matters": "It directly supports treating self-hosting as selective, with complexity and upkeep weighed against practical value."
+          "why_it_matters": "It directly supports treating self-hosting as selective when complexity, reliability risk, or upkeep exceeds practical value."
         },
         {
-          "id": "clm-a585fdb37c",
+          "id": "clm-3cf1f7a8c6",
+          "role": "support",
+          "title": "Home Servers, Self-Hosting, and Private Networks",
+          "url": "https://news.ycombinator.com/item?id=49985548",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-10-09",
+          "why_it_matters": "It captures the core trade-off between control and independence on one side and ongoing maintenance on the other."
+        },
+        {
+          "id": "clm-5c6cb75d8d",
           "role": "support",
           "title": "Building a Self-Hosted Remote Agentic Development System",
           "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
           "domain": "kudmitry.com",
           "captured_at": "2026-11-30",
-          "why_it_matters": "It illustrates the value of using existing self-hosted services when they better fit the user's workflow than subscriptions or custom tools."
-        },
-        {
-          "id": "clm-fed1326452",
-          "role": "boundary",
-          "title": "Home Servers, Self-Hosting, and Private Networks",
-          "url": "https://news.ycombinator.com/item?id=49985548",
-          "domain": "news.ycombinator.com",
-          "captured_at": "2026-10-09",
-          "why_it_matters": "It shows that reducing provider reliance through a self-hosted control plane brings additional setup and maintenance trade-offs."
+          "why_it_matters": "It provides a concrete example of a self-hosted setup enabling a distinctive development workflow."
         }
       ],
       "revisions": [
+        {
+          "version": 12,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The position is strengthened by evidence of concrete workflow gains from a self-hosted development system, while selective adoption and reliability limits remain central."
+        },
         {
           "version": 11,
           "date": "2026-12-31",
@@ -1604,26 +1624,23 @@
     "portability-is-the-ai-app-test": {
       "id": "portability-is-the-ai-app-test",
       "slug": "portability-is-the-ai-app-test",
-      "title": "For AI-built apps, generation speed is table stakes; portability across code, data, and workflows determines whether users can truly shape them.",
+      "title": "For AI-built apps, generation is table stakes; real malleability is portable code, shared data, and workflows that survive outside the builder.",
       "status": "active",
       "topics": [
+        "ai",
         "engineering",
         "product"
       ],
-      "claim": "For AI-built apps, generation speed is table stakes; portability across code, data, and workflows determines whether users can truly shape them.",
-      "implication": "Build and publish a small app in ChatGPT Sites, then test whether its code, data, and workflows can be reused elsewhere—not just whether the app can be hosted elsewhere. Measure time, data loss, and undocumented or blocked interfaces as product defects.",
-      "argument": "AI can make creating an app feel effortless, but creation alone does not give users lasting agency. Malleable software depends on being able to adapt tools and connect them to shared data and workflows; an app that cannot travel or interoperate is still a silo, however quickly it was generated.\n\nChatGPT Sites makes that distinction practical: it offers hosting and app features, but the evidence says export behavior is undocumented and there is no documented public publishing API. The sharper test is therefore not simply “Can I move this app?” but “Can I carry forward and recombine what it does and the data it uses?”",
+      "claim": "For AI-built apps, generation is table stakes; real malleability is portable code, shared data, and workflows that survive outside the builder.",
+      "implication": "Build and publish a small app in ChatGPT Sites, then test whether its code, data, and workflows can be reused elsewhere—not merely hosted elsewhere. Track time, data loss, and undocumented or blocked interfaces as product defects.",
+      "argument": "AI can make creating or adapting software easier, but code generation alone does not give users agency: tools become malleable when people can adapt them and connect them to shared data and workflows. That makes portability a test of whether users can shape what they build, not just move where it runs.\n\nChatGPT Sites makes this test concrete: its documented limits include no public API or MCP publishing interface, while export behavior is undocumented. The broader lesson also appears in the Linux-phone debate: easier app creation does not solve access to essential services, making open standards and customer-facing APIs consequential. The claim is strengthened, but portability should mean practical reuse and connection—not simply an escape hatch from hosting.",
       "topic_contributions": [
         {
-          "topic": "engineering",
-          "contribution": "Malleable software contributes the standard of user agency: tools should be editable and able to work with shared data and other tools."
-        },
-        {
-          "topic": "product",
-          "contribution": "ChatGPT Sites supplies a concrete portability test case, with undocumented export behavior and no documented public publishing API."
+          "topic": "ai",
+          "contribution": "The Linux-phone discussion shows that easier AI-assisted app creation cannot overcome missing access to essential services and APIs."
         }
       ],
-      "why_they_connect": "Both topics show that user control depends on whether software and its data can be adapted and connected beyond the tool that created or hosts them.",
+      "why_they_connect": "Across these domains, the constraint shifts from creating software to whether users can connect it to the data, services, and workflows they need.",
       "where_it_breaks": [
         "A reliable, documented export and publishing interface makes code, data, and workflows easy to reuse across hosts.",
         "Users can adapt and compose their Sites with other tools and shared data without needing to move them elsewhere.",
@@ -1639,7 +1656,7 @@
           "url": "https://www.inkandswitch.com/essay/malleable-software/",
           "domain": "inkandswitch.com",
           "captured_at": "2026-09-28",
-          "why_it_matters": "It directly distinguishes generated code from malleability, which also requires adapting tools and connecting them to shared data and workflows."
+          "why_it_matters": "It directly distinguishes user agency through adaptable tools and shared workflows from code generation alone."
         },
         {
           "id": "clm-b3ad258c6f",
@@ -1649,20 +1666,26 @@
           "url": "https://stacktr.ee/blog/what-is-chatgpt-sites",
           "domain": "stacktr.ee",
           "captured_at": "2026-09-25",
-          "why_it_matters": "It identifies Sites' undocumented export behavior and lack of a documented public publishing API as concrete portability risks."
+          "why_it_matters": "It identifies missing public publishing interfaces and undocumented export behavior that make Sites a practical portability test."
         },
         {
-          "id": "clm-46eae99ce4",
-          "topic": "product",
+          "id": "clm-5dfb4bf0a1",
+          "topic": "ai",
           "role": "contribution",
-          "title": "ChatGPT Sites: Creation, Publishing, Access, and Management",
-          "url": "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites",
-          "domain": "help.openai.com",
-          "captured_at": "2026-09-25",
-          "why_it_matters": "It notes that database changes may not be reversed by restoring code, reinforcing the need to test data portability separately."
+          "title": "AI, Regulation, and the Future of Linux Phones",
+          "url": "https://news.ycombinator.com/item?id=50776982",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-12-06",
+          "why_it_matters": "It shows that easier AI-assisted app creation still leaves access to essential services and customer-facing APIs as obstacles."
         }
       ],
       "revisions": [
+        {
+          "version": 3,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The existing portability test is reinforced by evidence that malleability depends on connecting tools and shared data, while Sites' undocumented export and interface limits make that test concrete."
+        },
         {
           "version": 2,
           "date": "2026-12-31",
@@ -1851,54 +1874,56 @@
     "separate-audience-from-capability-access": {
       "id": "separate-audience-from-capability-access",
       "slug": "separate-audience-from-capability-access",
-      "title": "AI-built apps need capability-level access controls, not just audience-level sharing.",
+      "title": "Audience gates don’t substitute for capability-level permissions in AI-built apps.",
       "status": "active",
       "topics": [
         "engineering",
         "product"
       ],
-      "claim": "AI-built apps need capability-level access controls, not just audience-level sharing.",
-      "implication": "Test whether an invited viewer can use only the app functions intended for them, especially when it connects to plugins or private services. Make publishing contingent on a review of both who can enter and what each role can do.",
-      "argument": "A site’s sharing setting answers who can view it; it does not, by itself, explain which connected services or actions that audience can reach. ChatGPT Sites supports connected apps and private-service tunnels alongside invited or public sharing, and places responsibility for shared content on the owner. That combination makes the boundary between audience access and backend capability a consequential publishing question.\n\nMCP’s production value comes partly from exposing narrowly scoped operations, not merely connecting an agent to a system. Apply the same principle to AI-built apps: define permissions around individual capabilities as well as viewers. This is not a claim that Sites lacks such controls; it is a test for whether its publishing model makes them visible and enforceable.",
+      "claim": "Audience gates don’t substitute for capability-level permissions in AI-built apps.",
+      "implication": "Test whether each viewer can perform only the intended actions, and verify that connected services use the viewer’s own permissions rather than the publisher’s. Before publishing, review both app capabilities and the trust boundary of any plugins or integrations.",
+      "argument": "Sharing an app answers who can enter; it does not, by itself, answer what the app or its integrations can do. Sites guidance already calls for least-privilege connections, and says visitors authorize connected apps with their own accounts and permissions. That narrows the risk: sharing a Site does not automatically hand a visitor access to the publisher’s connections.\n\nBut capability boundaries still matter. Claude Code Mods can change tool calls and handle permission requests while running with the host app’s machine access, and they are not sandboxed. Across both products, the practical safeguard is to review the actions a capability can take and whose authority it uses—not to treat audience selection as a security review.",
       "topic_contributions": [
         {
-          "topic": "product",
-          "contribution": "Sites combines multiple audience-sharing modes with connected apps and private-service tunnels, while making owners responsible for shared content."
-        },
-        {
           "topic": "engineering",
-          "contribution": "MCP can expose narrowly scoped operations, providing a model for limiting what a connected client can do."
+          "contribution": "Unsandboxed Mods can alter tool calls and handle permission requests with the host app’s machine access, illustrating why capability scope and trust boundaries need scrutiny."
         }
       ],
-      "why_they_connect": "Both app publishing and tool integration create risk when access to a user or client is mistaken for permission to every underlying capability.",
+      "why_they_connect": "Both topics show that risk depends on the authority and actions available to an integration, not merely on who can access its host app.",
       "where_it_breaks": [
-        "If Sites already enforces fine-grained, role-specific permissions for every connected capability and makes them clear to publishers, the proposed gap is smaller.",
-        "For apps with no connected services, private data, or consequential actions, audience-level sharing may be sufficient."
+        "If every connected capability is already restricted to the viewer’s own permissions and clearly exposes role-specific actions, the incremental value of a separate capability review is smaller.",
+        "For apps with no connected services, private data, plugins, or consequential actions, audience-level sharing may be sufficient."
       ],
-      "updated_at": "2026-12-08",
+      "updated_at": "2026-12-31",
       "evidence": [
         {
-          "id": "clm-46eae99ce4",
+          "id": "clm-3a68493496",
           "topic": "product",
           "role": "contribution",
           "title": "ChatGPT Sites: Creation, Publishing, Access, and Management",
           "url": "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites",
           "domain": "help.openai.com",
           "captured_at": "2026-09-25",
-          "why_it_matters": "It establishes that Sites combines sharing choices with connected apps, private-service tunnels, and owner responsibility."
+          "why_it_matters": "It establishes that Sites visitors authorize connected apps with their own accounts and permissions, limiting the risk that sharing transfers the publisher’s access."
         },
         {
-          "id": "clm-4bd096099d",
+          "id": "clm-74a4ccc775",
           "topic": "engineering",
           "role": "contribution",
-          "title": "Where MCP Helps in Production—and Where It Doesn’t",
-          "url": "https://news.ycombinator.com/item?id=49548600",
-          "domain": "news.ycombinator.com",
-          "captured_at": "2026-09-04",
-          "why_it_matters": "It identifies narrowly scoped operations as a core security and usability benefit of MCP."
+          "title": "Claude Code Introduces TypeScript Mods",
+          "url": "https://claude.com/blog/claude-code-mods",
+          "domain": "claude.com",
+          "captured_at": "2026-10-02",
+          "why_it_matters": "It shows that an integration can have broad host-level authority and alter tool calls, making capability scope and plugin trust relevant beyond audience controls."
         }
       ],
       "revisions": [
+        {
+          "version": 2,
+          "date": "2026-12-31",
+          "change_type": "narrowed",
+          "summary": "The claim remains that audience sharing is not a capability review, but Sites’ per-visitor authorization model narrows the concern that sharing grants access to the publisher’s connections."
+        },
         {
           "version": 1,
           "date": "2026-12-08",
@@ -1906,7 +1931,8 @@
           "summary": "Initial cross-topic synthesis connecting engineering, product."
         }
       ],
-      "withdrawal_reason": ""
+      "withdrawal_reason": "",
+      "evidence_refreshed_at": "2026-12-31"
     }
   }
 }
