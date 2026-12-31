@@ -1,5 +1,5 @@
 {
-  "lastSourceRevision": "ed09bace50f274d92c9600d4807db8b200a35f36",
+  "lastSourceRevision": "a59d29f3f11ce53d276359fdaa2f1ce8f24d4f1e",
   "lastRefreshedAt": "2026-12-31",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
@@ -758,6 +758,10 @@
       "hash": "d78b451549d49ec6",
       "topic": "ai"
     },
+    "ai/2026-12-28-startup-opportunities-beyond-ai-models.md": {
+      "hash": "8dc03069fffb1260",
+      "topic": "ai"
+    },
     "ai/2026-12-28-vrucare-ai-powered-ckd-risk-detection-for-indian-insurers.md": {
       "hash": "e481ca04444b84d9",
       "topic": "ai"
@@ -766,9 +770,41 @@
       "hash": "a0d4afdf0552a6ba",
       "topic": "engineering"
     },
+    "ai/2026-12-29-a-deepseek-engineer-on-ai-obsolescence-and-the-future.md": {
+      "hash": "565e8abc5ff11d01",
+      "topic": "ai"
+    },
     "engineering/2026-12-29-vobiz-telephony-infrastructure-for-ai-voice-agents.md": {
       "hash": "e345c8f4d6372092",
       "topic": "engineering"
+    },
+    "ai/2026-12-30-building-small-personal-chatbots-as-a-collective-alternative.md": {
+      "hash": "cc5abb6c35bffeb5",
+      "topic": "ai"
+    },
+    "engineering/2026-12-30-ivpns-privacy-practices-features-and-limits-of-vpns.md": {
+      "hash": "ea90fc696101e5d3",
+      "topic": "engineering"
+    },
+    "product/2026-12-30-ai-living-labs-unified-ai-compute-model-and-data-platform.md": {
+      "hash": "5842587fec925115",
+      "topic": "product"
+    },
+    "product/2026-12-30-mantisbt-open-source-issue-tracking-for-teams.md": {
+      "hash": "ce47f6faf03a3362",
+      "topic": "product"
+    },
+    "product/2026-12-30-review-of-a-budget-zigbee-mmwave-presence-sensor.md": {
+      "hash": "4e952e23303acaeb",
+      "topic": "product"
+    },
+    "ai/2026-12-31-ais-quiet-radical-change-to-creative-work.md": {
+      "hash": "5f0c85fd92b9856d",
+      "topic": "ai"
+    },
+    "ai/2026-12-31-how-transformer-layers-build-context-and-predict-tokens.md": {
+      "hash": "d1c82ce52cacc320",
+      "topic": "ai"
     }
   },
   "livingRecords": {
@@ -780,46 +816,37 @@
       "question": "When should AI agents act autonomously, and where does the human bottleneck remain?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Let agents run bounded tasks once reliability is demonstrated; humans remain essential for problem framing, architecture, and consequential verification.",
-      "implication": "Start with explicit constraints and human approval, then remove gates only for tasks with demonstrated reliability. Keep human review where reviewers have enough time and expertise to check the result meaningfully.",
-      "argument": "Agents offer their clearest leverage on routine implementation, and confidence thresholds can help route sufficiently certain cases to autonomous action while escalating uncertain ones. But producing an output is often not the hardest part: discovering what should be built, setting sound architecture, and preventing drift still call for human judgment and feedback.\n\nHuman oversight is not automatically a safeguard: under time pressure, or without relevant expertise, review can become nominal and automation bias can take hold. The right boundary is therefore not simply human versus autonomous work, but whether a task is bounded and reliability is demonstrated—and whether a human can meaningfully verify consequential decisions.",
+      "position": "Let agents autonomously execute bounded, proven tasks; keep humans on framing, architecture, and consequential checks they can actually perform.",
+      "implication": "Use explicit constraints and human approval until reliability is demonstrated, then remove gates only for tasks with evidence that they are safe to delegate. Do not count review as a safeguard unless people have the time and expertise to check the result.",
+      "argument": "The evidence supports autonomy as an earned, task-specific permission, not a blanket property of an agent. Confidence thresholds can help route uncertain cases to review, and routine implementation is a strong candidate for delegation; however, current workflows still need engineers to raise outputs to production quality, and agent orchestration can itself create management overhead.\n\nThe durable human bottleneck is often upstream and evaluative: deciding what problem to solve, shaping architecture, and supplying feedback or expertise that makes a result useful. In consequential settings, a human in the loop is not enough if time pressure or lack of expertise turns review into a rubber stamp. Autonomy should therefore expand where reliability is evidenced and meaningful oversight is unnecessary—not where nominal oversight merely masks unresolved risk.",
       "counterarguments": [
-        "Agent orchestration can create its own management burden, while direct human feedback and sound engineering practices may matter more; adding approval gates can also become micromanagement."
+        "Keeping humans involved can constrain the speed of AI-driven work, while elaborate orchestration and review may add more management burden than value."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Demonstrated reliability",
-          "detail": "Consistent performance on a bounded task supports removing approval gates; weak or untested performance argues for retaining them."
-        },
-        {
-          "label": "Consequences of error",
-          "detail": "As the impact of a mistaken action rises, the case for human judgment and meaningful review strengthens."
+          "detail": "Strong task-specific evidence supports removing approval gates; weak or untested performance calls for constrained execution and review."
         },
         {
           "label": "Review capacity",
-          "detail": "If reviewers lack the time or expertise to check the evidence, human approval is not an effective safeguard and the workflow needs stronger constraints or a different review design."
+          "detail": "If reviewers lack time or expertise to verify outputs, human approval is not a meaningful safeguard; reduce autonomy or redesign the workflow."
         },
         {
-          "label": "Task ambiguity",
-          "detail": "When the main challenge is determining what should be built, keep humans involved in framing and feedback rather than delegating the work as routine execution."
+          "label": "Problem ambiguity",
+          "detail": "When the goal itself is unclear or evolving, keep humans involved in framing and feedback rather than delegating end-to-end execution."
+        },
+        {
+          "label": "Orchestration overhead",
+          "detail": "If managing agents creates substantial coordination burden, prefer simpler workflows and direct human feedback over additional agent layers."
         }
       ],
       "open_questions": [
-        "What task-specific evidence is sufficient to show that an agent is reliable enough for its approval gates to be removed?"
+        "What task-specific evidence is sufficient to show that removing human approval gates will not increase consequential errors?"
       ],
-      "updated_at": "2026-12-29",
-      "evidence_refreshed_at": "2026-12-29",
+      "updated_at": "2026-12-31",
+      "evidence_refreshed_at": "2026-12-31",
       "has_recent_change": true,
       "evidence": [
-        {
-          "id": "clm-99df56e272",
-          "role": "support",
-          "title": "Jev: Machine-Native AI for Calibrated Decisions",
-          "url": "https://typesafe.ai/",
-          "domain": "typesafe.ai",
-          "captured_at": "2026-09-17",
-          "why_it_matters": "It describes confidence thresholds for autonomous action and escalation of uncertain cases."
-        },
         {
           "id": "clm-a059707a38",
           "role": "support",
@@ -827,7 +854,16 @@
           "url": "https://upsun.com/blog/ai-software-factory/",
           "domain": "upsun.com",
           "captured_at": "2026-12-10",
-          "why_it_matters": "It directly supports earning autonomy through demonstrated reliability and removing approval gates only with evidence."
+          "why_it_matters": "It directly supports earning autonomy through demonstrated reliability and retaining approval gates until safe removal is evidenced."
+        },
+        {
+          "id": "clm-99df56e272",
+          "role": "support",
+          "title": "Jev: Machine-Native AI for Calibrated Decisions",
+          "url": "https://typesafe.ai/",
+          "domain": "typesafe.ai",
+          "captured_at": "2026-09-17",
+          "why_it_matters": "It describes confidence thresholds as a way to let agents act on stronger cases and escalate uncertainty."
         },
         {
           "id": "clm-9703e27837",
@@ -836,7 +872,7 @@
           "url": "https://drawsolve.com/blog/building-with-ai",
           "domain": "drawsolve.com",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It distinguishes routine implementation, where agents help, from problem definition and architecture, which remain human responsibilities."
+          "why_it_matters": "It grounds delegation in routine implementation while reserving problem definition and architecture for humans."
         },
         {
           "id": "clm-2061fc93c6",
@@ -845,7 +881,16 @@
           "url": "https://news.ycombinator.com/item?id=50736864",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It grounds the human bottleneck in discovering what to build and providing judgment throughout development."
+          "why_it_matters": "It shows why complex work needs human judgment and feedback to discover what should be built."
+        },
+        {
+          "id": "clm-c02f13bd6c",
+          "role": "boundary",
+          "title": "Building a Minimum Viable AI Software Factory",
+          "url": "https://gauntletai.com/night-school/how-to-build-a-software-factory",
+          "domain": "gauntletai.com",
+          "captured_at": "2026-12-10",
+          "why_it_matters": "It indicates that demonstrated agent workflows may still need engineers to bring outputs to production quality."
         },
         {
           "id": "clm-3d3d487665",
@@ -854,10 +899,25 @@
           "url": "https://ai-killchain.airwars.org/",
           "domain": "ai-killchain.airwars.org",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It shows that nominal human oversight fails when operators lack time or expertise to verify recommendations."
+          "why_it_matters": "It warns that oversight cannot protect against errors when operators lack the time or expertise to verify recommendations."
+        },
+        {
+          "id": "clm-137325b881",
+          "role": "counter",
+          "title": "A DeepSeek Engineer on AI, Obsolescence, and the Future",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "domain": "fredgao.com",
+          "captured_at": "2026-12-29",
+          "why_it_matters": "It captures the speed cost of keeping humans in the loop."
         }
       ],
       "revisions": [
+        {
+          "version": 9,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The position is strengthened by evidence favoring reliability-based gate removal while showing that human review fails when reviewers cannot meaningfully verify outputs."
+        },
         {
           "version": 8,
           "date": "2026-12-29",
@@ -917,50 +977,50 @@
       "question": "What matters more for reliable AI systems: stronger models or better harnesses and evaluations?",
       "status": "tentative",
       "confidence": "low",
-      "position": "Reliable AI depends more on a well-matched, continuously evaluated system than on model strength alone.",
-      "implication": "Compare model–harness combinations on a small set of realistic tasks with verifiable outcomes, then monitor and re-evaluate in production. Use more structure for weaker models and preserve autonomy when stronger models benefit from it.",
-      "argument": "The evidence favors treating reliability as a system property: evaluations can reveal whether a system meets goals and risks, and they need maintenance as models and environments change. For agents, tests should focus on verifiable outcomes rather than requiring one prescribed action sequence; a small realistic suite is a practical starting point.\n\nHarness choice is capability-dependent, not a one-way contest between model strength and scaffolding. Presets appear to help weaker models, while stronger models may benefit from autonomy; in the cited lower-tier tests, first-party harnesses still outperformed Freehand. These findings support testing the combination, but do not establish a universal ranking of harnesses, evaluations, and model capability.",
+      "position": "For deployed reliability, harness fit and ongoing evaluation matter more than model strength alone, though the right harness depends on capability.",
+      "implication": "Compare model–harness combinations on a small set of realistic tasks with verifiable outcomes, then monitor and re-evaluate them in production. Use more guidance for weaker models and allow stronger models more autonomy when tests support it.",
+      "argument": "Reliability is a property of the whole deployed system, not just the model: evaluations can test whether a system meets its goals, surface risks, and track performance after launch. Since models and environments change, evaluation needs to continue in production rather than end at pre-deployment testing.\n\nHarness design is not one-size-fits-all. The evidence suggests weaker models can benefit from presets, while stronger models may do better with greater autonomy; in one reported comparison, first-party harnesses led a minimal harness on lower-tier models. That supports prioritizing fit and measurement over raw strength alone, but does not establish a universal ranking across models and tasks.",
       "counterarguments": [
-        "Stronger models may perform better with greater autonomy, and the reported harness comparison covers only tested lower-tier models; it does not show that harnesses or evaluations generally matter more than model capability."
+        "Model capability still sets important limits: in the reported lower-tier tests, first-party harnesses outperformed the minimal harness, and stronger models may benefit from less prescriptive scaffolding."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Model capability",
-          "detail": "If a stronger model reliably succeeds with fewer constraints, prioritize capability and avoid harness choices that unnecessarily limit autonomy; weaker models may need more structure."
+          "detail": "If a model is weak, structured presets may matter more; if it is strong, excessive harness decisions may constrain useful autonomy."
         },
         {
-          "label": "Task verifiability",
-          "detail": "When outcomes can be checked reliably, evaluations can provide a strong basis for deployment decisions; where they cannot, confidence in measured reliability should fall."
+          "label": "Task and outcome measurability",
+          "detail": "Where outcomes are hard to verify or representative evaluation data is unavailable, evaluations provide less reliable guidance for choosing a model–harness setup."
         },
         {
-          "label": "System change",
-          "detail": "Frequent model or environment changes increase the importance of continuous production monitoring and re-evaluation."
+          "label": "Deployment drift",
+          "detail": "If models or operating environments change, continuous monitoring and re-evaluation become more important than a one-time pre-deployment result."
         }
       ],
       "open_questions": [
-        "Across representative tasks and model tiers, how much does a maintained evaluation-and-harness improvement change real-world reliability compared with upgrading the model?"
+        "Across representative tasks, how often do harness and evaluation improvements outperform upgrading the underlying model?"
       ],
-      "updated_at": "2026-12-29",
-      "evidence_refreshed_at": "2026-12-29",
+      "updated_at": "2026-12-31",
+      "evidence_refreshed_at": "2026-12-31",
       "has_recent_change": true,
       "evidence": [
         {
-          "id": "clm-e5bc53537f",
-          "role": "counter",
-          "title": "Freehand: A Minimal Harness for Stronger AI Agents",
-          "url": "https://microsoft.github.io/FreeHand/",
-          "domain": "microsoft.github.io",
-          "captured_at": "2026-12-05",
-          "why_it_matters": "In the tested lower-tier models, first-party harnesses beat Freehand, showing that harness choice can affect results and that one minimal harness is not universally best."
-        },
-        {
-          "id": "clm-c8556312d0",
+          "id": "clm-d1a0af9a65",
           "role": "support",
           "title": "AI Evaluations for Reliable Deployment",
           "url": "https://www.thoughtworks.com/en-in/insights/decoder/a/ai-evals",
           "domain": "thoughtworks.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It supports monitoring and re-evaluation because models and their operating environments can change."
+          "why_it_matters": "It frames evaluation as a way to test goals and risks before deployment and monitor performance afterward."
+        },
+        {
+          "id": "clm-70fd3d63e8",
+          "role": "support",
+          "title": "Freehand: A Minimal Harness for Stronger AI Agents",
+          "url": "https://microsoft.github.io/FreeHand/",
+          "domain": "microsoft.github.io",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "It supports matching the harness to model capability rather than applying one design universally."
         },
         {
           "id": "clm-d2a35211a1",
@@ -969,10 +1029,16 @@
           "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
           "domain": "anthropic.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It grounds the recommendation to judge agents by verified outcomes rather than rigid action sequences."
+          "why_it_matters": "It supports evaluating whether agents achieve verifiable goals without enforcing a single action sequence."
         }
       ],
       "revisions": [
+        {
+          "version": 9,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The existing system-level position is reinforced by evidence on continuous evaluation and capability-dependent harness design, while remaining tentative because direct comparative evidence is limited."
+        },
         {
           "version": 8,
           "date": "2026-12-29",
@@ -1032,50 +1098,54 @@
       "question": "How should engineering teams prepare for accelerating cybersecurity and post-quantum threats?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Treat cryptographic migration and security verification as long-lead, accountable engineering work—not a deadline-driven retrofit.",
-      "implication": "Inventory cryptographic dependencies and replacement lead times, then prioritize hard-to-change systems and build migration mechanisms that are exercised in production. Require review of security-critical changes and assess how weaknesses across connected systems can combine.",
-      "argument": "A threat need not be immediate or widespread to warrant action: some systems may take 10–20 years to replace, and a clear deadline with ample lead time may still fail to produce a completed migration. Teams should start by measuring compatibility and building and testing migration mechanisms in production, rather than assuming they can retrofit later.\n\nPreparation also means treating security as a system-wide engineering responsibility. Connected weaknesses can compound into serious impact, while AI-generated code can increase risk when merged without verification or understanding. AI may also help uncover cryptographic weaknesses, though that possibility is an author’s view rather than a demonstrated timeline; neither it nor new tooling removes the need for accountable engineering judgment.",
+      "position": "Start cryptographic migration early, test compatibility and rollout mechanisms in production, and keep security-critical changes accountable to human review.",
+      "implication": "Inventory cryptographic dependencies and replacement lead times, prioritizing systems that are difficult to change. Exercise migration mechanisms in production and review security-critical changes for how weaknesses could combine across connected systems.",
+      "argument": "Cryptographic migration is long-lead engineering, not a task to defer until a threat is immediate: some systems may take 10–20 years to replace, and even a clear deadline with extensive lead time has not guaranteed completion. Teams should measure compatibility and exercise migration mechanisms in production rather than assume that plans or deadlines will produce a safe transition.\n\nPreparation also means treating security as a system property and preserving engineering accountability. Individually overlooked weaknesses can combine into severe outcomes, while unverified AI-generated code can introduce danger through failures of review and understanding. The case for early preparation is therefore strong, but it supports prioritized, verified migration—not indiscriminate emergency replacement.",
       "counterarguments": [
-        "The threat may not be immediate or widespread, and the evidence does not establish when AI or quantum advances will make cryptographic weaknesses practical; premature migration could divert effort from nearer-term risks."
+        "A cryptographic threat can be significant without being immediate or widespread, so treating every system as an urgent replacement could overstate present risk; migration priority should reflect exposure and replacement timelines."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Replacement lead time",
-          "detail": "Long procurement or deployment timelines strengthen the case for starting migration early; short, reversible replacement paths reduce the urgency."
+          "detail": "Systems with long procurement or deployment cycles strengthen the case for starting migration well before a threat becomes practical."
         },
         {
-          "label": "Compatibility evidence",
-          "detail": "Production testing that exposes broad incompatibility or operational risk should shift effort toward staged migration mechanisms and targeted prioritization."
+          "label": "Threat immediacy and reach",
+          "detail": "Evidence that a threat is immediate or widespread would justify more urgent migration; limited or distant risk supports staged prioritization."
         },
         {
-          "label": "Threat evidence",
-          "detail": "Evidence that cryptographic weaknesses are becoming practical or widespread would increase urgency; evidence that the threat remains remote would support a measured, risk-ranked rollout."
+          "label": "Compatibility and rollout readiness",
+          "detail": "Poor compatibility or untested migration mechanisms increase the need for early production exercises; demonstrated readiness may reduce the urgency of preparatory work."
+        },
+        {
+          "label": "Connected-system exposure",
+          "detail": "Evidence of weaknesses that can compound across connected systems would raise the priority of security review beyond cryptography alone."
         }
       ],
       "open_questions": [
-        "Which systems in the organization have the longest cryptographic replacement lead times, and what production tests would reveal whether they can migrate safely?"
+        "Which deployed systems have cryptographic dependencies and replacement timelines long enough that migration must begin now?"
       ],
-      "updated_at": "2026-12-29",
-      "evidence_refreshed_at": "2026-12-29",
+      "updated_at": "2026-12-31",
+      "evidence_refreshed_at": "2026-12-31",
       "has_recent_change": true,
       "evidence": [
         {
-          "id": "clm-8f4c4870e2",
-          "role": "support",
-          "title": "Why Post-Quantum Cryptography Migration Should Accelerate",
-          "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
-          "domain": "unmitigatedrisk.com",
-          "captured_at": "2026-12-03",
-          "why_it_matters": "It directly supports measuring compatibility and exercising migration mechanisms in production."
-        },
-        {
-          "id": "clm-d4ac9b4da0",
+          "id": "clm-339913e7de",
           "role": "support",
           "title": "Interpreting the NSA’s Cryptography Upgrade Warning",
           "url": "https://news.ycombinator.com/item?id=50730738",
           "domain": "news.ycombinator.com",
           "captured_at": "2026-12-03",
-          "why_it_matters": "It explains why a significant but not immediate threat can still justify early migration."
+          "why_it_matters": "The stated 10–20-year replacement horizon supports treating migration as long-lead work."
+        },
+        {
+          "id": "clm-cb240033ff",
+          "role": "support",
+          "title": "Why Post-Quantum Cryptography Migration Should Accelerate",
+          "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
+          "domain": "unmitigatedrisk.com",
+          "captured_at": "2026-12-03",
+          "why_it_matters": "The DNSSEC example shows that deadlines and lead time alone may not complete migration."
         },
         {
           "id": "clm-9b5ab57621",
@@ -1084,7 +1154,7 @@
           "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
           "domain": "shubs.io",
           "captured_at": "2026-11-09",
-          "why_it_matters": "It supports reviewing connected systems for chains of weaknesses rather than evaluating vulnerabilities only in isolation."
+          "why_it_matters": "It grounds the recommendation to assess how individually overlooked weaknesses can compound across connected systems."
         },
         {
           "id": "clm-20efc20b81",
@@ -1093,10 +1163,16 @@
           "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
           "domain": "iankduncan.com",
           "captured_at": "2026-11-26",
-          "why_it_matters": "It links security risk to inadequate verification and understanding of AI-generated code."
+          "why_it_matters": "It links security risk from AI-generated code to inadequate verification and engineering accountability."
         }
       ],
       "revisions": [
+        {
+          "version": 11,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The position is strengthened by evidence that long replacement cycles and deadlines that fail to ensure completion make early, production-tested migration prudent, alongside accountable security review."
+        },
         {
           "version": 10,
           "date": "2026-12-29",
@@ -1168,35 +1244,31 @@
       "question": "When is self-hosting and open-source infrastructure worth the operational cost?",
       "status": "active",
       "confidence": "medium-high",
-      "position": "Self-host when durable control or workflow gains justify the upkeep and reliability risk; otherwise use a dependable managed service.",
-      "implication": "Before deploying, name the specific control or workflow gain and assess the maintenance and recovery burden you can sustain. Keep critical communications on a dependable alternative if an outage would block essential contact.",
-      "argument": "Self-hosting is a selective choice, not an all-or-nothing commitment. Control, independence, and a better fit with one’s workflow can justify running services oneself, particularly when existing self-hosted tools meet the need without adding unnecessary layers. But those gains must be durable enough to outweigh ongoing maintenance.\n\nThe practical test is whether the service remains simple to operate and recover. Setup and upkeep can outweigh privacy or control benefits, and reliability matters most when failure disrupts essential communication; email is a clear case for restraint. Prefer self-hosting where the value is concrete and the operational burden is manageable, not merely because open-source or self-hosted options are available.",
+      "position": "Self-host when durable control or workflow gains outweigh ongoing upkeep and recovery risks; keep failure-sensitive services managed.",
+      "implication": "Before adopting a self-hosted service, identify the concrete control or workflow gain and confirm you can sustain its maintenance and recovery. Keep essential communications on a dependable alternative when an outage would block contact.",
+      "argument": "Self-hosting is a selective trade, not an all-or-nothing commitment: control and independence can be valuable, but they come with ongoing maintenance, and some services are not worth their complexity or reliability risk. The case is strongest when a self-hosted tool fits a meaningful workflow or offers control that a managed option does not.\n\nThat benefit still has to clear the operational bar. A self-hosted control plane can reduce reliance on a provider while adding setup and upkeep, and a complex project may be achievable without being low-maintenance. For services where failure could prevent essential communication, the cost of an outage can outweigh the control gained.",
       "counterarguments": [
-        "Self-hosting can deliver meaningful control and workflow fit, while managed services may impose their own dependence or constraints; accepting more upkeep may be worthwhile when those gains are substantial."
+        "The maintenance and reliability burden can exceed the practical value; email is a clear limiting case because failure could prevent essential communication."
       ],
       "conditions_that_change_answer": [
         {
-          "label": "Durable workflow gain",
-          "detail": "A strong, recurring fit with an established workflow makes self-hosting more worthwhile; a marginal convenience does not."
+          "label": "Control or workflow value",
+          "detail": "A concrete, durable gain in independence or workflow fit favors self-hosting; a marginal gain favors a managed service."
         },
         {
-          "label": "Maintenance capacity",
-          "detail": "Reliable time and skill for ongoing upkeep favor self-hosting; limited capacity shifts the choice toward managed services."
+          "label": "Operational capacity",
+          "detail": "Sustainable maintenance and recovery capacity makes self-hosting more viable; complex stacks or ongoing troubleshooting weaken the case."
         },
         {
-          "label": "Failure consequences",
-          "detail": "If an outage could block essential communication, favor a dependable alternative; lower-consequence services are better candidates."
-        },
-        {
-          "label": "Implementation complexity",
-          "detail": "A simple existing service strengthens the case; stacks that demand many components or repeated troubleshooting weaken it."
+          "label": "Failure impact",
+          "detail": "If an outage could block essential communication, keep a dependable alternative or use a managed service."
         }
       ],
       "open_questions": [
-        "How much ongoing maintenance and recovery effort do these self-hosted services actually require compared with the managed alternatives they replace?"
+        "What recovery time and maintenance effort can the operator reliably sustain for the specific service?"
       ],
-      "updated_at": "2026-12-29",
-      "evidence_refreshed_at": "2026-12-29",
+      "updated_at": "2026-12-31",
+      "evidence_refreshed_at": "2026-12-31",
       "has_recent_change": true,
       "evidence": [
         {
@@ -1206,16 +1278,7 @@
           "url": "https://viceconsole.fyi/blog/2026/10/10/what-i-self-host/",
           "domain": "viceconsole.fyi",
           "captured_at": "2026-10-16",
-          "why_it_matters": "It directly supports a selective cost-benefit test based on complexity, reliability, upkeep, and practical value."
-        },
-        {
-          "id": "clm-3cf1f7a8c6",
-          "role": "support",
-          "title": "Home Servers, Self-Hosting, and Private Networks",
-          "url": "https://news.ycombinator.com/item?id=49985548",
-          "domain": "news.ycombinator.com",
-          "captured_at": "2026-10-09",
-          "why_it_matters": "It captures the central trade-off between control and independence on one side and ongoing maintenance on the other."
+          "why_it_matters": "It directly supports treating self-hosting as selective, with complexity and upkeep weighed against practical value."
         },
         {
           "id": "clm-a585fdb37c",
@@ -1224,10 +1287,25 @@
           "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
           "domain": "kudmitry.com",
           "captured_at": "2026-11-30",
-          "why_it_matters": "It shows how preference for existing self-hosted services can be driven by workflow fit and avoiding unwanted tools or subscriptions."
+          "why_it_matters": "It illustrates the value of using existing self-hosted services when they better fit the user's workflow than subscriptions or custom tools."
+        },
+        {
+          "id": "clm-fed1326452",
+          "role": "boundary",
+          "title": "Home Servers, Self-Hosting, and Private Networks",
+          "url": "https://news.ycombinator.com/item?id=49985548",
+          "domain": "news.ycombinator.com",
+          "captured_at": "2026-10-09",
+          "why_it_matters": "It shows that reducing provider reliance through a self-hosted control plane brings additional setup and maintenance trade-offs."
         }
       ],
       "revisions": [
+        {
+          "version": 11,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The existing selective self-hosting position is strengthened by additional examples of workflow gains and the setup and maintenance costs of provider-independent control."
+        },
         {
           "version": 10,
           "date": "2026-12-29",
@@ -1299,41 +1377,50 @@
       "question": "When can privacy-first and open-source products win against incumbent ecosystems?",
       "status": "tentative",
       "confidence": "low",
-      "position": "Privacy-first, open-source products can challenge incumbents when openness is paired with familiar formats, cross-device reach, and practical offline-to-cloud workflows.",
-      "implication": "Prioritize compatibility with common formats, support across the devices customers use, and reliable offline work that reconnects to cloud or team workflows. Treat privacy and open standards as differentiators that complement—not substitute for—everyday utility.",
-      "argument": "Privacy and user control give these products a clear alternative to ad-supported or data-monetizing services, while open standards are presented as a way to reduce vendor lock-in. Thunderbird’s customization and desktop-and-mobile availability also suggest that openness is more compelling when users can adapt the product and access it across devices. These are credible product propositions, but the claims describe positioning and features rather than demonstrated customer switching or market success.\n\nThe strongest utility evidence comes from Nextcloud Office: it supports common Microsoft and open document formats, works offline, runs across major desktop operating systems, and connects to cloud files and team collaboration. That combination makes control less costly in day-to-day use. Still, offline access is not exclusive to open-source alternatives, and the evidence does not establish that these features outperform incumbent ecosystems or drive adoption.",
+      "position": "Privacy-first, open-source products can compete when openness comes with familiar formats, broad device support, and dependable offline-to-cloud workflows.",
+      "implication": "Prioritize compatibility with common file formats, access across the devices customers use, and offline work that reconnects to cloud or team collaboration. Treat privacy and open standards as reasons to choose the product, not substitutes for everyday utility.",
+      "argument": "The examples suggest that openness is most compelling when it reduces practical switching costs: Nextcloud Office supports common Microsoft and open formats across Windows, macOS, and Linux, while connecting offline editing to cloud files and team collaboration. Zoho’s desktop suite likewise demonstrates offline use followed by automatic syncing when connectivity returns.\n\nPrivacy, user control, customization, and open standards offer a distinct alternative to ad-supported services and vendor lock-in. But these claims describe product features and positioning, not evidence that users adopt them or that they outperform incumbents; the case for when they can win therefore remains provisional.",
       "counterarguments": [
-        "The claims show products presenting privacy, openness, and useful workflows as advantages, but provide no evidence of adoption, retention, or displacement of incumbent ecosystems."
+        "The evidence establishes appealing features and positioning, but does not show that customers switch or that these products win against incumbent ecosystems; a desktop-first approach may also limit reach."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Workflow compatibility",
-          "detail": "If common formats, cross-device access, or reliable offline-to-cloud continuity are weak, privacy and openness may not offset the friction of leaving an incumbent."
+          "detail": "Common formats and reliable links between offline work, cloud files, and collaboration strengthen the case; gaps in those workflows weaken it."
         },
         {
-          "label": "Demonstrated adoption",
-          "detail": "Evidence that users switch to and remain with these products because of their combined control and utility would support a stronger conclusion; absent that evidence, the answer remains tentative."
+          "label": "Device reach",
+          "detail": "Availability across the devices and operating systems people use supports competition; a desktop-first experience may constrain it."
         },
         {
-          "label": "Desktop-first use",
-          "detail": "For users who prefer locally controlled desktop software, a desktop-first alternative may fit well; users needing broader cross-device workflows may require more than that model provides."
+          "label": "Competitive outcomes",
+          "detail": "Evidence that users adopt and retain these products against incumbents would raise confidence; evidence of persistent switching barriers would lower it."
         }
       ],
       "open_questions": [
-        "Do users choose and remain with privacy-first, open-source products because their compatible, cross-device, offline workflows are sufficient substitutes for incumbent ecosystems?"
+        "Do privacy-first, open-source products with compatible formats and offline-to-cloud workflows actually gain and retain users against incumbent ecosystems?"
       ],
-      "updated_at": "2026-12-23",
-      "evidence_refreshed_at": "2026-12-23",
+      "updated_at": "2026-12-31",
+      "evidence_refreshed_at": "2026-12-31",
       "has_recent_change": true,
       "evidence": [
         {
-          "id": "clm-a17207745f",
+          "id": "clm-823ed7924e",
           "role": "support",
-          "title": "Thunderbird: A Private, Customizable Email Platform",
-          "url": "https://www.thunderbird.net/en-US/",
-          "domain": "thunderbird.net",
-          "captured_at": "2026-12-05",
-          "why_it_matters": "It grounds the privacy-focused alternative in Thunderbird’s open-source, donation-funded model."
+          "title": "Nextcloud Office Desktop App Powered by Euro-Office",
+          "url": "https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/",
+          "domain": "nextcloud.com",
+          "captured_at": "2026-11-27",
+          "why_it_matters": "It combines common formats, cross-platform availability, offline editing, cloud access, and team collaboration in one product example."
+        },
+        {
+          "id": "clm-bf8e3df628",
+          "role": "support",
+          "title": "Zoho Office Online and Desktop Suite",
+          "url": "https://www.zoho.com/officesuite/",
+          "domain": "zoho.com",
+          "captured_at": "2026-11-27",
+          "why_it_matters": "It shows offline desktop work syncing automatically when connectivity returns."
         },
         {
           "id": "clm-c48268327d",
@@ -1342,25 +1429,16 @@
           "url": "https://www.tb.pro/en-US/",
           "domain": "tb.pro",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It links open standards to reduced vendor lock-in, a concrete user-control benefit."
+          "why_it_matters": "It identifies open standards as a way to resist vendor lock-in."
         },
         {
-          "id": "clm-823ed7924e",
+          "id": "clm-55ab5a73de",
           "role": "support",
-          "title": "Nextcloud Office Desktop App Powered by Euro-Office",
-          "url": "https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/",
-          "domain": "nextcloud.com",
-          "captured_at": "2026-11-27",
-          "why_it_matters": "It documents common-format support, offline editing, cross-platform availability, cloud access, and team collaboration in one product."
-        },
-        {
-          "id": "clm-bf8e3df628",
-          "role": "boundary",
-          "title": "Zoho Office Online and Desktop Suite",
-          "url": "https://www.zoho.com/officesuite/",
-          "domain": "zoho.com",
-          "captured_at": "2026-11-27",
-          "why_it_matters": "It shows that offline use with later synchronization is not unique to the open-source examples."
+          "title": "Thunderbird: A Private, Customizable Email Platform",
+          "url": "https://www.thunderbird.net/en-US/",
+          "domain": "thunderbird.net",
+          "captured_at": "2026-12-05",
+          "why_it_matters": "It supports the relevance of customization, extensibility, and desktop and mobile availability."
         },
         {
           "id": "clm-66ad7a046e",
@@ -1369,10 +1447,16 @@
           "url": "https://penguin-mail.com/",
           "domain": "penguin-mail.com",
           "captured_at": "2026-10-07",
-          "why_it_matters": "It illustrates a desktop-first, locally controlled approach, which may suit some users without establishing broader cross-device reach."
+          "why_it_matters": "Its desktop-first positioning illustrates how a locally controlled alternative may have narrower device reach."
         }
       ],
       "revisions": [
+        {
+          "version": 5,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The prior thesis is reinforced with concrete examples of cross-platform format compatibility and offline-to-cloud workflows, while the lack of adoption evidence keeps confidence low."
+        },
         {
           "version": 4,
           "date": "2026-12-23",
@@ -1408,33 +1492,42 @@
       "question": "How do AI-native workflows change product design, prioritization, and user trust?",
       "status": "tentative",
       "confidence": "low",
-      "position": "Design AI around validated shared workflows, automate structured handoffs, and keep consequential outputs reviewable and user control intact.",
-      "implication": "Prioritize AI when recurring user needs and shared, structured information can simplify a core workflow; make its outputs reviewable before users rely on them. Avoid imposing a single workflow where customization is central to the product’s appeal.",
-      "argument": "The strongest design case for AI is not adding a general-purpose assistant, but connecting steps in a validated workflow. Rippling argues that shared, structured workforce data can support context-aware AI, and Nimbalyst’s task-to-agent-to-reviewed-diff flow illustrates how AI work can remain tied to a task and a review step. This supports automating handoffs where the underlying information is shared and the result can be inspected.\n\nPrioritization should still favor the core job over breadth: product focus requires concentrating resources and regularly removing what does not serve the important work. User workarounds can reveal needs when they recur across users, but interviews alone do not make users’ proposed solutions the right design. Trust and fit also require restraint: customization is central to Thunderbird’s appeal, while the available claims do not establish which AI controls reliably build trust.",
+      "position": "Prioritize AI that compresses validated shared workflows into structured, reviewable loops while preserving user control.",
+      "implication": "Fund AI where users share a validated problem and structured information can reduce handoffs; require a review step before consequential outputs are relied on. Keep specialized workflows customizable rather than forcing them into one model.",
+      "argument": "AI-native design should organize around a real workflow, not add capability for its own sake. Shared, structured information is presented as an enabler of context-aware AI, and unified workflows are claimed to reduce manual handoffs; recurring user workarounds can help identify needs worth addressing, but users’ proposed solutions still require product judgment.\n\nTrust depends on making work legible and preserving control: one described AI workflow connects a task and agent session to visual work, a reviewed diff, and an updated task. But the evidence does not establish that AI itself improves trust or outcomes. Broad platforms can become complicated, while customization is central to some products’ appeal, so prioritize focused shared workflows and retain flexibility where users value it.",
       "counterarguments": [
-        "Standardizing workflows around automation can diminish flexibility that is itself a core product benefit, as Thunderbird’s appeal is tied to customization and user control."
+        "A common structured workflow may not fit products whose appeal depends on customization and extensibility; consolidation can also create an expensive, complicated platform without improving the original task."
       ],
       "conditions_that_change_answer": [
         {
           "label": "Shared need",
-          "detail": "If a workflow or workaround is common across users, it is a stronger candidate for productized AI; if it is idiosyncratic, preserve flexibility rather than impose it."
+          "detail": "Repeated workarounds or overloaded use cases that reveal a need shared by other users strengthen the case for building an AI workflow; isolated preferences weaken it."
+        },
+        {
+          "label": "Customization",
+          "detail": "If users value flexibility as a core part of the product, avoid imposing a single AI-led workflow and preserve user choice."
         },
         {
           "label": "Reviewability",
-          "detail": "If users can inspect and correct consequential AI outputs, more workflow steps may be suitable for automation; without review, the case for automating them weakens."
-        },
-        {
-          "label": "Structured information",
-          "detail": "If relevant data is shared and structured, context-aware automation is more plausible; fragmented or unreliable information weakens the case."
+          "detail": "If outputs cannot be inspected before reliance, the case for automating consequential work weakens; reviewable steps support cautious adoption."
         }
       ],
       "open_questions": [
-        "Which review and correction mechanisms measurably increase user confidence in AI outputs without adding enough friction to erase workflow gains?"
+        "Do reviewable AI workflows measurably reduce handoffs without diminishing users’ control or trust?"
       ],
-      "updated_at": "2026-12-23",
-      "evidence_refreshed_at": "2026-12-23",
+      "updated_at": "2026-12-31",
+      "evidence_refreshed_at": "2026-12-31",
       "has_recent_change": true,
       "evidence": [
+        {
+          "id": "clm-5e15ad7003",
+          "role": "support",
+          "title": "How Platform Teams Invent the Right Work",
+          "url": "https://sujithjay.com/inventing-work",
+          "domain": "sujithjay.com",
+          "captured_at": "2026-09-30",
+          "why_it_matters": "Shared user workarounds can reveal validated needs that merit product investment."
+        },
         {
           "id": "clm-691ebe2fef",
           "role": "support",
@@ -1442,7 +1535,7 @@
           "url": "https://www.rippling.com/en-IN",
           "domain": "rippling.com",
           "captured_at": "2026-12-02",
-          "why_it_matters": "It links shared, structured data to the possibility of context-aware AI."
+          "why_it_matters": "It connects shared structured data with context-aware AI, though this is the company’s argument."
         },
         {
           "id": "clm-72ed2df6c0",
@@ -1451,37 +1544,34 @@
           "url": "https://nimbalyst.com/",
           "domain": "nimbalyst.com",
           "captured_at": "2026-12-13",
-          "why_it_matters": "Its task-to-agent-to-reviewed-diff workflow exemplifies keeping AI work connected to user tasks and review."
+          "why_it_matters": "Its task-to-agent-to-reviewed-diff workflow provides a concrete example of keeping AI work reviewable."
         },
         {
-          "id": "clm-b1d2e8a9a9",
-          "role": "support",
-          "title": "Why Product Teams Should Build Less and Remove More",
-          "url": "https://liamnugent.me/posts/what-you-dont-build/",
-          "domain": "liamnugent.me",
-          "captured_at": "2026-09-18",
-          "why_it_matters": "It grounds the prioritization rule in focus on important work and regular removal of lower-value scope."
-        },
-        {
-          "id": "clm-5e15ad7003",
-          "role": "support",
-          "title": "How Platform Teams Invent the Right Work",
-          "url": "https://sujithjay.com/inventing-work",
-          "domain": "sujithjay.com",
-          "captured_at": "2026-09-30",
-          "why_it_matters": "It treats recurring workarounds as evidence of needs worth considering in product design."
-        },
-        {
-          "id": "clm-55ab5a73de",
-          "role": "counter",
+          "id": "clm-9d7a4116f5",
+          "role": "boundary",
           "title": "Thunderbird: A Private, Customizable Email Platform",
           "url": "https://www.thunderbird.net/en-US/",
           "domain": "thunderbird.net",
           "captured_at": "2026-12-05",
-          "why_it_matters": "It shows that customization and extensibility can be central product value, limiting one-size-fits-all automation."
+          "why_it_matters": "It grounds the importance of user control over workflows and messages."
+        },
+        {
+          "id": "clm-b316ce6b38",
+          "role": "counter",
+          "title": "Why Product Teams Should Build Less and Remove More",
+          "url": "https://liamnugent.me/posts/what-you-dont-build/",
+          "domain": "liamnugent.me",
+          "captured_at": "2026-09-18",
+          "why_it_matters": "It warns that broad product scope can add complexity without serving the original need."
         }
       ],
       "revisions": [
+        {
+          "version": 5,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "The prior workflow-first position is reinforced by claims about structured data, reduced handoffs, and reviewable AI work, while remaining tentative because direct evidence of improved trust is absent."
+        },
         {
           "version": 4,
           "date": "2026-12-23",
@@ -1592,54 +1682,70 @@
     "evaluate-agent-recovery": {
       "id": "evaluate-agent-recovery",
       "slug": "evaluate-agent-recovery",
-      "title": "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work.",
+      "title": "Crash recovery isn't reliability until repeated evals show resumed agents preserve state and don't replay unsafe side effects.",
       "status": "active",
       "topics": [
         "ai",
         "engineering"
       ],
-      "claim": "Crash recovery is not reliability unless evals prove the agent resumes without duplicating or corrupting work.",
-      "implication": "Add fault-injection cases to agent evaluations: interrupt runs before and after tool calls, then score whether recovery preserves task state and avoids repeated side effects. Compare results with uninterrupted runs.",
-      "argument": "Durable agent frameworks checkpoint model requests, tool calls, and other work so applications can recover from crashes and continue across conversations or handoffs. That extends an agent’s useful life, but also creates a new question: after interruption, does it know what has already happened? A resumed run that repeats a payment, overwrites a file, or skips a completed step can be worse than one that simply fails visibly.\n\nAgent evaluations already treat success as a multi-turn interaction between a model and its harness, and recommend isolated trials, transcript review, and ongoing monitoring. Applying that discipline to recovery makes durability a testable behavior rather than a reassuring architectural feature. The relevant unit is not just task completion, but completion across interruptions without harmful duplicate actions or lost state.",
+      "claim": "Crash recovery isn't reliability until repeated evals show resumed agents preserve state and don't replay unsafe side effects.",
+      "implication": "Inject interruptions before and after tool calls, then run repeated trials that score task correctness, state preservation, and duplicate side effects against uninterrupted runs. Track whether each tool is safe to replay, and use consistency across trials—not just occasional success—as the recovery bar.",
+      "argument": "Persisting checkpoints makes unfinished work resumable, but replay behavior depends on whether a tool is safe to run again. That leaves a gap between surviving a crash and reliably completing the task: a resumed agent may repeat an external action or continue from corrupted state even when its process and transcript return intact.\n\nRecovery therefore needs product-level evals that interrupt runs around tool calls and measure both outcomes and side effects across repeated trials. A single successful recovery can hide inconsistent behavior; repeated-trial consistency makes reliability visible, while tool-specific replay rules identify where recovery needs protection.",
       "topic_contributions": [
         {
           "topic": "engineering",
-          "contribution": "Pi Durable checkpoints agent work and is designed to recover from crashes and continue across handoffs."
+          "contribution": "Durable checkpoints enable restart, but tool-specific replay safety determines whether resuming can duplicate actions."
         },
         {
           "topic": "ai",
-          "contribution": "Agent evaluation guidance tests multi-turn model-and-harness behavior using isolated trials, robust graders, and monitoring."
+          "contribution": "Product-specific evals and repeated-trial consistency measure whether recovery reliably achieves intended outcomes."
         }
       ],
-      "why_they_connect": "Persistence carries agent state across failures, while evaluation provides a way to test whether that recovered state still produces correct outcomes.",
+      "why_they_connect": "Both topics show that restoring stored state is only useful when the system can repeat the full task without turning recovery into a new source of failure.",
       "where_it_breaks": [
-        "Fault-injection tests show no meaningful difference in correctness or side effects between resumed and uninterrupted runs.",
-        "The agent performs only read-only or naturally idempotent actions, so repeated work cannot cause material harm."
+        "Fault-injection trials show no meaningful difference in correctness or side effects between resumed and uninterrupted runs.",
+        "The agent performs only read-only or naturally idempotent actions, so replay cannot cause material harm."
       ],
-      "updated_at": "2026-12-06",
+      "updated_at": "2026-12-31",
       "evidence": [
         {
-          "id": "clm-653a4f03ad",
+          "id": "clm-a90e58b491",
           "topic": "engineering",
           "role": "contribution",
           "title": "Pi Durable: A Durable, Extensible Harness for Long-Running Agents",
           "url": "https://earendil.com/posts/pi-durable/",
           "domain": "earendil.com",
           "captured_at": "2026-10-02",
-          "why_it_matters": "It describes checkpointed tasks and crash recovery, the engineering behavior whose reliability needs to be tested."
+          "why_it_matters": "It directly links restart behavior to persisted checkpoints and whether a tool is safe to rerun."
         },
         {
-          "id": "clm-184bcafb18",
+          "id": "clm-580d4d821b",
           "topic": "ai",
           "role": "contribution",
           "title": "A Practical Guide to Evaluating AI Agents",
           "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
           "domain": "anthropic.com",
           "captured_at": "2026-11-17",
-          "why_it_matters": "It provides evaluation methods for multi-turn agent behavior, including isolated trials, transcript review, and production monitoring."
+          "why_it_matters": "It distinguishes one-time success from consistency across repeated trials, supporting a stronger recovery reliability test."
+        },
+        {
+          "id": "clm-195aa76871",
+          "topic": "ai",
+          "role": "contribution",
+          "title": "AI Evals: Benchmarks vs. Product-Specific Tests",
+          "url": "https://hamel.dev/blog/posts/evals-faq/what-are-llm-evals.html",
+          "domain": "hamel.dev",
+          "captured_at": "2026-11-17",
+          "why_it_matters": "It grounds recovery tests in user-relevant outcomes such as selecting the correct item and confirming tool actions succeeded."
         }
       ],
       "revisions": [
+        {
+          "version": 2,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "Durable-harness evidence clarifies that replay safety is tool-specific, while evaluation evidence supports testing recovery consistency across repeated trials."
+        },
         {
           "version": 1,
           "date": "2026-12-06",
@@ -1647,55 +1753,91 @@
           "summary": "Initial cross-topic synthesis connecting ai, engineering."
         }
       ],
-      "withdrawal_reason": ""
+      "withdrawal_reason": "",
+      "evidence_refreshed_at": "2026-12-31"
     },
     "measure-closed-workflow-loops": {
       "id": "measure-closed-workflow-loops",
       "slug": "measure-closed-workflow-loops",
-      "title": "AI agents should be judged by whether they close human workflow loops, not by how many tasks they execute.",
+      "title": "An agent’s real unit of productivity is a verified workflow loop—not an action count that leaves review and handoffs behind.",
       "status": "active",
       "topics": [
+        "ai",
         "engineering",
         "product"
       ],
-      "claim": "AI agents should be judged by whether they close human workflow loops, not by how many tasks they execute.",
-      "implication": "Pilot an agent in a workflow with explicit handoffs and compare it with the existing process on completed outcomes, unresolved handoffs, and human rework—not just agent task counts.",
-      "argument": "Agentic coding can remove routine work, but faster execution does not establish that anyone owns the result. The engineering account argues that AI amplifies existing habits: verification and accountability produce deeper work, while carelessness ships unverified code faster.\n\nCare coordination offers a concrete parallel: software alone did not determine outcomes; workflow redesign, standardized data, training, governance, and named task ownership mattered, and some measured results were mixed. The useful unit of automation is therefore the completed loop between people and systems, not the task an agent claims to have finished.",
+      "claim": "An agent’s real unit of productivity is a verified workflow loop—not an action count that leaves review and handoffs behind.",
+      "implication": "Pilot the agent in one bounded workflow and compare verified outcomes, unresolved handoffs, reviewer effort, and rework with the current process. Keep human approval until results are consistently trustworthy.",
+      "argument": "Agent activity is an input, not proof of value: evaluations are strongest when they verify outcomes rather than prescribe action sequences, and software factories still drain agent work through review gates. If faster output creates more work for reviewers or leaves handoffs unresolved, task counts can rise while the workflow gets worse.\n\nThe product examples make the loop concrete: a task leads to an agent session and visual work, then a reviewed diff and an updated task. That is a better unit to measure than an isolated agent run—because it records whether work moved through review and back into the workflow, not merely whether the agent acted.",
       "topic_contributions": [
         {
-          "topic": "product",
-          "contribution": "Care-coordination outcomes depended on workflow design, governance, and defined ownership, not software alone."
-        }
-      ],
-      "why_they_connect": "In both settings, automation produces value only when someone owns the handoff from a system’s action to a verified real-world outcome.",
-      "where_it_breaks": [
-        "In workflows with no meaningful human handoffs or downstream consequences, task completion may be an adequate measure.",
-        "If a controlled pilot shows that agent task counts reliably predict completed outcomes and rework, the distinction may not justify a separate metric."
-      ],
-      "updated_at": "2026-12-08",
-      "evidence": [
-        {
-          "id": "clm-f5b6488635",
-          "topic": "engineering",
-          "role": "contribution",
-          "title": "AI Amplifies Engineering Culture; It Does Not Replace Accountability",
-          "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
-          "domain": "iankduncan.com",
-          "captured_at": "2026-11-26",
-          "why_it_matters": "It links AI’s effects to verification, ownership, and accountability rather than to code generation alone."
+          "topic": "ai",
+          "contribution": "Outcome-based evaluation and bounded pilots test whether agents achieve goals, while highlighting the risk that faster output can overload human reviewers."
         },
         {
-          "id": "clm-ffc95c7971",
+          "topic": "engineering",
+          "contribution": "A shared queue drained through a review gate shows how agent work must pass through a human-controlled stage before it counts as delivered."
+        },
+        {
+          "topic": "product",
+          "contribution": "The task-to-agent-to-reviewed-diff-to-updated-task sequence makes workflow closure observable as a complete product loop."
+        }
+      ],
+      "why_they_connect": "Across evaluation, engineering, and product design, agent output creates value only when it passes through verification and reconnects to the workflow that requested it.",
+      "where_it_breaks": [
+        "In workflows with no meaningful handoffs or downstream consequences, task completion may be an adequate measure.",
+        "If a controlled pilot shows that task counts reliably predict verified outcomes without increasing reviewer effort, unresolved handoffs, or rework, a separate loop-closure measure may add little."
+      ],
+      "updated_at": "2026-12-31",
+      "evidence": [
+        {
+          "id": "clm-d2a35211a1",
+          "topic": "ai",
+          "role": "contribution",
+          "title": "A Practical Guide to Evaluating AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "domain": "anthropic.com",
+          "captured_at": "2026-11-17",
+          "why_it_matters": "It supports measuring verifiable outcomes rather than counting prescribed actions."
+        },
+        {
+          "id": "clm-c0d3a403c8",
+          "topic": "ai",
+          "role": "contribution",
+          "title": "AI Software Factories: From Agents to Governed Workflows",
+          "url": "https://upsun.com/blog/ai-software-factory/",
+          "domain": "upsun.com",
+          "captured_at": "2026-12-10",
+          "why_it_matters": "It warns that faster agent output can create instability or overwhelm reviewers, making task volume an incomplete success metric."
+        },
+        {
+          "id": "clm-1c3bb850c5",
+          "topic": "engineering",
+          "role": "contribution",
+          "title": "Building Reliable AI Software Factories",
+          "url": "https://katalon.com/resources-center/blog/what-is-a-software-factory",
+          "domain": "katalon.com",
+          "captured_at": "2026-12-10",
+          "why_it_matters": "It describes agent work moving through a shared queue and review gate, grounding the importance of the human handoff."
+        },
+        {
+          "id": "clm-72ed2df6c0",
           "topic": "product",
           "role": "contribution",
-          "title": "Epic Compass Rose: Care Coordination, Implementation, and Value-Based Outcomes",
-          "url": "https://www.mindbowser.com/epic-compass-rose-guide-to-care-coordination/",
-          "domain": "mindbowser.com",
-          "captured_at": "2026-10-21",
-          "why_it_matters": "It shows that care-coordination results depended on workflow redesign and explicit task ownership, with mixed operational measures."
+          "title": "Nimbalyst: A Visual Workspace for AI Coding Agents",
+          "url": "https://nimbalyst.com/",
+          "domain": "nimbalyst.com",
+          "captured_at": "2026-12-13",
+          "why_it_matters": "It gives a concrete product sequence that connects an agent session to reviewed work and an updated task."
         }
       ],
       "revisions": [
+        {
+          "version": 2,
+          "date": "2026-12-31",
+          "change_type": "strengthened",
+          "summary": "New evidence from agent evaluation, review-gated engineering workflows, and product workflow design reinforces the existing claim and makes the review burden an explicit measure."
+        },
         {
           "version": 1,
           "date": "2026-12-08",
@@ -1703,7 +1845,8 @@
           "summary": "Initial cross-topic synthesis connecting engineering, product."
         }
       ],
-      "withdrawal_reason": ""
+      "withdrawal_reason": "",
+      "evidence_refreshed_at": "2026-12-31"
     },
     "separate-audience-from-capability-access": {
       "id": "separate-audience-from-capability-access",
