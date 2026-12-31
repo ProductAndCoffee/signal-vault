@@ -1,5 +1,5 @@
 {
-  "lastSourceRevision": "17cdd2772e0dd03b3c5a915ed513eec7c0e48507",
+  "lastSourceRevision": "ed09bace50f274d92c9600d4807db8b200a35f36",
   "lastRefreshedAt": "2026-12-31",
   "noteHashes": {
     "engineering/2026-09-01-ssltls-certificate-lifetimes-shrink-starting-in-2026.md": {
@@ -1514,32 +1514,43 @@
     "portability-is-the-ai-app-test": {
       "id": "portability-is-the-ai-app-test",
       "slug": "portability-is-the-ai-app-test",
-      "title": "For AI-built apps, portability—not generation speed—will determine whether “anyone can make software” becomes real.",
+      "title": "For AI-built apps, generation speed is table stakes; portability across code, data, and workflows determines whether users can truly shape them.",
       "status": "active",
       "topics": [
         "engineering",
         "product"
       ],
-      "claim": "For AI-built apps, portability—not generation speed—will determine whether “anyone can make software” becomes real.",
-      "implication": "Run a migration test: build and publish a small app in ChatGPT Sites, then measure the time and data loss involved in moving its code and data to another host. Treat undocumented or blocked exits as a product defect, not a minor limitation.",
-      "argument": "Conversational app builders make creation feel effortless, but that is only one part of user agency. ChatGPT Sites offers publishing and management, yet its documented limits include no public publishing API and undocumented export behavior; invited viewers also need ChatGPT accounts. The easier it is to create an app inside one platform, the easier it is to mistake convenience for ownership.\n\nMalleable software argues for tools that can be edited, composed, and made to share data. That vision depends on users being able to take what they build into other tools, not just customize it in place. If AI lowers the cost of making software but raises the cost of leaving, it broadens creation while concentrating control.",
+      "claim": "For AI-built apps, generation speed is table stakes; portability across code, data, and workflows determines whether users can truly shape them.",
+      "implication": "Build and publish a small app in ChatGPT Sites, then test whether its code, data, and workflows can be reused elsewhere—not just whether the app can be hosted elsewhere. Measure time, data loss, and undocumented or blocked interfaces as product defects.",
+      "argument": "AI can make creating an app feel effortless, but creation alone does not give users lasting agency. Malleable software depends on being able to adapt tools and connect them to shared data and workflows; an app that cannot travel or interoperate is still a silo, however quickly it was generated.\n\nChatGPT Sites makes that distinction practical: it offers hosting and app features, but the evidence says export behavior is undocumented and there is no documented public publishing API. The sharper test is therefore not simply “Can I move this app?” but “Can I carry forward and recombine what it does and the data it uses?”",
       "topic_contributions": [
         {
-          "topic": "product",
-          "contribution": "ChatGPT Sites reduces the friction of creating and publishing apps, but has documented gaps around APIs, exports, and viewer access."
+          "topic": "engineering",
+          "contribution": "Malleable software contributes the standard of user agency: tools should be editable and able to work with shared data and other tools."
         },
         {
-          "topic": "engineering",
-          "contribution": "Malleable software makes user agency depend on editable tools, composability, and shared data."
+          "topic": "product",
+          "contribution": "ChatGPT Sites supplies a concrete portability test case, with undocumented export behavior and no documented public publishing API."
         }
       ],
-      "why_they_connect": "Both topics turn on whether users can retain control of the artifacts and data they create as they move between tools.",
+      "why_they_connect": "Both topics show that user control depends on whether software and its data can be adapted and connected beyond the tool that created or hosts them.",
       "where_it_breaks": [
-        "A reliable, documented export and publishing API lets users migrate apps and data with little friction.",
-        "Most users consistently prefer a hosted, closed workflow even when a practical exit path is available."
+        "A reliable, documented export and publishing interface makes code, data, and workflows easy to reuse across hosts.",
+        "Users can adapt and compose their Sites with other tools and shared data without needing to move them elsewhere.",
+        "Most users consistently prefer a hosted, closed workflow even when practical reuse and exit paths are available."
       ],
-      "updated_at": "2026-12-06",
+      "updated_at": "2026-12-31",
       "evidence": [
+        {
+          "id": "clm-9ec3267605",
+          "topic": "engineering",
+          "role": "contribution",
+          "title": "Malleable Software: Giving Users Agency to Shape Their Tools",
+          "url": "https://www.inkandswitch.com/essay/malleable-software/",
+          "domain": "inkandswitch.com",
+          "captured_at": "2026-09-28",
+          "why_it_matters": "It directly distinguishes generated code from malleability, which also requires adapting tools and connecting them to shared data and workflows."
+        },
         {
           "id": "clm-b3ad258c6f",
           "topic": "product",
@@ -1548,20 +1559,26 @@
           "url": "https://stacktr.ee/blog/what-is-chatgpt-sites",
           "domain": "stacktr.ee",
           "captured_at": "2026-09-25",
-          "why_it_matters": "It identifies concrete Sites constraints, including absent documented APIs and export behavior, that make portability a measurable concern."
+          "why_it_matters": "It identifies Sites' undocumented export behavior and lack of a documented public publishing API as concrete portability risks."
         },
         {
-          "id": "clm-9f99f58615",
-          "topic": "engineering",
+          "id": "clm-46eae99ce4",
+          "topic": "product",
           "role": "contribution",
-          "title": "Malleable Software: Giving Users Agency to Shape Their Tools",
-          "url": "https://www.inkandswitch.com/essay/malleable-software/",
-          "domain": "inkandswitch.com",
-          "captured_at": "2026-09-28",
-          "why_it_matters": "It supplies the user-agency case for composable tools and shared data as the basis of software malleability."
+          "title": "ChatGPT Sites: Creation, Publishing, Access, and Management",
+          "url": "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites",
+          "domain": "help.openai.com",
+          "captured_at": "2026-09-25",
+          "why_it_matters": "It notes that database changes may not be reversed by restoring code, reinforcing the need to test data portability separately."
         }
       ],
       "revisions": [
+        {
+          "version": 2,
+          "date": "2026-12-31",
+          "change_type": "narrowed",
+          "summary": "The portability thesis still holds, but the evidence sharpens portability from host migration alone to reuse of code, data, and workflows."
+        },
         {
           "version": 1,
           "date": "2026-12-06",
@@ -1569,7 +1586,8 @@
           "summary": "Initial cross-topic synthesis connecting engineering, product."
         }
       ],
-      "withdrawal_reason": ""
+      "withdrawal_reason": "",
+      "evidence_refreshed_at": "2026-12-31"
     },
     "evaluate-agent-recovery": {
       "id": "evaluate-agent-recovery",
